@@ -927,7 +927,7 @@ This is the unadjusted starting point for the county-level VMT targets. It comes
 - **MD VMT** = `aadt_single_unit` × segment length
 - **HV VMT** = `aadt_combination` × segment length (a missing truck AADT counts as 0)
 
-Segments are assigned to a super district by their centroid, and to a facility type by rolling HPMS `f_system` into the six classes used on this page (Collector combines `f_system` 5 and 6). Unlike the adjusted tables below, **Local** is included here, and the **All Classes** row is each super district's sum across every facility type. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.
+Segments are assigned to a super district by their centroid, and to a facility type by rolling HPMS `f_system` into the six classes used on this page (Collector combines `f_system` 5 and 6). **Freeway** is the Interstates (`f_system` 1) plus the state's other limited-access highways, which the TDM also codes as freeways: SR-201 west of I-15 (MP 8.70–16.76), Legacy Parkway (all of it), and US-89 north of Legacy (MP 395.50–406.61, Farmington to I-84). HPMS classes these as Other Freeway & Expressway (SR-201, Legacy) or Other Principal Arterial (US-89), but they have full access control (`access_control` = 1) over those mileposts. Their ramps go with them by exit number, and so do I-15's connector ramps to Legacy and US-89 in Farmington (exits 324–325), which HPMS codes with those roads rather than with I-15. They take the Freeway ratio in the adjusted tables below, which is consistent with how the ratio is derived: CCS stations are grouped by the model's class, and the model codes these roads as freeways (`LIMITED_ACCESS` in the script). Unlike the adjusted tables below, **Local** is included here, and the **All Classes** row is each super district's sum across every facility type. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.
 
 ```{python}
 # | label: hpms-source-vmt
@@ -955,6 +955,37 @@ hpms_src = hpms_src.rename(columns={
     .set_table_attributes('class="table table-sm table-striped small"')
 )
 ```
+
+#### Freeway Miles Check
+
+A second check on the Freeway class: centerline miles of HPMS freeway mainline (positive-direction mainline only, so ramps and the second direction of divided highways aren't counted; written by the same script) against the model's segments coded Freeway, by super district.
+
+```{python}
+# | label: freeway-miles-check
+
+fwy_miles = pd.read_csv("data_processed/HPMS_2023_Freeway_Miles_by_SuperDistrict.csv")
+fwy_miles["Super District"] = fwy_miles["DSUP_NAME"].str.replace(" County", "", regex=False)
+mod_fwy = pd.read_csv(config_paths["mod_path"], usecols=["SEGID", "CO_FIPS", "FTCLASS", "DISTANCE"])
+mod_fwy = mod_fwy[mod_fwy["FTCLASS"] == "Freeway"].drop_duplicates("SEGID")
+mod_fwy["Super District"] = mod_fwy["CO_FIPS"].map({3: "Box Elder", 11: "Davis", 35: "Salt Lake", 49: "Utah", 57: "Weber"})
+fwy_check = fwy_miles.merge(
+    mod_fwy.groupby("Super District", as_index=False)["DISTANCE"].sum().rename(columns={"DISTANCE": "Model Freeway Miles"}),
+    on="Super District", how="outer",
+)
+fwy_check = fwy_check[["Super District", "Interstate Miles", "Limited Access Miles", "Freeway Miles", "Model Freeway Miles"]]
+fwy_check = fwy_check.rename(columns={"Freeway Miles": "HPMS Freeway Miles"})
+total = fwy_check.drop(columns="Super District").sum().to_frame().T
+total.insert(0, "Super District", "Total")
+fwy_check = pd.concat([fwy_check, total], ignore_index=True)
+fwy_check["Model − HPMS"] = fwy_check["Model Freeway Miles"] - fwy_check["HPMS Freeway Miles"]
+(
+    fwy_check.set_index("Super District")
+    .style.format("{:,.1f}")
+    .set_table_attributes('class="table table-sm table-striped small"')
+)
+```
+
+The remaining differences are small and mostly not about class. The model also codes as freeway about 8 miles HPMS doesn't count as limited access: SR-201 west of MP 8.7 (partial access control), Bangerter Highway's interchange section in Salt Lake, and SR-92's collector lanes in Utah County. I-84's total length agrees, but the two sides split it differently at the Davis/Weber line (HPMS sections go to the super district holding their centroid, model segments by their own county), and I-15's north end in Box Elder is clipped differently at the model-area edge.
 
 ### County-Level HPMS VMT with Proposed Adjustment
 
