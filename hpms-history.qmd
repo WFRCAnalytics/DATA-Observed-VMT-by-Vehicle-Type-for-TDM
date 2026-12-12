@@ -41,17 +41,17 @@ ojs_define(
 )
 ```
 
-This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source here. Roads are grouped by HPMS's functional class code (`f_system`), with two corridors moved by hand:
+This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source here. Roads are grouped by HPMS's functional class code (`f_system`), with four corridors moved by hand:
 
 | Road group | HPMS functional classes |
 |---|---|
-| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus US-89 (Farmington to I-84) and West Davis Corridor |
-| **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those two corridors |
+| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus US-89 (Farmington to I-84), West Davis Corridor, Mountain View Corridor and Bangerter Highway |
+| **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those four corridors |
 | **Local** | 7 Local |
 
 **What the data shows**
 
-- **Freeway/Expressway** VMT grew `{python} f"{pct_change(FE, 2011, 2025):.0f}"`% from 2011 to 2025, from `{python} f"{vmt(2011, FE)/1e6:.1f}"` to `{python} f"{vmt(2025, FE)/1e6:.1f}"` million a day. Centerline miles went from `{python} f"{reg.loc[(2011, FE), 'Centerline Miles']:.0f}"` to `{python} f"{reg.loc[(2025, FE), 'Centerline Miles']:.0f}"`, mostly from West Davis Corridor opening in 2024.
+- **Freeway/Expressway** VMT grew `{python} f"{pct_change(FE, 2011, 2025):.0f}"`% from 2011 to 2025, from `{python} f"{vmt(2011, FE)/1e6:.1f}"` to `{python} f"{vmt(2025, FE)/1e6:.1f}"` million a day. Centerline miles went from `{python} f"{reg.loc[(2011, FE), 'Centerline Miles']:.0f}"` to `{python} f"{reg.loc[(2025, FE), 'Centerline Miles']:.0f}"`, almost all from Mountain View Corridor opening in stages and West Davis Corridor opening in 2024.
 - **Arterial/Collector** VMT grew `{python} f"{ac35_change:.0f}"`% over the same period, leaving out minor collectors because several years omit them.
 - **Local** has no usable VMT trend. In 2025 only `{python} f"{local.loc[2025, 'Miles with AADT']:.0f}"` of `{python} f"{local.loc[2025, 'Centerline Miles']:,.0f}"` local miles have a traffic volume.
 - **Medium and heavy trucks** can be followed from 2014 on freeways, but the reported medium-truck volumes drop by about half between 2016 and 2017 and by about a third between 2024 and 2025. Drops that sudden look like changes in how trucks were estimated, not changes in traffic.
@@ -289,10 +289,12 @@ histMap = {
 
 - **US-89, Farmington to I-84** (mileposts 395.50–406.61), is moved to Freeway/Expressway. HPMS codes it Principal Arterial. It is moved in every year so the trend has no artificial jump, although HPMS shows full access control along all of it only from 2022.
 - **West Davis Corridor (SR-177)** is moved to Freeway/Expressway too. HPMS codes it Principal Arterial. It first appears in 2024 and adds 15.6 miles.
-- **Functional class** colors still show HPMS's published codes, so both corridors appear as Principal Arterial in that view.
+- **Mountain View Corridor (SR-85)** is moved in every year. HPMS codes it Principal Arterial with partial access control. It grows from 3 miles in 2011 to 27 in 2025 as sections open. The 2018 and 2019 files leave out its 3 miles in Lehi (2100 North).
+- **Bangerter Highway (SR-154)**, about 24 miles, is moved in every year. HPMS codes nearly all of it Principal Arterial with partial access control.
+- **Functional class** colors still show HPMS's published codes, so these corridors appear as Principal Arterial in that view.
 - **Legacy Parkway and SR-201** west of I-15 are the only roads HPMS codes as class 2 in the region. Legacy is missing from that class in 2012 and 2013, which is why freeway miles dip in those years.
 
-The main [Truck Validation report](index.qmd) also counts US-89 as Freeway, but it includes ramps, so its 2023 totals differ from this page.
+The main [Truck Validation report](index.qmd) also counts US-89 as Freeway, but not Mountain View Corridor or Bangerter, and it includes ramps, so its 2023 totals differ from this page.
 
 ## Summary for the Selected Year
 
@@ -420,7 +422,7 @@ Medium and heavy truck shares, using only the VMT on roads that report trucks.
 }
 ```
 
-Freeway/Expressway miles are steady until West Davis Corridor opens in 2024. The jumps in Arterial/Collector come from minor collectors, which are left out of 2017 and only partly included before 2019. Local miles are only comparable in 2020 and from 2022 on.
+Freeway/Expressway miles grow as Mountain View Corridor opens in stages and West Davis Corridor opens in 2024. The jumps in Arterial/Collector come from minor collectors, which are left out of 2017 and only partly included before 2019. Local miles are only comparable in 2020 and from 2022 on.
 
 ## All Years
 
@@ -455,8 +457,8 @@ Inputs.table(
 1. **Source.** FHWA's public HPMS files for Utah: state shapefiles from fhwa.dot.gov for 2011–2017, and map layers from geo.dot.gov for 2018–2025. `scripts/fetch_hpms_history.py` saves each year as a GeoPackage with the same field names.
 2. **Area.** A road section belongs to the model super-district that contains its center point. Box Elder and Weber cover only the part of the county inside the model area.
 3. **Miles.** Centerline miles are end milepost minus begin milepost. They cover the main roadway in one direction, without ramps. Each milepost is counted once, because the 2011, 2019 and 2020 files repeat sections.
-4. **VMT.** Daily VMT is AADT × miles, and AADT already covers both directions. Ramp VMT is in the CSV but not on this page, because ramps are missing or incomplete in some years. In the CSV, ramps keep the group of their HPMS code, including those on the two moved corridors.
-5. **Road groups.** Groups follow `f_system`, then the `GROUP_OVERRIDES` list in `scripts/build_hpms_history.py` moves the two corridors above. The CSV keeps the published `f_system` beside the adjusted `Road Group`.
+4. **VMT.** Daily VMT is AADT × miles, and AADT already covers both directions. Ramp VMT is in the CSV but not on this page, because ramps are missing or incomplete in some years. In the CSV, ramps keep the group of their HPMS code, including those on the moved corridors.
+5. **Road groups.** Groups follow `f_system`, then the `GROUP_OVERRIDES` list in `scripts/build_hpms_history.py` moves the four corridors above. The CSV keeps the published `f_system` beside the adjusted `Road Group`.
 6. **Vehicle types.** MD is HPMS single-unit AADT and HV is combination AADT. PC + LT is the rest. HPMS can't separate passenger cars from light trucks, and its single-unit class includes buses. No 2025 reclassification ratio from the main report is applied.
 
 ## Downloads

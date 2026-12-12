@@ -55,6 +55,8 @@ GROUPS = {1: "Freeway/Expressway", 2: "Freeway/Expressway", 3: "Arterial/Collect
 GROUP_OVERRIDES = [
     ("0089", 395.50, 406.61, "Freeway/Expressway"),  # US-89, Farmington (Legacy/I-15) to I-84; HPMS f_system 3
     ("0177", 0.00, 99.00, "Freeway/Expressway"),     # West Davis Corridor, all of it (opened 2024); HPMS f_system 3
+    ("0085", 0.00, 99.00, "Freeway/Expressway"),     # Mountain View Corridor, all of it as it opened; HPMS f_system 3 (4 in 2011)
+    ("0154", 0.00, 99.00, "Freeway/Expressway"),     # Bangerter Highway, all of it; HPMS f_system 3 (4 or 5 south of MP 0.45 in some years)
 ]
 
 
