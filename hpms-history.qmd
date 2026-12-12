@@ -41,12 +41,12 @@ ojs_define(
 )
 ```
 
-This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source here. Roads are grouped by HPMS's functional class code (`f_system`), with five corridors moved by hand:
+This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source here. Roads are grouped by HPMS's functional class code (`f_system`), with six corridors moved by hand:
 
 | Road group | HPMS functional classes |
 |---|---|
-| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus US-89 (Farmington to I-84), West Davis Corridor, Mountain View Corridor, 2100 North in Lehi and Bangerter Highway |
-| **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those five corridors |
+| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus US-89 (Farmington to I-84), West Davis Corridor, Mountain View Corridor, 2100 North in Lehi, Bangerter Highway and all of SR-201 |
+| **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those six corridors |
 | **Local** | 7 Local |
 
 **What the data shows**
@@ -292,10 +292,11 @@ histMap = {
 - **Mountain View Corridor (SR-85)** is moved in every year. HPMS codes it Principal Arterial with partial access control. It first appears in 2012 and reaches 27 miles in 2025 as sections open.
 - **2100 North, Lehi (SR-194)**, about 3 miles between Mountain View Corridor and I-15, is moved in every year. HPMS coded it as part of SR-85 through 2017 and as SR-194 from 2018, also Principal Arterial (Minor Arterial in 2011).
 - **Bangerter Highway (SR-154)**, about 24 miles, is moved in every year. HPMS codes nearly all of it Principal Arterial with partial access control.
-- **Functional class** colors still show HPMS's published codes, so these corridors appear as Principal Arterial in that view.
-- **Legacy Parkway and SR-201** west of I-15 are the only roads HPMS codes as class 2 in the region. Legacy is missing from that class in 2012 and 2013, which is why freeway miles dip in those years.
+- **SR-201**, about 18 miles, is moved along its whole length in every year. HPMS codes only about 8 miles of it (10 in 2011–2013) as Other Freeway & Expressway. The move adds the western end toward I-80 (Principal Arterial) and about 1.5 miles of 2100 South, from I-15 to State Street (Minor Arterial). The 2018 file is missing about 2 miles of the route.
+- **Functional class** colors still show HPMS's published codes, so most of these miles appear as Principal Arterial in that view.
+- **Legacy Parkway and SR-201** west of I-15 are the only roads HPMS codes as class 2 in the region. Legacy is missing from that class in 2012 and 2013, so freeway miles are 7 to 12 miles short in those years.
 
-The main [Truck Validation report](index.qmd) also counts US-89 as Freeway, but not Mountain View Corridor, 2100 North or Bangerter, and it includes ramps, so its 2023 totals differ from this page.
+The main [Truck Validation report](index.qmd) also counts US-89 as Freeway, but not Mountain View Corridor, 2100 North, Bangerter or the rest of SR-201, and it includes ramps, so its 2023 totals differ from this page.
 
 ## Summary for the Selected Year
 
@@ -459,7 +460,7 @@ Inputs.table(
 2. **Area.** A road section belongs to the model super-district that contains its center point. Box Elder and Weber cover only the part of the county inside the model area.
 3. **Miles.** Centerline miles are end milepost minus begin milepost. They cover the main roadway in one direction, without ramps. Each milepost is counted once, because the 2011, 2019 and 2020 files repeat sections.
 4. **VMT.** Daily VMT is AADT × miles, and AADT already covers both directions. Ramp VMT is in the CSV but not on this page, because ramps are missing or incomplete in some years. In the CSV, ramps keep the group of their HPMS code, including those on the moved corridors.
-5. **Road groups.** Groups follow `f_system`, then the `GROUP_OVERRIDES` list in `scripts/build_hpms_history.py` moves the five corridors above. The CSV keeps the published `f_system` beside the adjusted `Road Group`.
+5. **Road groups.** Groups follow `f_system`, then the `GROUP_OVERRIDES` list in `scripts/build_hpms_history.py` moves the six corridors above. The CSV keeps the published `f_system` beside the adjusted `Road Group`.
 6. **Vehicle types.** MD is HPMS single-unit AADT and HV is combination AADT. PC + LT is the rest. HPMS can't separate passenger cars from light trucks, and its single-unit class includes buses. No 2025 reclassification ratio from the main report is applied.
 
 ## Downloads

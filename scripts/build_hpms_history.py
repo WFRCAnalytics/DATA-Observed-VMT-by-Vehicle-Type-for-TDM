@@ -58,6 +58,7 @@ GROUP_OVERRIDES = [
     ("0085", 0.00, 99.00, "Freeway/Expressway"),     # Mountain View Corridor, all of it as it opened; HPMS f_system 3 (4 in 2011)
     ("0194", 0.00, 99.00, "Freeway/Expressway"),     # 2100 North, Lehi: its own route from 2018, part of 0085 (MP 0-2.98) before that; HPMS f_system 3
     ("0154", 0.00, 99.00, "Freeway/Expressway"),     # Bangerter Highway, all of it; HPMS f_system 3 (4 or 5 south of MP 0.45 in some years)
+    ("0201", 0.00, 99.00, "Freeway/Expressway"),     # SR-201, all of it incl. 2100 South east of I-15; HPMS f_system 2 only for about MP 8.7-16.7, else 3 or 4
 ]
 
 
