@@ -51,7 +51,7 @@ YEARS = [2011, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024,
 DSUP_GEOJSON = "data/WFv1000_TAZ__DSUP.geojson"
 OUT_CSV = "data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv"
 OUT_MAP = Path("data_processed/hpms_map")
-TDM_SUMMARY = "data/Summary_SEGID_C99.csv"  # base year 2023; the main report uses its own run (C48)
+TDM_SUMMARY = "data/Summary_SEGID_C99.csv"  # base year 2023; index.qmd uses the same run
 TDM_SHAPES = "data/seg_shp/WFv1000_Segments.shp"
 OUT_TDM_CSV = "data_processed/TDM_C99_by_SuperDistrict_RoadGroup.csv"
 TDM_GROUPS = {"Freeway": "Freeway/Expressway", "Expressway": "Freeway/Expressway", "Principal Arterial": "Arterial/Collector",
@@ -192,19 +192,21 @@ def write_tdm(dsup):
     Model volumes are average weekday. HPMS is annual average, so each segment is divided by its
     weekday factor. Segment volumes include the ramps beside the road.
     """
-    s = pd.read_csv(TDM_SUMMARY, usecols=["SEGID", "FTCLASS", "DISTANCE", "DY_Vol", "DY_VMT"], dtype={"SEGID": str})
+    s = pd.read_csv(TDM_SUMMARY, dtype={"SEGID": str})
     shp = gpd.read_file(TDM_SHAPES)[["SEGID", "FULLNAME", "FAC_WDAVG", "geometry"]].to_crs(CRS_UTM)
     t = shp.merge(s, on="SEGID")
     assert t["FAC_WDAVG"].between(0.5, 1.5).all(), "bad or missing weekday factors"
-    t[["DY_Vol", "DY_VMT"]] = t[["DY_Vol", "DY_VMT"]].div(t["FAC_WDAVG"], axis=0)
+    vols = [x for x in s.columns if x.startswith("DY_")]
+    t[vols] = t[vols].div(t["FAC_WDAVG"], axis=0)
+    t["PC/LT VMT"] = t["DY_VMT_PC"] + t["DY_VMT_LT"]
     t["Road Group"] = t["FTCLASS"].map(TDM_GROUPS)
     # representative point on the line; nearest district, since a few segments end just outside the area
     pts = t[["SEGID", "geometry"]].set_geometry(t.geometry.centroid)
     near = gpd.sjoin_nearest(pts, dsup[["DSUP_NAME", "geometry"]])
     t["DSUP_NAME"] = near[~near.index.duplicated()]["DSUP_NAME"]
     print(f"TDM: {len(t)} of {len(s)} segments mapped")
-    (t.rename(columns={"DISTANCE": "Centerline Miles", "DY_VMT": "Total VMT", "FTCLASS": "TDM Class"})
-     .groupby(["DSUP_NAME", "Road Group", "TDM Class"])[["Centerline Miles", "Total VMT"]].sum().round(2).reset_index()
+    (t.rename(columns={"DISTANCE": "Centerline Miles", "DY_VMT": "Total VMT", "FTCLASS": "TDM Class", "DY_VMT_MD": "MD VMT", "DY_VMT_HV": "HV VMT"})
+     .groupby(["DSUP_NAME", "Road Group", "TDM Class"])[["Centerline Miles", "Total VMT", "PC/LT VMT", "MD VMT", "HV VMT"]].sum().round(2).reset_index()
      .to_csv(OUT_TDM_CSV, index=False))
     geoms = shapely.force_2d(t.geometry.values)
     segs = [{"s": a, "n": n if isinstance(n, str) else "", "c": c, "g": g, "mi": round(float(m), 2), "v": int(round(v)), "l": encode_lines(geoms[[i]])}

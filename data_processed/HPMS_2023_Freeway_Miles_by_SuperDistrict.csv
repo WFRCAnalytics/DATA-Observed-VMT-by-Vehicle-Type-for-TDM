@@ -1,6 +1,6 @@
-DSUP_NAME,Interstate Miles,Limited Access Miles,Freeway Miles
+DSUP_NAME,Interstate Miles,Other Miles,Freeway/Expressway Miles
 Box Elder County,18.29,0.0,18.29
 Davis County,32.5,21.93,54.43
-Salt Lake County,88.43,8.36,96.8
-Utah County,44.34,0.0,44.34
-Weber County,18.54,0.4,18.95
+Salt Lake County,88.43,63.23,151.66
+Utah County,44.34,84.44,128.78
+Weber County,18.54,0.4,18.94

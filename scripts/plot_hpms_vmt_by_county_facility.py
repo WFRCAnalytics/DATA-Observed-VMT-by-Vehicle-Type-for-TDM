@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-FT_ORDER = ["Freeway", "Expressway", "Principal Arterial", "Minor Arterial", "Collector"]
+FT_ORDER = ["Freeway/Expressway", "Principal Arterial", "Minor Arterial", "Collector"]
 DSUP_ORDER = ["Box Elder County", "Weber County", "Davis County", "Salt Lake County", "Utah County"]
 DSUP_COLORS = {
     "Box Elder County": "#2a78d6",

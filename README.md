@@ -13,11 +13,11 @@ includes a "Proposed Changes to Truck Classification" section that recomputes th
 against newer UDOT vehicle-length-class data — the basis for MD/HV adjustment factors by
 facility type.
 
-Model run bundled here: **C48** (see `data/Summary_SEGID.csv`, copied from
-`_large_files/v1000/v1000-C48/4-assignhwy/Summary_SEGID.csv` in the source repo). To
-validate a different run, replace that file with another run's `Summary_SEGID.csv`
+Model run used here: **C99**, base year 2023 (`data/Summary_SEGID_C99.csv`, columns taken from
+`runs/C99/_staging/_Summary_SEGID.csv` in WF-TDM-Calibration). To validate a different run,
+replace that file and re-run `scripts/build_hpms_history.py`
 (needs at minimum the columns `SEGID, FTCLASS, DISTANCE, DY_Vol_PC, DY_Vol_LT, DY_Vol_MD,
-DY_Vol_HV`).
+DY_Vol_HV`, plus `DY_Vol`, `DY_VMT` and `DY_VMT_PC/LT/MD/HV`).
 
 ## Contents
 
@@ -32,9 +32,9 @@ vehicle-mix-2025.qmd        # separate page: 2025 FHWA 13-class vehicle mix, Fre
 hpms-history.qmd            # separate page: HPMS VMT by vehicle type and centerline miles by road group,
                             # 2011-2025, with a year-by-year map
 data/
-  Summary_SEGID.csv                          # model segment volumes (run C48)
-  Summary_SEGID_C99.csv                      # model segment volumes (run C99, base year 2023; five columns only) --
-                                              # used only by scripts/build_hpms_history.py for hpms-history.qmd
+  Summary_SEGID.csv                          # model segment classes (run C48) -- used only by vehicle-mix-2025.qmd
+  Summary_SEGID_C99.csv                      # model segment volumes (run C99, base year 2023) -- used by index.qmd
+                                              # and scripts/build_hpms_history.py
   seg_shp/WFv1000_Segments.*                 # model network shapefile (HPMS fields, route/milepost)
   RegionalBoundary.gpkg                      # WFRC/MAG regional boundary (for clipping CCS stations)
   UDOT_VehicleClassificationCounts/
@@ -62,8 +62,8 @@ data_processed/
     tdm_segments.json
 scripts/
   fetch_hpms_full_ut_2023.py                 # downloads data/HPMS_FULL_UT_2023.gpkg from geo.dot.gov (run manually)
-  build_hpms_vmt_by_county_facility.py       # joins the HPMS extract to the super-districts, writes the
-                                              # data_processed VMT-by-county-and-facility-type CSV (run manually)
+  build_hpms_vmt_by_county_facility.py       # regroups build_hpms_history.py's 2023 output for index.qmd; run it
+                                              # after that script (run manually)
   plot_hpms_vmt_by_county_facility.py        # charts that CSV (run manually)
   fetch_hpms_history.py                      # downloads every public FHWA HPMS year to data/hpms_history/ (run manually)
   build_hpms_history.py                      # summarizes those years and writes the map layers (run manually)

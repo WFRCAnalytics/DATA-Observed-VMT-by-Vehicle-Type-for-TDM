@@ -19,6 +19,10 @@ A fourth, external check against FHWA's statewide VM-4 data is discussed in [Reg
 
 **Methodology note:** The CCS truck percentage is a *volume-weighted* average — for each functional class, total medium/heavy truck volume across all matching stations is divided by total volume across those stations (so higher-volume stations count more, rather than every station counting equally). The HPMS and Model truck percentages are *VMT-weighted* — each segment's truck/total volume is multiplied by its length (`DISTANCE`) before summing, so longer segments contribute proportionally more, consistent with how the existing VMT validation figures on the Highway Assignment page are built. A small number of non-highway/connector segments have UDOT truck factors that aren't considered reliable; those segments are still counted toward total HPMS volume but excluded from the Medium/Heavy truck volume in the HPMS table.
 
+**Road groups and model run:** Freeway and Expressway are one class here, **Freeway/Expressway**, as on the [Historic HPMS VMT](hpms-history.qmd) page. In HPMS it is functional classes 1 and 2, all ramps, and the [corridors moved by hand](hpms-history.qmd#manual-adjustments-and-class-quirks). In the model it is the Freeway and Expressway classes. Model results are from run C99, base year 2023.
+
+**VMT basis:** Every VMT on this page is for an annual average day. The model produces average weekday volumes, so each segment is divided by its all-vehicle weekday factor (`FAC_WDAVG`). Truck percentages from CCS are for Tuesday to Thursday.
+
 **VMT comparison basis:** CCS and HPMS stations/segments don't cover the whole network the way the model does, so the Medium/Heavy Truck VMT tables below express all three sources as an **Effective VMT** — each source's own truck percentage for a functional class, applied to the *model's* full-network total VMT for that class. This puts CCS, HPMS, and Model on the same complete-network basis so they're directly comparable; the Model VMT column is simply the model's own actual VMT (it needs no extrapolation, since it already covers every segment). Note this means "Model VMT" here is the full network total and will differ from the Highway Assignment page's "2b. Total Daily VMT by Roadway Class" table, whose "Model" column is restricted to only the segments that also have valid HPMS data (via an inner join) — a narrower, HPMS-matched comparison basis.
 
 ## Downloads
@@ -42,7 +46,7 @@ import matplotlib.pyplot as plt
 
 ```{python}
 config_paths = {
-    "mod_path": r"data/Summary_SEGID.csv",
+    "mod_path": r"data/Summary_SEGID_C99.csv",
     "path_in_segments": r"data/seg_shp/WFv1000_Segments.shp",
     "path_in_region": r"data/RegionalBoundary.gpkg",
     "path_in_ccs_counts": r"data/UDOT_VehicleClassificationCounts/JKLP_Length_WFRC_2023_Sept_Nov.csv",
@@ -51,7 +55,8 @@ config_paths = {
 }
 
 CRS_UTM = 26912  # NAD83 / UTM zone 12N
-FT_ORDER = ["Freeway", "Expressway", "Principal Arterial", "Minor Arterial", "Collector", "Local"]
+FE = "Freeway/Expressway"  # one class, with one truck adjustment
+FT_ORDER = [FE, "Principal Arterial", "Minor Arterial", "Collector", "Local"]
 ```
 
 ```{python}
@@ -193,10 +198,10 @@ def style_vmt(df):
 # | label: network-load
 
 # Full segment shapefile read: supplies route/milepost fields for the CCS
-# spatial match, and DISTANCE/AADT2023/FAC_WDAVG/SUTRUCKS/CUTRUCKS for the
-# HPMS table. Note: the shapefile does NOT carry the model's FTCLASS
+# spatial match, and DISTANCE/AADT2023/SUTRUCKS/CUTRUCKS for the
+# HPMS table, and FAC_WDAVG for the model. Note: the shapefile does NOT carry the model's FTCLASS
 # taxonomy (it has FNCLASS/FC_GROUP instead) -- FTCLASS is sourced from the
-# model's Summary_SEGID.csv output instead, same as the Highway Assignment
+# model's Summary_SEGID output instead, same as the Highway Assignment
 # validation page.
 gdf_segments = gpd.read_file(config_paths["path_in_segments"]).to_crs(CRS_UTM)
 gdf_segments["SEGID"] = gdf_segments["SEGID"].astype(str)
@@ -213,6 +218,13 @@ mod_df_wide = pd.read_csv(
     usecols=["SEGID", "FTCLASS", "DISTANCE", "DY_Vol_PC", "DY_Vol_LT", "DY_Vol_MD", "DY_Vol_HV"],
 )
 mod_df_wide["SEGID"] = mod_df_wide["SEGID"].astype(str)
+mod_df_wide["FTCLASS"] = mod_df_wide["FTCLASS"].replace({"Freeway": FE, "Expressway": FE})
+
+# Average weekday to annual average day, the basis HPMS uses
+fac_wdavg = mod_df_wide["SEGID"].map(gdf_segments.set_index("SEGID")["FAC_WDAVG"])
+assert fac_wdavg.between(0.5, 1.5).all(), "bad or missing weekday factors"
+mod_vols = ["DY_Vol_PC", "DY_Vol_LT", "DY_Vol_MD", "DY_Vol_HV"]
+mod_df_wide[mod_vols] = mod_df_wide[mod_vols].div(fac_wdavg, axis=0)
 ft_lookup = mod_df_wide[["SEGID", "FTCLASS"]].drop_duplicates()
 ```
 
@@ -421,13 +433,13 @@ length_table = pd.concat([length_table, total_row], ignore_index=True)
 # | label: hpms-summary
 
 obs_df = gdf_segments[
-    ["SEGID", "DISTANCE", "AADT2023", "FAC_WDAVG", "SUTRUCKS", "CUTRUCKS"]
+    ["SEGID", "DISTANCE", "AADT2023", "SUTRUCKS", "CUTRUCKS"]
 ].copy()
 obs_df = obs_df[obs_df["AADT2023"] > 0]
 obs_df = obs_df.merge(ft_lookup, on="SEGID", how="left")
 obs_df = obs_df[obs_df["FTCLASS"].notna()]
 
-obs_df["Total"] = obs_df["AADT2023"] * obs_df["FAC_WDAVG"]
+obs_df["Total"] = obs_df["AADT2023"]
 obs_df["MD"] = obs_df["Total"] * obs_df["SUTRUCKS"]
 obs_df["HV"] = obs_df["Total"] * obs_df["CUTRUCKS"]
 
@@ -523,7 +535,7 @@ style_table(model_table, "Segments")
 
 The tables above validate the model against three sources that are all local to the WFRC/MAG region. As an outside sanity check, FHWA's Highway Statistics 2023 [Table VM-4](https://www.fhwa.dot.gov/policyinformation/statistics/2023/vm4.cfm) ("Distribution of Annual Vehicle Distance Traveled") reports each state's own truck share of urban VMT, split into single-unit ("SU", roughly comparable to Medium/"MD") and combination ("Comb", roughly comparable to Heavy/"HV") trucks, for the Interstate System and for Other Arterials. Comparing Utah's statewide figures to neighboring states shows whether Utah's reported truck mix -- which UDOT's HPMS submission (and therefore this page's HPMS table) is itself built from -- is broadly in line with the region, or an outlier.
 
-**Important caveats:** these are *statewide* Utah figures, not WFRC/MAG-area-specific, so they will not match the HPMS/Model tables above exactly. FHWA's road categories (Interstate System / Other Arterials) are also coarser than the model's six-class FTCLASS taxonomy -- Interstate roughly maps to Freeway, Other Arterials roughly spans Principal + Minor Arterial. And because VM-4 is itself compiled from each state's HPMS submission, it is not an independent ground truth -- it's a plausibility check on Utah's reported truck factors against its peers, not a validation of the model.
+**Important caveats:** these are *statewide* Utah figures, not WFRC/MAG-area-specific, so they will not match the HPMS/Model tables above exactly. FHWA's road categories (Interstate System / Other Arterials) are also coarser than the model's road classes here -- Interstate is only part of Freeway/Expressway, Other Arterials roughly spans Principal + Minor Arterial. And because VM-4 is itself compiled from each state's HPMS submission, it is not an independent ground truth -- it's a plausibility check on Utah's reported truck factors against its peers, not a validation of the model.
 
 ```{python}
 # | label: vm4-load
@@ -557,15 +569,15 @@ style_vm4(vm4_display)
 ```{python}
 # | label: vm4-context-values
 
-freeway_hpms_hv = hpms_table.loc[hpms_table["Functional Class"] == "Freeway", "Heavy Truck %"].iloc[0]
-freeway_model_hv = model_table.loc[model_table["Functional Class"] == "Freeway", "Heavy Truck %"].iloc[0]
+freeway_hpms_hv = hpms_table.loc[hpms_table["Functional Class"] == FE, "Heavy Truck %"].iloc[0]
+freeway_model_hv = model_table.loc[model_table["Functional Class"] == FE, "Heavy Truck %"].iloc[0]
 ut_vm4_interstate_comb = vm4_df.loc[vm4_df["State"] == "Utah", "Interstate_Comb_Pct"].iloc[0]
 neighbor_comb_range = vm4_df.loc[vm4_df["State"] != "Utah", "Interstate_Comb_Pct"]
 neighbor_comb_min = neighbor_comb_range.min()
 neighbor_comb_max = neighbor_comb_range.max()
 ```
 
-For context, on Freeway segments this page's HPMS table shows a Heavy Truck % of `{python} f"{freeway_hpms_hv:.1f}"`% and the Model shows `{python} f"{freeway_model_hv:.1f}"`%, versus Utah's statewide urban Interstate combination-truck share of `{python} f"{ut_vm4_interstate_comb:.1f}"`% reported to FHWA -- compared to a `{python} f"{neighbor_comb_min:.1f}"`% to `{python} f"{neighbor_comb_max:.1f}"`% range across Idaho, Wyoming, Colorado, Arizona, and Nevada. Wyoming's high combination-truck share reflects its heavy long-haul freight volumes on a thin urban VMT base, not a comparable population/land-use mix to the Wasatch Front -- it's included as a regional bookend rather than a close peer.
+For context, on Freeway/Expressway segments this page's HPMS table shows a Heavy Truck % of `{python} f"{freeway_hpms_hv:.1f}"`% and the Model shows `{python} f"{freeway_model_hv:.1f}"`%, versus Utah's statewide urban Interstate combination-truck share of `{python} f"{ut_vm4_interstate_comb:.1f}"`% reported to FHWA -- compared to a `{python} f"{neighbor_comb_min:.1f}"`% to `{python} f"{neighbor_comb_max:.1f}"`% range across Idaho, Wyoming, Colorado, Arizona, and Nevada. Wyoming's high combination-truck share reflects its heavy long-haul freight volumes on a thin urban VMT base, not a comparable population/land-use mix to the Wasatch Front -- it's included as a regional bookend rather than a close peer.
 
 ## Summary Comparison
 
@@ -877,7 +889,7 @@ styler = reclass_ratio.style.format(
 right_align(styler)
 ```
 
-A "—" means CCS had no matched stations for that functional class (e.g. Local), so no ratio could be computed.
+Freeway and Expressway stations are pooled, so the whole group gets one Medium ratio and one Heavy ratio. A "—" means CCS had no matched stations for that functional class (e.g. Local), so no ratio could be computed.
 
 ```{python}
 # | label: chart-reclass-ratio
@@ -921,13 +933,14 @@ reclass_ratio.to_csv("data_processed/CCS_Reclass_Ratio_2025_2003.csv", index=Fal
 
 ### HPMS VMT by County and Facility Type (Source Data)
 
-This is the unadjusted starting point for the county-level VMT targets. It comes from FHWA's full HPMS extract for Utah, 2023 (`data/HPMS_FULL_UT_2023.gpkg`), downloaded from geo.dot.gov by `scripts/fetch_hpms_full_ut_2023.py` and summarized by `scripts/build_hpms_vmt_by_county_facility.py`. For each HPMS segment with a reported AADT:
+This is the unadjusted starting point for the county-level VMT targets. It is the 2023 year of the [Historic HPMS VMT](hpms-history.qmd) data, from FHWA's HPMS for Utah, regrouped by `scripts/build_hpms_vmt_by_county_facility.py`. For each HPMS section:
 
-- **Total VMT** = `aadt` × segment length (`endpoint − beginpoint`, miles)
-- **MD VMT** = `aadt_single_unit` × segment length
-- **HV VMT** = `aadt_combination` × segment length (a missing truck AADT counts as 0)
+- **Total VMT** = AADT × section length in miles
+- **MD VMT** = single-unit truck AADT × length
+- **HV VMT** = combination truck AADT × length
+- **VMT with no truck data** = the part of Total VMT on roads and ramps that report no truck volumes
 
-Segments are assigned to a super district by their centroid, and to a facility type by rolling HPMS `f_system` into the six classes used on this page (Collector combines `f_system` 5 and 6). **Freeway** is the Interstates (`f_system` 1) plus the state's other limited-access highways, which the TDM also codes as freeways: SR-201 west of I-15 (MP 8.70–16.76), Legacy Parkway (all of it), and US-89 north of Legacy (MP 395.50–406.61, Farmington to I-84). HPMS classes these as Other Freeway & Expressway (SR-201, Legacy) or Other Principal Arterial (US-89), but they have full access control (`access_control` = 1) over those mileposts. Their ramps go with them by exit number, and so do I-15's connector ramps to Legacy and US-89 in Farmington (exits 324–325), which HPMS codes with those roads rather than with I-15. They take the Freeway ratio in the adjusted tables below, which is consistent with how the ratio is derived: CCS stations are grouped by the model's class, and the model codes these roads as freeways (`LIMITED_ACCESS` in the script). Unlike the adjusted tables below, **Local** is included here, and the **All Classes** row is each super district's sum across every facility type. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.
+Sections belong to the super district holding their centroid. **Freeway/Expressway** is functional classes 1 and 2, all ramps, and the corridors on the [manual adjustments list](hpms-history.qmd#manual-adjustments-and-class-quirks), such as Bangerter Highway, Mountain View Corridor and US-6 east of Spanish Fork. Collector combines functional classes 5 and 6. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.
 
 ```{python}
 # | label: hpms-source-vmt
@@ -940,56 +953,46 @@ hpms_src["Functional Class"] = pd.Categorical(
 hpms_src = hpms_src.sort_values(["Super District", "Functional Class"]).reset_index(drop=True)
 hpms_src["MD %"] = hpms_src["MD"] / hpms_src["Total"] * 100
 hpms_src["HV %"] = hpms_src["HV"] / hpms_src["Total"] * 100
-hpms_src = hpms_src[["Super District", "Functional Class", "Total", "MD", "HV", "MD %", "HV %"]]
+hpms_src = hpms_src[["Super District", "Functional Class", "Total", "MD", "HV", "No Truck Data", "MD %", "HV %"]]
 hpms_src = hpms_src.rename(columns={
-    "Total": "Total VMT", "MD": "MD VMT", "HV": "HV VMT",
+    "Total": "Total VMT", "MD": "MD VMT", "HV": "HV VMT", "No Truck Data": "VMT with No Truck Data",
     "MD %": "MD % of Total", "HV %": "HV % of Total",
 })
 
 (
     hpms_src.set_index(["Super District", "Functional Class"])
     .style.format({
-        "Total VMT": "{:,.0f}", "MD VMT": "{:,.0f}", "HV VMT": "{:,.0f}",
+        "Total VMT": "{:,.0f}", "MD VMT": "{:,.0f}", "HV VMT": "{:,.0f}", "VMT with No Truck Data": "{:,.0f}",
         "MD % of Total": "{:.1f}%", "HV % of Total": "{:.1f}%",
     }, na_rep="—")
     .set_table_attributes('class="table table-sm table-striped small"')
 )
 ```
 
-#### Freeway Miles Check
+#### Freeway/Expressway Miles Check
 
-A second check on the Freeway class: centerline miles of HPMS freeway mainline (positive-direction mainline only, so ramps and the second direction of divided highways aren't counted; written by the same script) against the model's segments coded Freeway, by super district.
+Centerline miles of Freeway/Expressway in HPMS and in the model, by super district. Ramps aren't counted on either side.
 
 ```{python}
 # | label: freeway-miles-check
 
-fwy_miles = pd.read_csv("data_processed/HPMS_2023_Freeway_Miles_by_SuperDistrict.csv")
-fwy_miles["Super District"] = fwy_miles["DSUP_NAME"].str.replace(" County", "", regex=False)
-mod_fwy = pd.read_csv(config_paths["mod_path"], usecols=["SEGID", "CO_FIPS", "FTCLASS", "DISTANCE"])
-mod_fwy = mod_fwy[mod_fwy["FTCLASS"] == "Freeway"].drop_duplicates("SEGID")
-mod_fwy["Super District"] = mod_fwy["CO_FIPS"].map({3: "Box Elder", 11: "Davis", 35: "Salt Lake", 49: "Utah", 57: "Weber"})
-fwy_check = fwy_miles.merge(
-    mod_fwy.groupby("Super District", as_index=False)["DISTANCE"].sum().rename(columns={"DISTANCE": "Model Freeway Miles"}),
-    on="Super District", how="outer",
-)
-fwy_check = fwy_check[["Super District", "Interstate Miles", "Limited Access Miles", "Freeway Miles", "Model Freeway Miles"]]
-fwy_check = fwy_check.rename(columns={"Freeway Miles": "HPMS Freeway Miles"})
-total = fwy_check.drop(columns="Super District").sum().to_frame().T
-total.insert(0, "Super District", "Total")
-fwy_check = pd.concat([fwy_check, total], ignore_index=True)
-fwy_check["Model − HPMS"] = fwy_check["Model Freeway Miles"] - fwy_check["HPMS Freeway Miles"]
-(
-    fwy_check.set_index("Super District")
-    .style.format("{:,.1f}")
-    .set_table_attributes('class="table table-sm table-striped small"')
-)
+tdm_c99 = pd.read_csv("data_processed/TDM_C99_by_SuperDistrict_RoadGroup.csv")
+fwy_check = pd.read_csv("data_processed/HPMS_2023_Freeway_Miles_by_SuperDistrict.csv").set_index("DSUP_NAME")
+fwy_check["Model Miles"] = tdm_c99[tdm_c99["Road Group"] == FE].groupby("DSUP_NAME")["Centerline Miles"].sum()
+fwy_check = fwy_check.rename(columns={
+    "Interstate Miles": "HPMS Interstate", "Other Miles": "HPMS Other", "Freeway/Expressway Miles": "HPMS Total",
+})
+fwy_check.loc["Total"] = fwy_check.sum()
+fwy_check["Model − HPMS"] = fwy_check["Model Miles"] - fwy_check["HPMS Total"]
+fwy_check.index = fwy_check.index.str.replace(" County", "").rename("Super District")
+fwy_check.style.format("{:,.1f}").set_table_attributes('class="table table-sm table-striped small"')
 ```
 
-The remaining differences are small and mostly not about class. The model also codes as freeway about 8 miles HPMS doesn't count as limited access: SR-201 west of MP 8.7 (partial access control), Bangerter Highway's interchange section in Salt Lake, and SR-92's collector lanes in Utah County. I-84's total length agrees, but the two sides split it differently at the Davis/Weber line (HPMS sections go to the super district holding their centroid, model segments by their own county), and I-15's north end in Box Elder is clipped differently at the model-area edge.
+The model also counts about 20 miles that HPMS data here keeps in the arterial classes, mostly SR-96, parts of US-89 and SR-92. See [where the two maps still differ](hpms-history.qmd#hpms-compared-with-the-tdm).
 
 ### County-Level HPMS VMT with Proposed Adjustment
 
-As a further cross-check, the same 2025/2003 ratio can be applied to actual 2023 HPMS VMT, broken out by county and facility type rather than region-wide. This uses a different, statewide HPMS source than the rest of this page: FHWA's full HPMS extract for Utah (`data/HPMS_FULL_UT_2023.gpkg`, fetched by `scripts/fetch_hpms_full_ut_2023.py`), spatially joined to the model's super-districts (`data/WFv1000_TAZ__DSUP.geojson` -- whole counties for Davis/Salt Lake/Utah, the model-area slice of the county for Box Elder/Weber) by `scripts/build_hpms_vmt_by_county_facility.py`. Those two scripts are run manually (not on every `quarto render`, since the fetch hits an external API); the cell below just reads their cached output and applies the ratio already computed above.
+The same 2025/2003 ratio can be applied to the 2023 HPMS truck VMT above, by county and facility type. All Freeway/Expressway truck VMT gets the same Medium ratio and the same Heavy ratio.
 
 The map below shows exactly which areas each county's VMT figures cover -- note Box Elder and Weber are only their model-area slice, not the full county (see the note above).
 
@@ -1040,6 +1043,11 @@ county_adj = county_hpms.merge(reclass_ratio, on="Functional Class", how="left")
 county_adj["Adjusted MD VMT"] = county_adj["MD"] * county_adj["MD Ratio (2025/2003)"]
 county_adj["Adjusted HV VMT"] = county_adj["HV"] * county_adj["HV Ratio (2025/2003)"]
 
+# Model VMT by the same classes, for the targets vs model table
+model_cls = tdm_c99.assign(**{"Functional Class": tdm_c99["TDM Class"].replace({"Freeway": FE, "Expressway": FE})})
+model_cls = model_cls.groupby(["DSUP_NAME", "Functional Class"])[["PC/LT VMT", "MD VMT", "HV VMT"]].sum().add_prefix("Model ").reset_index()
+county_adj = county_adj.merge(model_cls, on=["DSUP_NAME", "Functional Class"], how="left")
+
 county_adj["DSUP_NAME"] = county_adj["DSUP_NAME"].str.replace(" County", " Super District", regex=False)
 county_adj = county_adj.rename(columns={"DSUP_NAME": "County", "MD": "HPMS MD VMT", "HV": "HPMS HV VMT"})
 county_adj["Functional Class"] = pd.Categorical(county_adj["Functional Class"], categories=FT_ORDER, ordered=True)
@@ -1047,7 +1055,8 @@ county_adj = county_adj.sort_values(["County", "Functional Class"]).reset_index(
 
 display_cols = [
     "County", "Functional Class", "Total", "HPMS MD VMT", "MD Ratio (2025/2003)", "Adjusted MD VMT",
-    "HPMS HV VMT", "HV Ratio (2025/2003)", "Adjusted HV VMT",
+    "HPMS HV VMT", "HV Ratio (2025/2003)", "Adjusted HV VMT", "No Truck Data",
+    "Model PC/LT VMT", "Model MD VMT", "Model HV VMT",
 ]
 county_adj = county_adj[display_cols]
 
@@ -1064,7 +1073,7 @@ Toggle super districts on/off below; the table sums whichever ones are checked b
 
 counties = [...new Set(transpose(county_adj_ojs).map((d) => d.County))]
 
-classOrder = ["Freeway", "Expressway", "Principal Arterial", "Minor Arterial", "Collector"]
+classOrder = ["Freeway/Expressway", "Principal Arterial", "Minor Arterial", "Collector"]
 
 filtered = transpose(county_adj_ojs).filter((d) => selectedCounties.includes(d.County))
 
@@ -1077,6 +1086,10 @@ byClass = classOrder.map((cls) => {
     adjMD: d3.sum(rows, (d) => d["Adjusted MD VMT"]),
     hpmsHV: d3.sum(rows, (d) => d["HPMS HV VMT"]),
     adjHV: d3.sum(rows, (d) => d["Adjusted HV VMT"]),
+    noTruck: d3.sum(rows, (d) => d["No Truck Data"]),
+    modPC: d3.sum(rows, (d) => d["Model PC/LT VMT"]),
+    modMD: d3.sum(rows, (d) => d["Model MD VMT"]),
+    modHV: d3.sum(rows, (d) => d["Model HV VMT"]),
   };
 })
 
@@ -1087,6 +1100,10 @@ totalRow = ({
   adjMD: d3.sum(byClass, (d) => d.adjMD),
   hpmsHV: d3.sum(byClass, (d) => d.hpmsHV),
   adjHV: d3.sum(byClass, (d) => d.adjHV),
+  noTruck: d3.sum(byClass, (d) => d.noTruck),
+  modPC: d3.sum(byClass, (d) => d.modPC),
+  modMD: d3.sum(byClass, (d) => d.modMD),
+  modHV: d3.sum(byClass, (d) => d.modHV),
 })
 
 fmt = d3.format(",.0f")
@@ -1130,6 +1147,8 @@ htl.html`<table class="table table-sm table-striped small caption-top">
 
 Combines the above into a single set of VMT targets by facility type -- Total VMT, PC/LT VMT (the non-truck remainder, `Total − Adjusted MD − Adjusted HV`), and the two adjusted truck VMTs -- for whichever counties are toggled above.
 
+The last column is the part of PC/LT VMT on ramps and mostly local-agency roads, where HPMS has no truck volumes. Some of it is really trucks, so the truck targets are probably low, especially off the freeways.
+
 ```{ojs}
 //| label: vmt-targets-table
 htl.html`<table class="table table-sm table-striped small caption-top">
@@ -1139,6 +1158,7 @@ htl.html`<table class="table table-sm table-striped small caption-top">
     <th style="text-align:right">PC/LT VMT</th>
     <th style="text-align:right">MD VMT (Adjusted)</th>
     <th style="text-align:right">HV VMT (Adjusted)</th>
+    <th style="text-align:right">PC/LT VMT with No Truck Data</th>
   </tr></thead>
   <tbody>
     ${[...byClass, totalRow].map(
@@ -1148,11 +1168,38 @@ htl.html`<table class="table table-sm table-striped small caption-top">
         <td style="text-align:right">${fmt(d.total - d.adjMD - d.adjHV)}</td>
         <td style="text-align:right">${fmt(d.adjMD)}</td>
         <td style="text-align:right">${fmt(d.adjHV)}</td>
+        <td style="text-align:right">${fmt(d.noTruck)}</td>
       </tr>`
     )}
   </tbody>
 </table>`
 ```
+
+### Targets Compared with the Model
+
+Model run C99 against the targets above, for the super districts checked above. Both are annual average daily VMT for 2023.
+
+```{ojs}
+//| label: targets-vs-model
+{
+  const diff = (m, o) => {
+    if (!o) return "—";
+    const p = ((m / o - 1) * 100).toFixed(1);
+    return +p === 0 ? "0.0%" : `${+p > 0 ? "+" : "−"}${Math.abs(p).toFixed(1)}%`;
+  };
+  const right = (v) => htl.html`<td style="text-align:right">${v}</td>`;
+  const sets = (d) => [[d.total - d.adjMD - d.adjHV, d.modPC], [d.adjMD, d.modMD], [d.adjHV, d.modHV]];
+  return htl.html`<div class="table-responsive"><table class="table table-sm table-striped small caption-top">
+    <thead>
+      <tr><th></th>${["PC/LT", "MD", "HV"].map((h) => htl.html`<th colspan="3" style="text-align:center">${h} VMT</th>`)}</tr>
+      <tr><th>Facility Type</th>${[0, 1, 2].flatMap(() => ["Target", "Model", "Difference"]).map((h) => htl.html`<th style="text-align:right">${h}</th>`)}</tr>
+    </thead>
+    <tbody>${[...byClass, totalRow].map((d) => htl.html`<tr style=${d["Functional Class"] === "Total" ? "font-weight:bold;border-top:2px solid #52514e;" : ""}>
+      <td>${d["Functional Class"]}</td>${sets(d).flatMap(([o, m]) => [right(fmt(o)), right(fmt(m)), right(diff(m, o))])}</tr>`)}</tbody></table></div>`;
+}
+```
+
+Model truck VMT here is probably a little high. It is converted to an annual average with the all-vehicle weekday factor, but trucks run less on weekends than other traffic. At 81 CCS stations in September to November 2023, Tuesday to Thursday volume was 1.06 times the seven-day average for all vehicles, 1.10 times for MD and 1.19 times for HV. Factors made for trucks would lower the model's MD VMT by about 4% and its HV VMT by about 11%.
 
 ### Download
 

@@ -424,7 +424,7 @@ For all counties together, the model is within about 1% of HPMS in both groups. 
 - **Legacy Parkway** is held in Freeway/Expressway in every year. HPMS coded it Principal Arterial in 2012 and 2013, and partly in 2011.
 - **Functional class** colors still show HPMS's published codes, so most of these miles appear as Principal Arterial in that view.
 
-The main [Truck Validation report](index.qmd) uses a shorter list of freeways. It doesn't include Mountain View Corridor, 2100 North, Bangerter, US-6, US-89 south of US-6, Pioneer Crossing, US-189 or SR-201 west of milepost 8.7, and it counts only freeway ramps as Freeway, so its 2023 totals differ from this page. It also uses an earlier model run, C48.
+The main [Truck Validation report](index.qmd) uses the same 2023 HPMS data, Freeway/Expressway group and model run. It adjusts HPMS truck VMT to newer vehicle-length factors for its targets. This page shows truck VMT as HPMS reports it.
 
 ## Summary for the Selected Year
 
