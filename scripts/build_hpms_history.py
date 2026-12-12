@@ -64,6 +64,7 @@ GROUPS = {1: "Freeway/Expressway", 2: "Freeway/Expressway", 3: "Arterial/Collect
 # corridor never switches groups mid-trend. A section moves if its midpoint is in the range.
 # To move another road, add a line here and re-run this script; the page reads the result.
 GROUP_OVERRIDES = [
+    ("0089", 0.00, 318.00, "Freeway/Expressway"),    # US-89 south of US-6 (Thistle) to the model edge; HPMS has no US-89 from about MP 313.6 to 323.8, where it shares US-6; f_system 3
     ("0089", 395.50, 406.61, "Freeway/Expressway"),  # US-89, Farmington (Legacy/I-15) to I-84; HPMS f_system 3
     ("0177", 0.00, 99.00, "Freeway/Expressway"),     # West Davis Corridor, all of it (opened 2024); HPMS f_system 3
     ("0085", 0.00, 99.00, "Freeway/Expressway"),     # Mountain View Corridor, all of it as it opened; HPMS f_system 3 (4 in 2011)

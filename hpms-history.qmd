@@ -38,12 +38,12 @@ ojs_define(
 )
 ```
 
-This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source of observed data. The travel demand model (TDM) appears only for comparison, beside the map and in one table. Roads are grouped by HPMS's functional class code (`f_system`), with ramps and nine corridors moved by hand:
+This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source of observed data. The travel demand model (TDM) appears only for comparison, beside the map and in one table. Roads are grouped by HPMS's functional class code (`f_system`), with ramps and ten corridors moved by hand:
 
 | Road group | HPMS functional classes |
 |---|---|
-| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus all ramps, US-89 (Farmington to I-84), West Davis Corridor, Mountain View Corridor, 2100 North in Lehi, Bangerter Highway, SR-201 west of I-15, US-6 from Spanish Fork east, Pioneer Crossing and US-189 in Provo Canyon |
-| **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those nine corridors |
+| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus all ramps, US-89 (Farmington to I-84, and south of US-6), West Davis Corridor, Mountain View Corridor, 2100 North in Lehi, Bangerter Highway, SR-201 west of I-15, US-6 from Spanish Fork east, Pioneer Crossing and US-189 in Provo Canyon |
+| **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those ten corridors |
 | **Local** | 7 Local |
 
 **What the data shows**
@@ -400,7 +400,7 @@ HPMS VMT is an annual average day and the model's is its daily total, so a few p
 
 **Where the two maps still differ**
 
-- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** US-89 in southern Utah County and SR-96 (29 miles together), a few miles of local routes, and SR-92 (2 miles).
+- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** About 20 miles: SR-96 (9 miles), US-89 on Beck Street and just past I-84 (2 miles each), SR-92 (2 miles), and a few short pieces. They explain only about a tenth of the 2023 Freeway/Expressway VMT gap. The rest is higher TDM volumes on roads both sources put in the group, with I-15 alone nearly half.
 - **In HPMS, not in the TDM.** West Davis Corridor isn't in this model network, and some newer parts of Mountain View Corridor may not be either.
 
 ### Manual Adjustments and Class Quirks
@@ -408,6 +408,7 @@ HPMS VMT is an annual average day and the model's is its daily total, so a few p
 - **Ramps** all count as Freeway/Expressway, including the few on arterial interchanges. Their VMT is in the group total. Their length is listed separately as ramp miles, so centerline miles stay comparable between years and with the TDM.
 
 - **US-89, Farmington to I-84** (mileposts 395.50–406.61), is moved to Freeway/Expressway. HPMS codes it Principal Arterial. It is moved in every year so the trend has no artificial jump, although HPMS shows full access control along all of it only from 2022.
+- **US-89 south of US-6**, from the junction at Thistle to the edge of the model area, is moved in every year, about 16 miles. HPMS codes it Principal Arterial. US-89 through Spanish Fork, Springville, Provo and Orem stays in Arterial/Collector.
 - **West Davis Corridor (SR-177)** is moved to Freeway/Expressway too. HPMS codes it Principal Arterial. It first appears in 2024 and adds 15.6 miles.
 - **Mountain View Corridor (SR-85)** is moved in every year. HPMS codes it Principal Arterial with partial access control. It first appears in 2012 and reaches 27 miles in 2025 as sections open.
 - **2100 North, Lehi (SR-194)**, about 3 miles between Mountain View Corridor and I-15, is moved in every year. HPMS coded it as part of SR-85 through 2017 and as SR-194 from 2018, also Principal Arterial (Minor Arterial in 2011).
@@ -419,7 +420,7 @@ HPMS VMT is an annual average day and the model's is its daily total, so a few p
 - **Legacy Parkway** is held in Freeway/Expressway in every year. HPMS coded it Principal Arterial in 2012 and 2013, and partly in 2011.
 - **Functional class** colors still show HPMS's published codes, so most of these miles appear as Principal Arterial in that view.
 
-The main [Truck Validation report](index.qmd) uses a shorter list of freeways. It doesn't include Mountain View Corridor, 2100 North, Bangerter, US-6, Pioneer Crossing, US-189 or SR-201 west of milepost 8.7, and it counts only freeway ramps as Freeway, so its 2023 totals differ from this page. It also uses an earlier model run, C48.
+The main [Truck Validation report](index.qmd) uses a shorter list of freeways. It doesn't include Mountain View Corridor, 2100 North, Bangerter, US-6, US-89 south of US-6, Pioneer Crossing, US-189 or SR-201 west of milepost 8.7, and it counts only freeway ramps as Freeway, so its 2023 totals differ from this page. It also uses an earlier model run, C48.
 
 ## Summary for the Selected Year
 
