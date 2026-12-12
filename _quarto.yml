@@ -9,11 +9,13 @@ project:
   render:
     - index.qmd
     - vehicle-mix-2025.qmd
+    - hpms-history.qmd
   # Quarto does not copy extension files into the output; the card banners must be listed.
   # The CSVs are the pages' download links.
   resources:
     - _extensions/WFRCAnalytics/wfrc-brand/assets/cards/*.svg
     - data_processed/*.csv
+    - data_processed/hpms_map/*.json  # map layers hpms-history.qmd loads by year
   # Required path: Quarto does not discover a brand file inside an extension.
   brand: _extensions/WFRCAnalytics/wfrc-brand/brand.yml
 
@@ -32,6 +34,8 @@ website:
         text: Truck Validation
       - href: vehicle-mix-2025.qmd
         text: 2025 Vehicle Mix
+      - href: hpms-history.qmd
+        text: Historic HPMS VMT
 
 # Code is never shown on these pages (echo: false), but the copy button still attaches to the
 # hidden source of each OJS cell and shows up as a stray clipboard icon.

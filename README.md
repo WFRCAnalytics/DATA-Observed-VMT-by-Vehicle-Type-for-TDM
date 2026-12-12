@@ -29,6 +29,8 @@ index.qmd                   # the main Truck Validation report (site home page; 
                             # cv-observed-for-tdm.qmd -- the old .html address redirects here)
 vehicle-mix-2025.qmd        # separate page: 2025 FHWA 13-class vehicle mix, Freeway vs. Non-Freeway,
                             # with an interactive station map (linked from the navbar)
+hpms-history.qmd            # separate page: HPMS VMT by vehicle type and centerline miles by road group,
+                            # 2011-2025, with a year-by-year map
 data/
   Summary_SEGID.csv                          # model segment volumes (run C48)
   seg_shp/WFv1000_Segments.*                 # model network shapefile (HPMS fields, route/milepost)
@@ -44,20 +46,26 @@ data/
                                               # slice of a county) -- Box Elder/Weber/Davis/Salt Lake/Utah
   HPMS_FULL_UT_2023.gpkg                     # FHWA's full statewide HPMS extract for Utah, 2023 (large;
                                               # gitignored -- fetched by scripts/fetch_hpms_full_ut_2023.py)
+  hpms_history/HPMS_UT_<year>.gpkg           # FHWA HPMS for Utah, 2011-2025, model area only (gitignored --
+                                              # fetched by scripts/fetch_hpms_history.py)
 data_processed/
   CCS_Reclass_Ratio_2025_2003.csv                        # written by index.qmd (reclass-ratio-export cell)
   Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv         # written by vehicle-mix-2025.qmd (vehicle-mix-2025-export cell)
   Vehicle_Mix_FHWA13_by_Station_2025.csv                 # written by vehicle-mix-2025.qmd (vehicle-mix-2025-export cell)
   HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv     # written by scripts/build_hpms_vmt_by_county_facility.py
   HPMS_2023_VMT_by_County_FacilityType.png               # written by scripts/plot_hpms_vmt_by_county_facility.py
+  HPMS_History_by_SuperDistrict_FunctionalClass.csv      # written by scripts/build_hpms_history.py
+  hpms_map/roads_<year>.json, local_<year>.json          # map layers, written by scripts/build_hpms_history.py
 scripts/
   fetch_hpms_full_ut_2023.py                 # downloads data/HPMS_FULL_UT_2023.gpkg from geo.dot.gov (run manually)
   build_hpms_vmt_by_county_facility.py       # joins the HPMS extract to the super-districts, writes the
                                               # data_processed VMT-by-county-and-facility-type CSV (run manually)
   plot_hpms_vmt_by_county_facility.py        # charts that CSV (run manually)
+  fetch_hpms_history.py                      # downloads every public FHWA HPMS year to data/hpms_history/ (run manually)
+  build_hpms_history.py                      # summarizes those years and writes the map layers (run manually)
 ```
 
-The three `scripts/` are data-prep steps, not part of `quarto render` -- they hit an
+The `scripts/` are data-prep steps, not part of `quarto render` -- they hit an
 external API and take a few minutes, so their output is cached as checked-in CSVs/
 GeoPackages under `data/` and `data_processed/` and just read by the qmds.
 `data/HPMS_FULL_UT_2023.gpkg` itself is gitignored (118MB, over GitHub's 100MB limit) --
@@ -80,7 +88,7 @@ Register a Jupyter kernel matching the `jupyter:` field in the qmds' frontmatter
 python -m ipykernel install --user --name wftdm-docs
 ```
 
-Then render the whole site (both pages) into `_site/`, or preview it with live reload.
+Then render the whole site (every page) into `_site/`, or preview it with live reload.
 Quarto 1.8 or later is required by the `wfrc-brand` extension (CI uses 1.11.9):
 
 ```

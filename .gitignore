@@ -2,6 +2,10 @@
 # Regenerate locally with: python scripts/fetch_hpms_full_ut_2023.py
 data/HPMS_FULL_UT_2023.gpkg
 
+# Multi-year FHWA HPMS downloads (2011-2025).
+# Regenerate locally with: python scripts/fetch_hpms_history.py
+data/hpms_history/
+
 # Quarto website build output and render intermediates
 _site/
 /.quarto/

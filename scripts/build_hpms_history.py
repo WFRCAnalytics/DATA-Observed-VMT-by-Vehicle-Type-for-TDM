@@ -1,0 +1,186 @@
+"""Summarize every usable FHWA HPMS year (2011-2025) by road group, and write map layers.
+
+Reads data/hpms_history/HPMS_UT_<year>.gpkg (scripts/fetch_hpms_history.py) and the model
+super-districts, which define the region. Roads are grouped by HPMS's f_system code, then
+GROUP_OVERRIDES moves a few corridors by hand (f_system itself is left as published):
+  Freeway/Expressway    f_system 1, 2
+  Arterial/Collector    f_system 3, 4, 5, 6
+  Local                 f_system 7
+
+Counting rules, the same for every year:
+  - A section belongs to the super-district holding its centroid.
+  - Centerline miles and VMT use the inventory-direction mainline only. The opposite
+    direction (route ids ending N / NM, or facility_type 6) carries no AADT of its own: the
+    mainline AADT is already two-way. Ramps are kept apart, in "Ramp VMT", because
+    2011-2012 have none and 2017 has AADT on only half of them.
+  - Each milepost counts once. 2011 and 2019 repeat every section, and 2020 repeats much of
+    the network at several segmentations (with matching AADT).
+  - 2015 is skipped: that release holds only about a tenth of the region's network.
+  - A section's VMT is split by vehicle type only if it reports single-unit or combination
+    AADT. Otherwise its VMT goes to "Not Split VMT" rather than being called PC/LT.
+
+Run manually:
+    python scripts/build_hpms_history.py
+
+Writes
+  data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv
+  data_processed/hpms_map/roads_<year>.json   f_system 1-6, one entry per route, class and group
+  data_processed/hpms_map/local_<year>.json   f_system 7
+Map lines are Google-encoded polylines (5 decimals), simplified to about 10 m.
+"""
+
+import json
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import pyogrio
+import shapely
+from pyproj import Transformer
+
+CRS_UTM = 26912
+TO_LONLAT = Transformer.from_crs(CRS_UTM, 4326, always_xy=True)
+YEARS = [2011, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025]
+DSUP_GEOJSON = "data/WFv1000_TAZ__DSUP.geojson"
+OUT_CSV = "data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv"
+OUT_MAP = Path("data_processed/hpms_map")
+GROUPS = {1: "Freeway/Expressway", 2: "Freeway/Expressway", 3: "Arterial/Collector", 4: "Arterial/Collector",
+          5: "Arterial/Collector", 6: "Arterial/Collector", 7: "Local"}
+
+
+# Manual adjustments: (route, begin MP, end MP, road group), applied to every year so a
+# corridor never switches groups mid-trend. A section moves if its midpoint is in the range.
+# To move another road, add a line here and re-run this script; the page reads the result.
+GROUP_OVERRIDES = [
+    ("0089", 395.50, 406.61, "Freeway/Expressway"),  # US-89, Farmington (Legacy/I-15) to I-84; HPMS f_system 3
+    ("0177", 0.00, 99.00, "Freeway/Expressway"),     # West Davis Corridor, all of it (opened 2024); HPMS f_system 3
+]
+
+
+def road_group(g):
+    group = g["f_system"].map(GROUPS).fillna("Unclassified")
+    route = g["routeid"].str.extract(r"^(\d{4})PM?$")[0]
+    mid = (g["beginpoint"] + g["endpoint"]) / 2
+    for rt, lo, hi, name in GROUP_OVERRIDES:
+        group[(route == rt) & mid.between(lo, hi)] = name
+    return group
+
+
+def drop_stray_start(line):
+    """2019 lines begin with a stray copy of their end point, so they double back; drop it."""
+    xy = shapely.get_coordinates(line)
+    return shapely.linestrings(xy[1:]) if len(xy) > 2 and (xy[0] == xy[-1]).all() else line
+
+
+def load(year, dsup):
+    g = pyogrio.read_dataframe(f"data/hpms_history/HPMS_UT_{year}.gpkg").to_crs(CRS_UTM)
+    g = g[g.geometry.notna() & (g["endpoint"] > g["beginpoint"])]
+    g = g.drop_duplicates(["routeid", "beginpoint", "endpoint"]).reset_index(drop=True)
+    if year == 2019:
+        g["geometry"] = [drop_stray_start(x) for x in g.geometry]
+    pts = g[["geometry"]].set_geometry(g.geometry.centroid)
+    hit = gpd.sjoin(pts, dsup[["DSUP_NAME", "geometry"]], predicate="within")
+    hit = hit[~hit.index.duplicated()]
+    g = g.loc[hit.index].assign(DSUP_NAME=hit["DSUP_NAME"])
+
+    rid = g["routeid"]
+    g["ramp"] = rid.str.match(r"^\d{4}[PN][RC]") | g["facility_type"].eq(4)
+    g["opposite"] = (rid.str.match(r"^\d{4}NM?$") | g["facility_type"].eq(6)) & ~g["ramp"]
+    g["f_system"] = g["f_system"].fillna(0).astype(int)
+    g["Road Group"] = road_group(g)
+
+    # Length not already covered by an earlier section of the same route. Sections with
+    # AADT go first at each milepost so a blank copy never hides a counted one.
+    g["blank"] = ~g["aadt"].gt(0)
+    g = g.sort_values(["routeid", "beginpoint", "blank", "endpoint"])
+    reached = g.groupby("routeid")["endpoint"].cummax().groupby(g["routeid"]).shift()
+    g["mi"] = (g["endpoint"] - np.fmax(g["beginpoint"], reached)).clip(lower=0)
+    return g[g["mi"] > 1e-6].copy()
+
+
+def summarize(g, year):
+    g = g[~g["opposite"]].copy()
+    g["aadt"] = g["aadt"].fillna(0)
+    su, cu = g["aadt_single_unit"].fillna(0), g["aadt_combination"].fillna(0)
+    split = (su + cu) > 0
+    main = ~g["ramp"]
+    vmt = g["aadt"] * g["mi"]
+    g["Centerline Miles"] = g["mi"].where(main, 0)
+    g["Miles with AADT"] = g["mi"].where(main & (g["aadt"] > 0), 0)
+    g["Total VMT"] = vmt.where(main, 0)
+    g["PC/LT VMT"] = ((g["aadt"] - su - cu) * g["mi"]).where(main & split, 0)
+    g["MD VMT"] = (su * g["mi"]).where(main, 0)
+    g["HV VMT"] = (cu * g["mi"]).where(main, 0)
+    g["Not Split VMT"] = vmt.where(main & ~split, 0)
+    g["Ramp VMT"] = vmt.where(~main, 0)
+    cols = ["Centerline Miles", "Miles with AADT", "Total VMT", "PC/LT VMT", "MD VMT", "HV VMT", "Not Split VMT", "Ramp VMT"]
+    s = g.groupby(["DSUP_NAME", "f_system", "Road Group"])[cols].sum().reset_index()
+    s.insert(0, "Year", year)
+    return s
+
+
+def encode(coords):
+    """Google encoded polyline, 5 decimals, from an (n, 2) lon/lat array."""
+    q = np.round(coords[:, ::-1] * 1e5).astype(int)
+    out = []
+    for d in np.diff(q, axis=0, prepend=np.zeros((1, 2), int)).ravel().tolist():
+        v = ~(d << 1) if d < 0 else d << 1
+        while v >= 0x20:
+            out.append(chr((0x20 | (v & 0x1F)) + 63))
+            v >>= 5
+        out.append(chr(v + 63))
+    return "".join(out)
+
+
+def encode_lines(geoms):
+    """Merge, simplify (meters) and encode an array of UTM lines."""
+    parts = shapely.get_parts(shapely.line_merge(shapely.unary_union(geoms)))
+    out = []
+    for p in shapely.simplify(parts, 10):
+        xy = shapely.get_coordinates(p)
+        out.append(encode(np.column_stack(TO_LONLAT.transform(xy[:, 0], xy[:, 1]))))
+    return out
+
+
+def write_map(g, year):
+    g = g[~g["ramp"] & ~g["opposite"]]
+    geoms = shapely.force_2d(g.geometry.values)
+    # plain DataFrame + index arrays: iterating GeoDataFrame groups is very slow for ~60K local routes
+    d = pd.DataFrame(g.drop(columns="geometry")).reset_index(drop=True)
+    roads, local = [], []
+    for (rid, fs, group), idx in d.groupby(["routeid", "f_system", "Road Group"]).indices.items():
+        if fs == 7:
+            local += encode_lines(geoms[idx])
+        elif 1 <= fs <= 6:
+            mi, aadt = d["mi"].values[idx], d["aadt"].fillna(0).values[idx]
+            vmi = mi[aadt > 0].sum()
+            roads.append({
+                "r": rid, "f": int(fs), "g": group, "mi": round(float(mi.sum()), 2),
+                "v": int(round((mi * aadt).sum() / vmi)) if vmi > 0 else None,
+                "l": encode_lines(geoms[idx]),
+            })
+    for name, obj in [("roads", roads), ("local", local)]:
+        (OUT_MAP / f"{name}_{year}.json").write_text(json.dumps(obj, separators=(",", ":")), encoding="utf-8")
+
+
+def main():
+    OUT_MAP.mkdir(parents=True, exist_ok=True)
+    dsup = gpd.read_file(DSUP_GEOJSON).to_crs(CRS_UTM)
+    rows = []
+    for year in YEARS:
+        g = load(year, dsup)
+        rows.append(summarize(g, year))
+        write_map(g, year)
+        print(year, "done", flush=True)
+    out = pd.concat(rows, ignore_index=True)
+    parts = out[["PC/LT VMT", "MD VMT", "HV VMT", "Not Split VMT"]].sum(axis=1)
+    assert np.allclose(parts, out["Total VMT"], atol=1), "vehicle types don't add to total VMT"
+    out.round(2).to_csv(OUT_CSV, index=False)
+    t = out.groupby(["Road Group", "Year"])[out.columns[4:].tolist()].sum()
+    t.iloc[:, 2:] /= 1e6
+    print(t.round(2).to_string())
+
+
+if __name__ == "__main__":
+    main()

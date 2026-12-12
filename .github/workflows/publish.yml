@@ -35,7 +35,7 @@ jobs:
       - name: Register Jupyter kernel
         run: python -m ipykernel install --user --name wftdm-docs
 
-      # Renders the whole website project (_quarto.yml: index.qmd + vehicle-mix-2025.qmd)
+      # Renders the whole website project (_quarto.yml: every page it lists)
       # into _site/ and pushes it to the gh-pages branch.
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
