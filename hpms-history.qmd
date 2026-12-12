@@ -1,6 +1,6 @@
 ---
 title: Historic HPMS VMT by Vehicle Type
-subtitle: "Freeway/Expressway, Arterial/Collector and Local roads, 2011–2025"
+subtitle: "Freeway/Expressway, Arterial/Collector and Local roads, 2011–2025, with trends to 2055"
 jupyter: wftdm-docs
 echo: false
 warning: false
@@ -17,43 +17,41 @@ hist = pd.read_csv("data_processed/HPMS_History_by_SuperDistrict_FunctionalClass
 reg = hist.groupby(["Year", "Road Group"])[list(hist.columns[4:])].sum()
 
 
-def vmt(year, group):
-    return reg.loc[(year, group), "Total VMT"]
-
-
-def pct_change(group, y0, y1):
-    return (vmt(y1, group) / vmt(y0, group) - 1) * 100
-
-
 # Arterial/Collector without minor collectors (f_system 6), which some years leave out
 ac35 = hist[(hist["Road Group"] == "Arterial/Collector") & (hist["f_system"] != 6)].groupby("Year")["Total VMT"].sum()
 ac35_change = (ac35[2025] / ac35[2011] - 1) * 100
 local = reg.xs("Local", level="Road Group")
 
 FE, AC = "Freeway/Expressway", "Arterial/Collector"
+# Freeway/Expressway without ramps, which several years leave out
+fe_main = (hist[hist["Road Group"] == FE].groupby("Year")[["Total VMT", "Ramp VMT"]].sum()).eval("`Total VMT` - `Ramp VMT`")
+fe_change = (fe_main[2025] / fe_main[2011] - 1) * 100
+tdm = pd.read_csv("data_processed/TDM_C48_by_SuperDistrict_RoadGroup.csv")
 
 # Area extents for the map: super-districts, and all of them together
 dsup = gpd.read_file("data/WFv1000_TAZ__DSUP.geojson").to_crs(4326)
 bounds = {n: g.total_bounds for n, g in dsup.groupby("DSUP_NAME")} | {"All counties": dsup.total_bounds}
 ojs_define(
+    tdm_hist=tdm,
     hpms_hist=hist.rename(columns={"Road Group": "group"}),
     hpms_bounds={n: [[float(b[1]), float(b[0])], [float(b[3]), float(b[2])]] for n, b in bounds.items()},
 )
 ```
 
-This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source here. Roads are grouped by HPMS's functional class code (`f_system`), with six corridors moved by hand:
+This page follows daily VMT and centerline miles in the five-county model area through every usable year of FHWA's Highway Performance Monitoring System (HPMS) data for Utah. HPMS is the only source of observed data. The travel demand model (TDM) appears only for comparison, beside the map and in one table. Roads are grouped by HPMS's functional class code (`f_system`), with ramps and six corridors moved by hand:
 
 | Road group | HPMS functional classes |
 |---|---|
-| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus US-89 (Farmington to I-84), West Davis Corridor, Mountain View Corridor, 2100 North in Lehi, Bangerter Highway and all of SR-201 |
+| **Freeway/Expressway** | 1 Interstate, 2 Other Freeway & Expressway, plus all ramps, US-89 (Farmington to I-84), West Davis Corridor, Mountain View Corridor, 2100 North in Lehi, Bangerter Highway and SR-201 west of I-15 |
 | **Arterial/Collector** | 3 Principal Arterial, 4 Minor Arterial, 5 Major Collector, 6 Minor Collector, except those six corridors |
 | **Local** | 7 Local |
 
 **What the data shows**
 
-- **Freeway/Expressway** VMT grew `{python} f"{pct_change(FE, 2011, 2025):.0f}"`% from 2011 to 2025, from `{python} f"{vmt(2011, FE)/1e6:.1f}"` to `{python} f"{vmt(2025, FE)/1e6:.1f}"` million a day. Centerline miles went from `{python} f"{reg.loc[(2011, FE), 'Centerline Miles']:.0f}"` to `{python} f"{reg.loc[(2025, FE), 'Centerline Miles']:.0f}"`, almost all from Mountain View Corridor opening in stages and West Davis Corridor opening in 2024.
+- **Freeway/Expressway** VMT grew `{python} f"{fe_change:.0f}"`% from 2011 to 2025, from `{python} f"{fe_main[2011]/1e6:.1f}"` to `{python} f"{fe_main[2025]/1e6:.1f}"` million a day, leaving out ramps because the early years don't have them. With ramps, 2025 is `{python} f"{reg.loc[(2025, FE), 'Total VMT']/1e6:.1f}"` million. Centerline miles went from `{python} f"{reg.loc[(2011, FE), 'Centerline Miles']:.0f}"` to `{python} f"{reg.loc[(2025, FE), 'Centerline Miles']:.0f}"`, almost all from Mountain View Corridor opening in stages and West Davis Corridor opening in 2024.
 - **Arterial/Collector** VMT grew `{python} f"{ac35_change:.0f}"`% over the same period, leaving out minor collectors because several years omit them.
 - **Local** has no usable VMT trend. In 2025 only `{python} f"{local.loc[2025, 'Miles with AADT']:.0f}"` of `{python} f"{local.loc[2025, 'Centerline Miles']:,.0f}"` local miles have a traffic volume.
+- **If past growth simply continues**, 2055 VMT would be roughly 50 to 70 million a day on Freeway/Expressway and 35 to 45 million on Arterial/Collector. See [Trends and Projections to 2055](#trends-and-projections-to-2055).
 - **Medium and heavy trucks** can be followed from 2014 on freeways, but the reported medium-truck volumes drop by about half between 2016 and 2017 and by about a third between 2024 and 2025. Drops that sudden look like changes in how trucks were estimated, not changes in traffic.
 
 ## How Far Back the Data Goes
@@ -75,6 +73,19 @@ The source goes back to **2011**. Two years are missing: FHWA hosts no **2021** 
 
 : HPMS coverage of the region by data year {tbl-colwidths="[12,24,18,20,26]"}
 
+**Suggested years to leave out**
+
+| Year | Suggestion | Why |
+|---|---|---|
+| 2015 | Leave out everywhere | Only about 10% of the network |
+| 2021 | Nothing to use | Not published for Utah |
+| 2017 | Leave out of trends | No minor collectors, and volumes on only about half the ramps |
+| 2020 | Leave out of trends | Complete, but pandemic travel was about 12% below 2019 |
+| 2011–2012 | Keep for total VMT, leave out for trucks and ramps | Main roads are complete, but there are no ramps and no truck volumes |
+| 2013 | Keep for total VMT, leave out for trucks | No truck volumes |
+| 2018 | Keep | Missing about 2 miles of SR-201, which is too small to matter |
+| 2025 | Keep, but check | Arterial volumes jump on a few routes, such as Pioneer Crossing (SR-145) up 59% per mile from 2024, and the medium-truck method seems to change |
+
 **Trends this supports**
 
 | Trend | Years | Confidence |
@@ -89,7 +100,7 @@ The source goes back to **2011**. Two years are missing: FHWA hosts no **2021** 
 
 ## Map by Year
 
-Pick an area, then move the slider or press play to step through the years. The area also applies to every table and chart below. Switch the colors to **Functional class** to see which HPMS classes make up each group. Hover over a road for its route, class and average AADT.
+Pick an area, then move the slider or press play to step through the years. The area also applies to every table and chart below. HPMS for the chosen year is on the left and the TDM is on the right, and the two maps pan and zoom together. Switch the colors to **Functional class** to see which classes make up each group. Hover over a road for its route, class and volume.
 
 ```{ojs}
 //| label: hist-setup
@@ -100,6 +111,7 @@ histAllYears = d3.range(2011, 2026)
 histGroups = ["Freeway/Expressway", "Arterial/Collector", "Local"]
 histGroupColor = ({ "Freeway/Expressway": "#6a4ce2", "Arterial/Collector": "#f47230", Local: "#1b9e8a" })
 histClasses = ({
+  0: { name: "Not coded", color: "#7d8a92", weight: 1.25 },
   1: { name: "1 Interstate", color: "#3d21b0", weight: 4 },
   2: { name: "2 Other Freeway & Expressway", color: "#b07cf5", weight: 4 },
   3: { name: "3 Principal Arterial", color: "#a83c08", weight: 2.5 },
@@ -108,6 +120,15 @@ histClasses = ({
   6: { name: "6 Minor Collector", color: "#8d7b5a", weight: 1.75 },
   7: { name: "7 Local", color: "#1b9e8a", weight: 0.75 },
 })
+tdmClasses = ({
+  Freeway: { rank: 1, color: "#3d21b0", weight: 4, group: "Freeway/Expressway" },
+  Expressway: { rank: 2, color: "#b07cf5", weight: 4, group: "Freeway/Expressway" },
+  "Principal Arterial": { rank: 3, color: "#a83c08", weight: 2.5, group: "Arterial/Collector" },
+  "Minor Arterial": { rank: 4, color: "#f47230", weight: 2, group: "Arterial/Collector" },
+  Collector: { rank: 5, color: "#e0a020", weight: 1.75, group: "Arterial/Collector" },
+  Local: { rank: 6, color: "#1b9e8a", weight: 1.5, group: "Local" },
+})
+histLegend = (items) => items.map(([k, v]) => html`<div><span style="display:inline-block;width:16px;height:4px;background:${v};margin-right:6px;vertical-align:middle;"></span>${k}</div>`)
 histTypes = [
   { key: "PC/LT VMT", name: "PC + LT", color: "#2a78d6" },
   { key: "MD VMT", name: "MD", color: "#008300" },
@@ -115,6 +136,7 @@ histTypes = [
   { key: "Not Split VMT", name: "No truck data", color: "#a3adb3" },
 ]
 histRows = transpose(hpms_hist)
+tdmRows = transpose(tdm_hist)
 histInt = d3.format(",.0f")
 histMil = (v) => `${(v / 1e6).toFixed(2)}M`
 histPct = (v) => (Number.isFinite(v) ? `${v.toFixed(1)}%` : "—")
@@ -123,9 +145,10 @@ histPct = (v) => (Number.isFinite(v) ? `${v.toFixed(1)}%` : "—")
 histSum = (year, group, area) => {
   const rows = histRows.filter((d) => d.Year === year && d.group === group && (area === "All counties" || d.DSUP_NAME === area));
   const o = { year, group };
-  for (const k of ["Centerline Miles", "Miles with AADT", "Total VMT", ...histTypes.map((t) => t.key)]) o[k] = d3.sum(rows, (d) => d[k]);
+  for (const k of ["Centerline Miles", "Miles with AADT", "Ramp Miles", "Ramp VMT", "Total VMT", ...histTypes.map((t) => t.key)]) o[k] = d3.sum(rows, (d) => d[k]);
   o.split = o["Total VMT"] - o["Not Split VMT"];
-  o.coverage = o["Total VMT"] ? (o.split / o["Total VMT"]) * 100 : NaN;
+  const main = o["Total VMT"] - o["Ramp VMT"]; // ramps never report trucks
+  o.coverage = main ? (o.split / main) * 100 : NaN;
   o.mdPct = o.split ? (o["MD VMT"] / o.split) * 100 : NaN;
   o.hvPct = o.split ? (o["HV VMT"] / o.split) * 100 : NaN;
   return o;
@@ -201,6 +224,7 @@ viewof histYear = {
 viewof histMapOpts = Inputs.form({
   color: Inputs.radio(["Road group", "Functional class"], { value: "Road group", label: "Color by:" }),
   show: Inputs.checkbox(histGroups, { value: histGroups, label: "Show:" }),
+  extra: Inputs.checkbox(["Ramps (HPMS)", "TDM map"], { value: ["Ramps (HPMS)", "TDM map"], label: "Also show:" }),
 })
 ```
 
@@ -208,24 +232,56 @@ viewof histMapOpts = Inputs.form({
 //| label: hist-map
 
 histMap = {
-  const container = html`<div style="height:760px;border:1px solid var(--wfrc-card-line, #d9e0e5);border-radius:10px;"></div>`;
+  const pane = () => html`<div style="height:760px;"></div>`;
+  const frame = (title, p) => html`<div style="flex:1 1 300px;min-width:0;">
+    <div style="font-weight:600;font-size:14px;margin:2px 0 4px;">${title}</div>
+    <div style="border:1px solid var(--wfrc-card-line, #d9e0e5);border-radius:10px;overflow:hidden;">${p}</div></div>`;
+  const panes = [pane(), pane()];
+  const titles = [html`<span>HPMS</span>`, html`<span>TDM segments (run C48)</span>`];
+  const frames = panes.map((p, i) => frame(titles[i], p));
+  const container = html`<div style="display:flex;flex-wrap:wrap;gap:10px;">${frames}</div>`;
   yield container;
-  const map = L.map(container, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.25 });
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
-    maxZoom: 16,
-  }).addTo(map);
-  map.fitBounds(histBounds["All counties"]);
-  const legend = L.control({ position: "bottomright" });
-  legend.onAdd = () => (container.legend = html`<div style="background:#fff;color:#16232c;padding:6px 10px;font-size:12px;line-height:1.6;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.25);"></div>`);
-  legend.addTo(map);
-  container.map = map;
-  container.roads = L.layerGroup().addTo(map);
-  // Thin lines when zoomed out, so dense areas stay readable
-  container.scale = () => Math.max(0.45, Math.min(2, 0.5 * 2 ** ((map.getZoom() - 9) / 2)));
-  map.on("zoomend", () => container.roads.eachLayer((l) => l.setStyle({ weight: l.options.base * container.scale() })));
-  invalidation.then(() => map.remove());
-  yield container; // re-yield so the drawing cell sees the map
+
+  const views = panes.map((p) => {
+    const map = L.map(p, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.25, zoomAnimation: false });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+      maxZoom: 16,
+    }).addTo(map);
+    map.fitBounds(histBounds["All counties"]);
+    const v = { map, roads: L.layerGroup().addTo(map), box: html`<div style="background:#fff;color:#16232c;padding:6px 10px;font-size:12px;line-height:1.6;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.25);"></div>` };
+    const legend = L.control({ position: "bottomleft" });
+    legend.onAdd = () => v.box;
+    legend.addTo(map);
+    // Thin lines when zoomed out, so dense areas stay readable
+    v.scale = () => Math.max(0.45, Math.min(2, 0.5 * 2 ** ((map.getZoom() - 9) / 2)));
+    map.on("zoomend", () => v.roads.eachLayer((l) => l.setStyle({ weight: l.options.base * v.scale() })));
+    return v;
+  });
+
+  // Keep the two maps on the same view
+  let syncing = false;
+  views.forEach((v, i) => v.map.on("move", () => {
+    if (syncing) return;
+    syncing = true;
+    const other = views[1 - i].map;
+    if (frames[1].style.display !== "none") other.setView(v.map.getCenter(), v.map.getZoom(), { animate: false });
+    syncing = false;
+  }));
+
+  container.views = views;
+  container.titles = titles;
+  container.showTdm = (on) => {
+    const center = views[0].map.getCenter(), zoom = views[0].map.getZoom();
+    const was = frames[1].style.display !== "none";
+    if (was === on) return;
+    frames[1].style.display = on ? "" : "none";
+    syncing = true;
+    for (const v of on ? views : [views[0]]) { v.map.invalidateSize({ animate: false }); v.map.setView(center, zoom, { animate: false }); }
+    syncing = false;
+  };
+  invalidation.then(() => views.forEach((v) => v.map.remove()));
+  yield container; // re-yield so the drawing cells see the maps
 }
 ```
 
@@ -234,7 +290,7 @@ histMap = {
 //| output: false
 
 {
-  if (histMap.map) histMap.map.fitBounds(histBounds[histArea]);
+  if (histMap.views) histMap.views[0].map.fitBounds(histBounds[histArea]);
 }
 ```
 
@@ -242,10 +298,12 @@ histMap = {
 //| label: hist-map-draw
 
 {
-  if (!histMap.roads) return html``;
+  if (!histMap.views) return html``;
+  const [view] = histMap.views;
   const year = histYear;
   const byGroup = histMapOpts.color === "Road group";
   const shown = new Set(histMapOpts.show);
+  const ramps = histMapOpts.extra.includes("Ramps (HPMS)");
   const colorOf = (f, group) => (byGroup ? histGroupColor[group] : histClasses[f].color);
 
   let stale = false;
@@ -258,26 +316,21 @@ histMap = {
   }
   if (stale) return;
 
-  const layers = histMap.roads;
-  layers.clearLayers();
-  if (local.length) L.polyline(local.map(histDecode), { color: colorOf(7, "Local"), base: 1, weight: histMap.scale(), opacity: 0.8, interactive: false }).addTo(layers);
-  const drawn = roads.filter((d) => shown.has(d.g));
+  view.roads.clearLayers();
+  if (local.length) L.polyline(local.map(histDecode), { color: colorOf(7, "Local"), base: 1, weight: view.scale(), opacity: 0.8, interactive: false }).addTo(view.roads);
+  const drawn = roads.filter((d) => shown.has(d.g) && (ramps || !d.ramp));
   // Freeway/Expressway last, then by class, so the biggest roads draw on top
-  for (const d of d3.sort(drawn, (d) => d.g === histGroups[0], (d) => -d.f)) {
+  for (const d of d3.sort(drawn, (d) => d.g === histGroups[0], (d) => !d.ramp, (d) => -d.f)) {
     const c = histClasses[d.f];
-    const weight = d.g === histGroups[0] ? 4 : c.weight;
-    L.polyline(d.l.map(histDecode), { color: colorOf(d.f, d.g), base: weight, weight: weight * histMap.scale(), opacity: 0.95 })
-      .bindTooltip(`<b>Route ${d.r.replace(/PM?$/, "")}</b><br>HPMS class: ${c.name}<br>Road group: ${d.g}<br>${d.mi.toFixed(1)} mi here · avg AADT ${d.v == null ? "not reported" : histInt(d.v)}`, { sticky: true })
-      .addTo(layers);
+    const weight = d.ramp ? 1.25 : d.g === histGroups[0] ? 4 : c.weight;
+    L.polyline(d.l.map(histDecode), { color: colorOf(d.f, d.g), base: weight, weight: weight * view.scale(), opacity: 0.95 })
+      .bindTooltip(`<b>${d.ramp ? "Ramp" : "Route"} ${d.r.replace(/PM?$/, "")}</b><br>HPMS class: ${c.name}<br>Road group: ${d.g}<br>${d.mi.toFixed(1)} mi here · avg AADT ${d.v == null ? "not reported" : histInt(d.v)}`, { sticky: true })
+      .addTo(view.roads);
   }
-
-  const items = byGroup
+  histMap.titles[0].textContent = `HPMS ${year}`;
+  view.box.replaceChildren(...histLegend(byGroup
     ? histGroups.filter((g) => shown.has(g)).map((g) => [g, histGroupColor[g]])
-    : Object.entries(histClasses).filter(([f]) => (+f === 7 ? shown.has("Local") : drawn.some((d) => d.f === +f))).map(([, c]) => [c.name, c.color]);
-  histMap.legend.replaceChildren(
-    html`<div style="font-weight:600;">${year}</div>`,
-    ...items.map(([k, v]) => html`<div><span style="display:inline-block;width:16px;height:4px;background:${v};margin-right:6px;vertical-align:middle;"></span>${k}</div>`)
-  );
+    : Object.entries(histClasses).filter(([f]) => (+f === 7 ? shown.has("Local") : drawn.some((d) => d.f === +f))).map(([, c]) => [c.name, c.color])));
 
   return [2020, 2022, 2023, 2024, 2025].includes(year) || !shown.has("Local")
     ? html``
@@ -285,18 +338,96 @@ histMap = {
 }
 ```
 
-**Manual adjustments and class quirks**
+```{ojs}
+//| label: hist-tdm-draw
+
+{
+  if (!histMap.views) return html``;
+  const on = histMapOpts.extra.includes("TDM map");
+  histMap.showTdm(on);
+  if (!on) return html``;
+  const view = histMap.views[1];
+  const byGroup = histMapOpts.color === "Road group";
+  const shown = new Set(histMapOpts.show);
+  let stale = false;
+  invalidation.then(() => (stale = true));
+  let segs;
+  try {
+    segs = await histLoad("tdm_segments");
+  } catch (e) {
+    return html`<div class="text-danger small">${e.message}</div>`;
+  }
+  if (stale) return;
+  view.roads.clearLayers();
+  for (const d of d3.sort(segs.filter((d) => shown.has(d.g)), (d) => -tdmClasses[d.c].rank)) {
+    const c = tdmClasses[d.c];
+    const weight = d.g === histGroups[0] ? 4 : d.g === "Local" ? 1.5 : c.weight;
+    L.polyline(d.l.map(histDecode), { color: byGroup ? histGroupColor[d.g] : c.color, base: weight, weight: weight * view.scale(), opacity: 0.95 })
+      .bindTooltip(`<b>Segment ${d.s}</b>${d.n ? ` ${d.n}` : ""}<br>TDM class: ${d.c}<br>Road group: ${d.g}<br>${d.mi.toFixed(1)} mi · daily volume ${histInt(d.v)}`, { sticky: true })
+      .addTo(view.roads);
+  }
+  view.box.replaceChildren(...histLegend(byGroup
+    ? histGroups.filter((g) => shown.has(g)).map((g) => [g, histGroupColor[g]])
+    : Object.entries(tdmClasses).filter(([, c]) => shown.has(c.group)).map(([k, c]) => [k, c.color])));
+  return html``;
+}
+```
+
+### Which TDM Map to Use
+
+Use the **segment** map, not the link map. It is the one shown here.
+
+| | Segments | Links |
+|---|---|---|
+| **Lines** | One line per road, like HPMS | One line per direction, so miles double on many roads |
+| **Location key** | Route and milepost, the same system as HPMS | Node pairs. Most links also carry a segment ID, so link results can be rolled up to segments |
+| **Ramps** | Left out | Included |
+| **Local streets** | Only a few | Stood in for by centroid connectors, which aren't real roads |
+| **Best for** | Comparing classes, miles and VMT | Checking ramps or a single direction |
+
+Because segments have no ramps, compare them with HPMS without ramps, as this table does. It uses 2023 HPMS, the same year the main report compares with this model run.
+
+```{ojs}
+//| label: hist-tdm-table
+
+{
+  const inArea = (d) => histArea === "All counties" || d.DSUP_NAME === histArea;
+  const rows = histGroups.map((g) => {
+    const h = histSum(2023, g, histArea);
+    const t = tdmRows.filter((d) => d["Road Group"] === g && inArea(d));
+    return { g, hm: h["Centerline Miles"], hv: h["Total VMT"] - h["Ramp VMT"], tm: d3.sum(t, (d) => d["Centerline Miles"]), tv: d3.sum(t, (d) => d["Total VMT"]) };
+  });
+  const td = (v) => html`<td style="text-align:right">${v}</td>`;
+  const diff = (a, b) => (b ? `${a >= b ? "+" : "−"}${Math.abs((a / b - 1) * 100).toFixed(0)}%` : "—");
+  return html`<div class="table-responsive"><table class="table table-sm table-striped small caption-top">
+    <caption>${histArea}: HPMS 2023 without ramps, and TDM run C48</caption>
+    <thead><tr><th>Road group</th>${["HPMS miles", "TDM miles", "Miles difference", "HPMS VMT", "TDM VMT", "VMT difference"].map((h) => html`<th style="text-align:right">${h}</th>`)}</tr></thead>
+    <tbody>${rows.map((r) => html`<tr><td>${r.g}</td>${td(histInt(r.hm))}${td(histInt(r.tm))}${td(r.g === "Local" ? "—" : diff(r.tm, r.hm))}${td(histInt(r.hv))}${td(histInt(r.tv))}${td(r.g === "Local" ? "—" : diff(r.tv, r.hv))}</tr>`)}</tbody></table></div>`;
+}
+```
+
+HPMS VMT is an annual average day and the model's is its daily total, so a few percent of difference is expected. Local roads can't be compared: the model has few of them, and HPMS has almost no local volumes.
+
+**Where the two maps still differ**
+
+- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** These are mostly rural or canyon roads the model calls Expressway: US-6 through Spanish Fork Canyon (48 miles), US-89 in southern Utah County and SR-96 (29 miles together), and Provo Canyon (US-189, 10 miles). In the urban area they are Pioneer Crossing (SR-145, 7 miles) and SR-92 (3 miles).
+- **In HPMS, not in the TDM.** West Davis Corridor isn't in this model network, and some newer parts of Mountain View Corridor may not be either.
+- **In both as Freeway/Expressway.** The Interstates, Legacy, SR-201 west of I-15, US-89 from Farmington to I-84, Bangerter, Mountain View Corridor and 2100 North, apart from short end pieces.
+
+### Manual Adjustments and Class Quirks
+
+- **Ramps** all count as Freeway/Expressway, including the few on arterial interchanges. Their VMT is in the group total. Their length is listed separately as ramp miles, so centerline miles stay comparable between years and with the TDM.
 
 - **US-89, Farmington to I-84** (mileposts 395.50–406.61), is moved to Freeway/Expressway. HPMS codes it Principal Arterial. It is moved in every year so the trend has no artificial jump, although HPMS shows full access control along all of it only from 2022.
 - **West Davis Corridor (SR-177)** is moved to Freeway/Expressway too. HPMS codes it Principal Arterial. It first appears in 2024 and adds 15.6 miles.
 - **Mountain View Corridor (SR-85)** is moved in every year. HPMS codes it Principal Arterial with partial access control. It first appears in 2012 and reaches 27 miles in 2025 as sections open.
 - **2100 North, Lehi (SR-194)**, about 3 miles between Mountain View Corridor and I-15, is moved in every year. HPMS coded it as part of SR-85 through 2017 and as SR-194 from 2018, also Principal Arterial (Minor Arterial in 2011).
 - **Bangerter Highway (SR-154)**, about 24 miles, is moved in every year. HPMS codes nearly all of it Principal Arterial with partial access control.
-- **SR-201**, about 18 miles, is moved along its whole length in every year. HPMS codes only about 8 miles of it (10 in 2011–2013) as Other Freeway & Expressway. The move adds the western end toward I-80 (Principal Arterial) and about 1.5 miles of 2100 South, from I-15 to State Street (Minor Arterial). The 2018 file is missing about 2 miles of the route.
+- **SR-201** is moved from its west end near I-80 to I-15, about 17 miles, in every year. HPMS codes only about 8 of those miles (10 in 2011–2013) as Other Freeway & Expressway. The last 1.5 miles, on 2100 South east of I-15, stay in Arterial/Collector. The 2018 file is missing about 2 miles of the route.
+- **Legacy Parkway** is held in Freeway/Expressway in every year. HPMS coded it Principal Arterial in 2012 and 2013, and partly in 2011.
 - **Functional class** colors still show HPMS's published codes, so most of these miles appear as Principal Arterial in that view.
-- **Legacy Parkway and SR-201** west of I-15 are the only roads HPMS codes as class 2 in the region. Legacy is missing from that class in 2012 and 2013, so freeway miles are 7 to 12 miles short in those years.
 
-The main [Truck Validation report](index.qmd) also counts US-89 as Freeway, but not Mountain View Corridor, 2100 North, Bangerter or the rest of SR-201, and it includes ramps, so its 2023 totals differ from this page.
+The main [Truck Validation report](index.qmd) uses a shorter list of freeways. It doesn't include Mountain View Corridor, 2100 North, Bangerter or SR-201 west of milepost 8.7, and it counts only freeway ramps as Freeway, so its 2023 totals differ from this page.
 
 ## Summary for the Selected Year
 
@@ -308,19 +439,123 @@ This table follows the area and the year slider above the map.
 {
   const rows = histGroups.map((g) => histSum(histYear, g, histArea));
   const total = { group: "All groups" };
-  for (const k of ["Centerline Miles", "Miles with AADT", "Total VMT", ...histTypes.map((t) => t.key)]) total[k] = d3.sum(rows, (r) => r[k]);
+  for (const k of ["Centerline Miles", "Miles with AADT", "Ramp Miles", "Total VMT", ...histTypes.map((t) => t.key)]) total[k] = d3.sum(rows, (r) => r[k]);
   const td = (v) => html`<td style="text-align:right">${v}</td>`;
   const row = (r) => html`<tr style="${r.group === "All groups" ? "font-weight:600;" : ""}">
-    <td>${r.group}</td>${td(d3.format(",.1f")(r["Centerline Miles"]))}${td(d3.format(",.1f")(r["Miles with AADT"]))}${td(histInt(r["Total VMT"]))}
+    <td>${r.group}</td>${td(d3.format(",.1f")(r["Centerline Miles"]))}${td(d3.format(",.1f")(r["Miles with AADT"]))}${td(d3.format(",.1f")(r["Ramp Miles"]))}${td(histInt(r["Total VMT"]))}
     ${histTypes.map((t) => td(t.key !== "Not Split VMT" && r["Not Split VMT"] >= r["Total VMT"] ? "—" : histInt(r[t.key])))}</tr>`;
   return html`<div class="table-responsive"><table class="table table-sm table-striped small caption-top">
     <caption>${histYear}, ${histArea}: centerline miles and daily VMT</caption>
-    <thead><tr><th>Road group</th>${["Centerline miles", "Miles with AADT", "Total VMT", "PC + LT VMT", "MD VMT", "HV VMT", "VMT with no truck data"].map((h) => html`<th style="text-align:right">${h}</th>`)}</tr></thead>
+    <thead><tr><th>Road group</th>${["Centerline miles", "Miles with AADT", "Ramp miles", "Total VMT", "PC + LT VMT", "MD VMT", "HV VMT", "VMT with no truck data"].map((h) => html`<th style="text-align:right">${h}</th>`)}</tr></thead>
     <tbody>${[...rows, total].map(row)}</tbody></table></div>`;
 }
 ```
 
-VMT on roads with no truck volumes is kept in its own column. Counting it as PC + LT would hide the missing trucks.
+VMT on roads with no truck volumes is kept in its own column. Counting it as PC + LT would hide the missing trucks. Ramps never report trucks, so all ramp VMT is in that column.
+
+## Trends and Projections to 2055
+
+Each road group's past VMT, extended to 2055 two ways:
+
+- **Straight line:** the same amount of VMT is added each year.
+- **Constant rate:** the same percentage is added each year. Over 30 years this runs much higher.
+
+Treat the two as a range, not a forecast. They only extend the past and know nothing about population, land use, new roads or congestion, which is the TDM's job. Untick a year to see how much it matters. 2017 and 2020 start unticked for the reasons given [above](#how-far-back-the-data-goes).
+
+```{ojs}
+//| label: hist-trend-years
+
+viewof trendYears = Inputs.checkbox(histYears, { value: histYears.filter((y) => y !== 2017 && y !== 2020), label: "Years used:", format: (y) => `${y}` })
+```
+
+```{ojs}
+//| label: hist-trend-calc
+//| output: false
+
+// Ramps and minor collectors are missing or partial before 2019. For those years they are filled
+// in from the 2022-2025 ratio of the full group to its always-complete part.
+trendSeries = histGroups.slice(0, 2).map((group) => {
+  const rows = histRows.filter((d) => d.group === group && (histArea === "All counties" || d.DSUP_NAME === histArea));
+  const at = (y) => {
+    const r = rows.filter((d) => d.Year === y);
+    const full = d3.sum(r, (d) => d["Total VMT"]);
+    const core = group === histGroups[0] ? full - d3.sum(r, (d) => d["Ramp VMT"]) : d3.sum(r.filter((d) => d.f_system !== 6), (d) => d["Total VMT"]);
+    return { full, core };
+  };
+  const recent = [2022, 2023, 2024, 2025].map(at);
+  const ratio = d3.sum(recent, (d) => d.full) / d3.sum(recent, (d) => d.core);
+  const points = histYears.map((year) => {
+    const { full, core } = at(year);
+    return { group, year, filled: year < 2019, used: trendYears.includes(year), v: year < 2019 ? core * ratio : full };
+  });
+  const fit = points.filter((p) => p.used);
+  const ols = (f) => {
+    const mx = d3.mean(fit, (p) => p.year), my = d3.mean(fit, f);
+    const b = d3.sum(fit, (p) => (p.year - mx) * (f(p) - my)) / d3.sum(fit, (p) => (p.year - mx) ** 2);
+    return { b, at: (x) => my + b * (x - mx) };
+  };
+  const lin = ols((p) => p.v), log = ols((p) => Math.log(p.v));
+  const ready = fit.length >= 3;
+  return { group, ratio, points, ready, slope: lin.b, rate: Math.exp(log.b) - 1, linear: lin.at, growth: (x) => Math.exp(log.at(x)) };
+})
+```
+
+```{ojs}
+//| label: hist-trend-chart
+
+{
+  const ready = trendSeries.filter((s) => s.ready);
+  if (!ready.length) return html`<p>Tick at least three years to draw a trend.</p>`;
+  const years = d3.range(2011, 2056);
+  const pts = trendSeries.flatMap((s) => s.points);
+  const lines = ready.flatMap((s) => years.map((year) => ({ group: s.group, year, linear: s.linear(year) / 1e6, growth: s.growth(year) / 1e6 })));
+  const future = lines.filter((d) => d.year >= 2025);
+  const ends = future.filter((d) => d.year === 2055);
+  const actual = new Map(pts.map((p) => [`${p.group}|${p.year}`, p]));
+  return Plot.plot({
+    width, height: 460, marginLeft: 50, marginRight: 60, marginBottom: 36,
+    style: { background: "transparent", fontSize: "12px" },
+    caption: "Points: HPMS, with ramps and minor collectors filled in before 2019. Hollow points aren't used in the trend. Solid line: straight line. Dashed line: constant rate.",
+    x: { domain: [2010.5, 2055.5], label: null, ticks: d3.range(2015, 2056, 5), tickFormat: (y) => `${y}` },
+    y: { label: "Million VMT per day", grid: true, zero: true, nice: true },
+    color: { domain: histGroups.slice(0, 2), range: histGroups.slice(0, 2).map((g) => histGroupColor[g]), legend: true },
+    marks: [
+      Plot.areaY(future, { x: "year", y1: "linear", y2: "growth", fill: "group", fillOpacity: 0.12 }),
+      Plot.ruleX([2025], { stroke: "currentColor", strokeOpacity: 0.35, strokeDasharray: "2,3" }),
+      Plot.lineY(lines, { x: "year", y: "linear", stroke: "group", strokeWidth: 2 }),
+      Plot.lineY(future, { x: "year", y: "growth", stroke: "group", strokeWidth: 2, strokeDasharray: "5,4" }),
+      Plot.dot(pts, { x: "year", y: (d) => d.v / 1e6, stroke: "group", strokeWidth: 2, r: 4, fill: (d) => (d.used ? histGroupColor[d.group] : "var(--wfrc-bg, white)") }),
+      Plot.text(ends, { x: "year", y: "linear", text: (d) => d.linear.toFixed(1), dx: 8, textAnchor: "start", fontWeight: 600 }),
+      Plot.text(ends, { x: "year", y: "growth", text: (d) => d.growth.toFixed(1), dx: 8, textAnchor: "start" }),
+      Plot.ruleY([0], { stroke: "currentColor", strokeOpacity: 0.4 }),
+      Plot.tip(lines, Plot.pointer({
+        x: "year", y: "linear", fill: "var(--wfrc-bg, white)",
+        title: (d) => {
+          const p = actual.get(`${d.group}|${d.year}`);
+          return [`${d.group}, ${d.year}`, p ? `HPMS: ${histMil(p.v)}${p.filled ? " (partly filled in)" : ""}` : null, `Straight line: ${d.linear.toFixed(1)}M`, d.year >= 2025 ? `Constant rate: ${d.growth.toFixed(1)}M` : null].filter(Boolean).join("\n");
+        },
+      })),
+    ],
+  });
+}
+```
+
+```{ojs}
+//| label: hist-trend-table
+
+{
+  const td = (v) => html`<td style="text-align:right">${v}</td>`;
+  const m = (v) => (v / 1e6).toFixed(1);
+  const range = (s, y) => `${m(s.linear(y))} – ${m(s.growth(y))}`;
+  return html`<div class="table-responsive"><table class="table table-sm table-striped small caption-top">
+    <caption>${histArea}: daily VMT in millions, straight line – constant rate</caption>
+    <thead><tr><th>Road group</th>${["2025 HPMS", "Added per year", "Yearly rate", "2035", "2045", "2055"].map((h) => html`<th style="text-align:right">${h}</th>`)}</tr></thead>
+    <tbody>${trendSeries.map((s) => html`<tr><td>${s.group}</td>${td(m(s.points.find((p) => p.year === 2025).v))}${s.ready ? [td((s.slope / 1e6).toFixed(2)), td(histPct(s.rate * 100)), td(range(s, 2035)), td(range(s, 2045)), td(range(s, 2055))] : d3.range(5).map(() => td("—"))}</tr>`)}
+    <tr><td>Local</td><td colspan="6">No projection: HPMS has volumes on only about 1% of local miles</td></tr></tbody></table></div>`;
+}
+```
+
+Local roads need another source for VMT. Their centerline miles are flat at about 6,900 from 2020 to 2025.
 
 ## VMT by Vehicle Type
 
@@ -350,7 +585,7 @@ VMT on roads with no truck volumes is kept in its own column. Counting it as PC 
 }
 ```
 
-2015 and 2021 are blank because there is no usable data. 2020 is the pandemic year. Local isn't charted, because its few counted miles change from file to file.
+2015 and 2021 are blank because there is no usable data. 2020 is the pandemic year. On freeways, the part with no truck data from 2013 on is ramps, which are missing in 2011–2012 and only partly counted before 2019. Local isn't charted, because its few counted miles change from file to file.
 
 ## Truck Share of VMT
 
@@ -370,7 +605,7 @@ Medium and heavy truck shares, using only the VMT on roads that report trucks.
   return Plot.plot({
     width, height: 320, marginLeft: 50, marginBottom: 36,
     style: { background: "transparent", fontSize: "12px" },
-    caption: "Hollow points: less than 90% of the group's VMT reports trucks, so the share leans toward state highways.",
+    caption: "Hollow points: less than 90% of the group's non-ramp VMT reports trucks, so the share leans toward state highways.",
     fx: { domain: groups, label: null, padding: 0.06 },
     x: { domain: [2013.5, 2025.5], label: null, ticks: width < 700 ? [2015, 2020, 2025] : d3.range(2014, 2026), tickFormat: (y) => `’${String(y).slice(2)}` },
     y: { label: "Share of VMT (%)", grid: true, domain: [0, Math.max(20, d3.max(ok, (d) => d.v) ?? 0)] },
@@ -381,7 +616,7 @@ Medium and heavy truck shares, using only the VMT on roads that report trucks.
       Plot.ruleY([0], { stroke: "currentColor", strokeOpacity: 0.4 }),
       Plot.tip(ok, Plot.pointer({
         fx: "group", x: "year", y: "v", fill: "var(--wfrc-bg, white)",
-        title: (d) => `${d.group}, ${d.year}\n${d.type}: ${histPct(d.v)}\nVMT reporting trucks: ${histPct(d.coverage)}`,
+        title: (d) => `${d.group}, ${d.year}\n${d.type}: ${histPct(d.v)}\nNon-ramp VMT reporting trucks: ${histPct(d.coverage)}`,
       })),
     ],
   });
@@ -458,11 +693,12 @@ Inputs.table(
 
 1. **Source.** FHWA's public HPMS files for Utah: state shapefiles from fhwa.dot.gov for 2011–2017, and map layers from geo.dot.gov for 2018–2025. `scripts/fetch_hpms_history.py` saves each year as a GeoPackage with the same field names.
 2. **Area.** A road section belongs to the model super-district that contains its center point. Box Elder and Weber cover only the part of the county inside the model area.
-3. **Miles.** Centerline miles are end milepost minus begin milepost. They cover the main roadway in one direction, without ramps. Each milepost is counted once, because the 2011, 2019 and 2020 files repeat sections.
-4. **VMT.** Daily VMT is AADT × miles, and AADT already covers both directions. Ramp VMT is in the CSV but not on this page, because ramps are missing or incomplete in some years. In the CSV, ramps keep the group of their HPMS code, including those on the moved corridors.
-5. **Road groups.** Groups follow `f_system`, then the `GROUP_OVERRIDES` list in `scripts/build_hpms_history.py` moves the six corridors above. The CSV keeps the published `f_system` beside the adjusted `Road Group`.
+3. **Miles.** Centerline miles are end milepost minus begin milepost. They cover the main roadway in one direction, with ramp miles listed separately. Each milepost is counted once, because the 2011, 2019 and 2020 files repeat sections.
+4. **VMT.** Daily VMT is AADT × miles, and AADT already covers both directions. Ramp VMT is included in Freeway/Expressway and also listed separately in the CSV.
+5. **Road groups.** Groups follow `f_system`, then the `GROUP_OVERRIDES` list in `scripts/build_hpms_history.py` moves the corridors above, and all ramps go to Freeway/Expressway. The CSV keeps the published `f_system` beside the adjusted `Road Group`.
 6. **Vehicle types.** MD is HPMS single-unit AADT and HV is combination AADT. PC + LT is the rest. HPMS can't separate passenger cars from light trucks, and its single-unit class includes buses. No 2025 reclassification ratio from the main report is applied.
 
 ## Downloads
 
 - [HPMS VMT and centerline miles by year, super district and functional class (CSV)](data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv)
+- [TDM run C48 miles and VMT by super district and road group (CSV)](data_processed/TDM_C48_by_SuperDistrict_RoadGroup.csv)

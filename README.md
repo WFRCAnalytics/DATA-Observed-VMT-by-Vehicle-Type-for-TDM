@@ -55,7 +55,9 @@ data_processed/
   HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv     # written by scripts/build_hpms_vmt_by_county_facility.py
   HPMS_2023_VMT_by_County_FacilityType.png               # written by scripts/plot_hpms_vmt_by_county_facility.py
   HPMS_History_by_SuperDistrict_FunctionalClass.csv      # written by scripts/build_hpms_history.py
-  hpms_map/roads_<year>.json, local_<year>.json          # map layers, written by scripts/build_hpms_history.py
+  TDM_C48_by_SuperDistrict_RoadGroup.csv                 # written by scripts/build_hpms_history.py
+  hpms_map/roads_<year>.json, local_<year>.json,         # map layers, written by scripts/build_hpms_history.py
+    tdm_segments.json
 scripts/
   fetch_hpms_full_ut_2023.py                 # downloads data/HPMS_FULL_UT_2023.gpkg from geo.dot.gov (run manually)
   build_hpms_vmt_by_county_facility.py       # joins the HPMS extract to the super-districts, writes the
