@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM/vehicle-mix-2025.html</loc>
-    <lastmod>2026-12-08T15:07:49.955Z</lastmod>
+    <loc>https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/hpms-history.html</loc>
+    <lastmod>2026-12-12T14:21:01.206Z</lastmod>
   </url>
   <url>
-    <loc>https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM/index.html</loc>
-    <lastmod>2026-12-08T15:07:49.954Z</lastmod>
+    <loc>https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/index.html</loc>
+    <lastmod>2026-12-12T14:21:01.206Z</lastmod>
+  </url>
+  <url>
+    <loc>https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/vehicle-mix-2025.html</loc>
+    <lastmod>2026-12-12T14:21:01.207Z</lastmod>
   </url>
 </urlset>

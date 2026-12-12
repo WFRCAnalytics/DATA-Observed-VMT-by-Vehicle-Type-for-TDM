@@ -1,1 +1,1 @@
-Sitemap: https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM/sitemap.xml
+Sitemap: https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/sitemap.xml

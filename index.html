@@ -126,14 +126,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <meta property="og:title" content="Truck Validation – Commercial Vehicles Observed for TDM">
 <meta property="og:description" content="Observed truck and vehicle-class data (UDOT CCS, HPMS) compared with the WFRC/MAG travel demand model.">
-<meta property="og:image" content="https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM/_extensions/WFRCAnalytics/wfrc-brand/assets/social/wfrc-card.png">
+<meta property="og:image" content="https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/_extensions/WFRCAnalytics/wfrc-brand/assets/social/wfrc-card.png">
 <meta property="og:site_name" content="Commercial Vehicles Observed for TDM">
 <meta property="og:image:alt" content="Wasatch Front Regional Council">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Truck Validation – Commercial Vehicles Observed for TDM">
 <meta name="twitter:description" content="Observed truck and vehicle-class data (UDOT CCS, HPMS) compared with the WFRC/MAG travel demand model.">
-<meta name="twitter:image" content="https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM/_extensions/WFRCAnalytics/wfrc-brand/assets/social/wfrc-card.png">
+<meta name="twitter:image" content="https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/_extensions/WFRCAnalytics/wfrc-brand/assets/social/wfrc-card.png">
 <meta name="twitter:image:alt" content="Wasatch Front Regional Council">
 <meta name="twitter:creator" content="@wasatchcouncil">
 <meta name="twitter:site" content="@wasatchcouncil">
@@ -348,6 +348,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./vehicle-mix-2025.html"> 
 <span class="menu-text">2025 Vehicle Mix</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./hpms-history.html"> 
+<span class="menu-text">Historic HPMS VMT</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item dropdown ">
@@ -389,12 +393,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <a href="" title="GitHub" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="GitHub"><i class="bi bi-github"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
           <li>
-            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/WFRCAnalytics/DATA-Commercial-Vehicle-Observed-for-TDM" target="_blank">
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/WFRCAnalytics/DATA-Observed-VMT-by-Vehicle-Type-for-TDM" target="_blank">
             Source Code
             </a>
           </li>
           <li>
-            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/WFRCAnalytics/DATA-Commercial-Vehicle-Observed-for-TDM/issues/new" target="_blank">
+            <a class="dropdown-item quarto-navbar-tools-item" href="https://github.com/WFRCAnalytics/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/issues/new" target="_blank">
             Report a Bug
             </a>
           </li>
@@ -494,65 +498,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-ccs-summary-table" class="cell" data-execution_count="14">
 <div id="ccs-summary-table" class="cell-output cell-output-display" data-execution_count="14">
 <style type="text/css">
-#T_52cca th.col_heading.col1 {
+#T_0da5e th.col_heading.col1 {
   text-align: right;
 }
-#T_52cca th.col_heading.col2 {
+#T_0da5e th.col_heading.col2 {
   text-align: right;
 }
-#T_52cca th.col_heading.col3 {
+#T_0da5e th.col_heading.col3 {
   text-align: right;
 }
-#T_52cca_row0_col1, #T_52cca_row0_col2, #T_52cca_row0_col3, #T_52cca_row1_col1, #T_52cca_row1_col2, #T_52cca_row1_col3, #T_52cca_row2_col1, #T_52cca_row2_col2, #T_52cca_row2_col3, #T_52cca_row3_col1, #T_52cca_row3_col2, #T_52cca_row3_col3, #T_52cca_row4_col1, #T_52cca_row4_col2, #T_52cca_row4_col3, #T_52cca_row5_col1, #T_52cca_row5_col2, #T_52cca_row5_col3 {
+#T_0da5e_row0_col1, #T_0da5e_row0_col2, #T_0da5e_row0_col3, #T_0da5e_row1_col1, #T_0da5e_row1_col2, #T_0da5e_row1_col3, #T_0da5e_row2_col1, #T_0da5e_row2_col2, #T_0da5e_row2_col3, #T_0da5e_row3_col1, #T_0da5e_row3_col2, #T_0da5e_row3_col3, #T_0da5e_row4_col1, #T_0da5e_row4_col2, #T_0da5e_row4_col3, #T_0da5e_row5_col1, #T_0da5e_row5_col2, #T_0da5e_row5_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_52cca" class="caption-top table table-sm table-striped small">
+<table id="T_0da5e" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_52cca_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_52cca_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Stations</th>
-<th id="T_52cca_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Medium Truck %</th>
-<th id="T_52cca_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Heavy Truck %</th>
+<th id="T_0da5e_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_0da5e_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Stations</th>
+<th id="T_0da5e_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Medium Truck %</th>
+<th id="T_0da5e_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Heavy Truck %</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_52cca_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_52cca_row0_col1" class="data row0 col1">36</td>
-<td id="T_52cca_row0_col2" class="data row0 col2">12.4%</td>
-<td id="T_52cca_row0_col3" class="data row0 col3">6.5%</td>
+<td id="T_0da5e_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_0da5e_row0_col1" class="data row0 col1">36</td>
+<td id="T_0da5e_row0_col2" class="data row0 col2">12.4%</td>
+<td id="T_0da5e_row0_col3" class="data row0 col3">6.5%</td>
 </tr>
 <tr class="even">
-<td id="T_52cca_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_52cca_row1_col1" class="data row1 col1">12</td>
-<td id="T_52cca_row1_col2" class="data row1 col2">11.0%</td>
-<td id="T_52cca_row1_col3" class="data row1 col3">2.7%</td>
+<td id="T_0da5e_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_0da5e_row1_col1" class="data row1 col1">12</td>
+<td id="T_0da5e_row1_col2" class="data row1 col2">11.0%</td>
+<td id="T_0da5e_row1_col3" class="data row1 col3">2.7%</td>
 </tr>
 <tr class="odd">
-<td id="T_52cca_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_52cca_row2_col1" class="data row2 col1">23</td>
-<td id="T_52cca_row2_col2" class="data row2 col2">11.5%</td>
-<td id="T_52cca_row2_col3" class="data row2 col3">2.0%</td>
+<td id="T_0da5e_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_0da5e_row2_col1" class="data row2 col1">23</td>
+<td id="T_0da5e_row2_col2" class="data row2 col2">11.5%</td>
+<td id="T_0da5e_row2_col3" class="data row2 col3">2.0%</td>
 </tr>
 <tr class="even">
-<td id="T_52cca_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_52cca_row3_col1" class="data row3 col1">5</td>
-<td id="T_52cca_row3_col2" class="data row3 col2">10.2%</td>
-<td id="T_52cca_row3_col3" class="data row3 col3">1.2%</td>
+<td id="T_0da5e_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_0da5e_row3_col1" class="data row3 col1">5</td>
+<td id="T_0da5e_row3_col2" class="data row3 col2">10.2%</td>
+<td id="T_0da5e_row3_col3" class="data row3 col3">1.2%</td>
 </tr>
 <tr class="odd">
-<td id="T_52cca_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_52cca_row4_col1" class="data row4 col1">4</td>
-<td id="T_52cca_row4_col2" class="data row4 col2">9.5%</td>
-<td id="T_52cca_row4_col3" class="data row4 col3">0.9%</td>
+<td id="T_0da5e_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_0da5e_row4_col1" class="data row4 col1">4</td>
+<td id="T_0da5e_row4_col2" class="data row4 col2">9.5%</td>
+<td id="T_0da5e_row4_col3" class="data row4 col3">0.9%</td>
 </tr>
 <tr class="even">
-<td id="T_52cca_row5_col0" class="data row5 col0">All Stations</td>
-<td id="T_52cca_row5_col1" class="data row5 col1">80</td>
-<td id="T_52cca_row5_col2" class="data row5 col2">12.1%</td>
-<td id="T_52cca_row5_col3" class="data row5 col3">5.5%</td>
+<td id="T_0da5e_row5_col0" class="data row5 col0">All Stations</td>
+<td id="T_0da5e_row5_col1" class="data row5 col1">80</td>
+<td id="T_0da5e_row5_col2" class="data row5 col2">12.1%</td>
+<td id="T_0da5e_row5_col3" class="data row5 col3">5.5%</td>
 </tr>
 </tbody>
 </table>
@@ -619,71 +623,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-length-class-table" class="cell" data-execution_count="15">
 <div id="length-class-table" class="cell-output cell-output-display" data-execution_count="15">
 <style type="text/css">
-#T_580ca th.col_heading.col1 {
+#T_950ce th.col_heading.col1 {
   text-align: right;
 }
-#T_580ca th.col_heading.col2 {
+#T_950ce th.col_heading.col2 {
   text-align: right;
 }
-#T_580ca th.col_heading.col3 {
+#T_950ce th.col_heading.col3 {
   text-align: right;
 }
-#T_580ca_row0_col1, #T_580ca_row0_col2, #T_580ca_row0_col3, #T_580ca_row1_col1, #T_580ca_row1_col2, #T_580ca_row1_col3, #T_580ca_row2_col1, #T_580ca_row2_col2, #T_580ca_row2_col3, #T_580ca_row3_col1, #T_580ca_row3_col2, #T_580ca_row3_col3, #T_580ca_row4_col1, #T_580ca_row4_col2, #T_580ca_row4_col3, #T_580ca_row5_col1, #T_580ca_row5_col2, #T_580ca_row5_col3, #T_580ca_row6_col1, #T_580ca_row6_col2, #T_580ca_row6_col3 {
+#T_950ce_row0_col1, #T_950ce_row0_col2, #T_950ce_row0_col3, #T_950ce_row1_col1, #T_950ce_row1_col2, #T_950ce_row1_col3, #T_950ce_row2_col1, #T_950ce_row2_col2, #T_950ce_row2_col3, #T_950ce_row3_col1, #T_950ce_row3_col2, #T_950ce_row3_col3, #T_950ce_row4_col1, #T_950ce_row4_col2, #T_950ce_row4_col3, #T_950ce_row5_col1, #T_950ce_row5_col2, #T_950ce_row5_col3, #T_950ce_row6_col1, #T_950ce_row6_col2, #T_950ce_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_580ca" class="caption-top table table-sm table-striped small">
+<table id="T_950ce" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_580ca_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Vehicle Length Class</th>
-<th id="T_580ca_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Total Volume</th>
-<th id="T_580ca_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">MD Volume</th>
-<th id="T_580ca_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">HV Volume</th>
+<th id="T_950ce_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Vehicle Length Class</th>
+<th id="T_950ce_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Total Volume</th>
+<th id="T_950ce_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">MD Volume</th>
+<th id="T_950ce_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">HV Volume</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_580ca_row0_col0" class="data row0 col0">Class 6 (0-8 ft)</td>
-<td id="T_580ca_row0_col1" class="data row0 col1">139,505</td>
-<td id="T_580ca_row0_col2" class="data row0 col2">0</td>
-<td id="T_580ca_row0_col3" class="data row0 col3">0</td>
+<td id="T_950ce_row0_col0" class="data row0 col0">Class 6 (0-8 ft)</td>
+<td id="T_950ce_row0_col1" class="data row0 col1">139,505</td>
+<td id="T_950ce_row0_col2" class="data row0 col2">0</td>
+<td id="T_950ce_row0_col3" class="data row0 col3">0</td>
 </tr>
 <tr class="even">
-<td id="T_580ca_row1_col0" class="data row1 col0">Class 8 (8-20 ft)</td>
-<td id="T_580ca_row1_col1" class="data row1 col1">4,349,519</td>
-<td id="T_580ca_row1_col2" class="data row1 col2">0</td>
-<td id="T_580ca_row1_col3" class="data row1 col3">0</td>
+<td id="T_950ce_row1_col0" class="data row1 col0">Class 8 (8-20 ft)</td>
+<td id="T_950ce_row1_col1" class="data row1 col1">4,349,519</td>
+<td id="T_950ce_row1_col2" class="data row1 col2">0</td>
+<td id="T_950ce_row1_col3" class="data row1 col3">0</td>
 </tr>
 <tr class="odd">
-<td id="T_580ca_row2_col0" class="data row2 col0">Class 9 (20-30 ft)</td>
-<td id="T_580ca_row2_col1" class="data row2 col1">1,190,001</td>
-<td id="T_580ca_row2_col2" class="data row2 col2">595,001</td>
-<td id="T_580ca_row2_col3" class="data row2 col3">0</td>
+<td id="T_950ce_row2_col0" class="data row2 col0">Class 9 (20-30 ft)</td>
+<td id="T_950ce_row2_col1" class="data row2 col1">1,190,001</td>
+<td id="T_950ce_row2_col2" class="data row2 col2">595,001</td>
+<td id="T_950ce_row2_col3" class="data row2 col3">0</td>
 </tr>
 <tr class="even">
-<td id="T_580ca_row3_col0" class="data row3 col0">Class 2 (30-50 ft)</td>
-<td id="T_580ca_row3_col1" class="data row3 col1">272,357</td>
-<td id="T_580ca_row3_col2" class="data row3 col2">136,178</td>
-<td id="T_580ca_row3_col3" class="data row3 col3">54,471</td>
+<td id="T_950ce_row3_col0" class="data row3 col0">Class 2 (30-50 ft)</td>
+<td id="T_950ce_row3_col1" class="data row3 col1">272,357</td>
+<td id="T_950ce_row3_col2" class="data row3 col2">136,178</td>
+<td id="T_950ce_row3_col3" class="data row3 col3">54,471</td>
 </tr>
 <tr class="odd">
-<td id="T_580ca_row4_col0" class="data row4 col0">Class 3 (50-79 ft)</td>
-<td id="T_580ca_row4_col1" class="data row4 col1">217,323</td>
-<td id="T_580ca_row4_col2" class="data row4 col2">21,732</td>
-<td id="T_580ca_row4_col3" class="data row4 col3">195,591</td>
+<td id="T_950ce_row4_col0" class="data row4 col0">Class 3 (50-79 ft)</td>
+<td id="T_950ce_row4_col1" class="data row4 col1">217,323</td>
+<td id="T_950ce_row4_col2" class="data row4 col2">21,732</td>
+<td id="T_950ce_row4_col3" class="data row4 col3">195,591</td>
 </tr>
 <tr class="even">
-<td id="T_580ca_row5_col0" class="data row5 col0">Class 5 (&gt;79 ft)</td>
-<td id="T_580ca_row5_col1" class="data row5 col1">99,551</td>
-<td id="T_580ca_row5_col2" class="data row5 col2">0</td>
-<td id="T_580ca_row5_col3" class="data row5 col3">99,551</td>
+<td id="T_950ce_row5_col0" class="data row5 col0">Class 5 (&gt;79 ft)</td>
+<td id="T_950ce_row5_col1" class="data row5 col1">99,551</td>
+<td id="T_950ce_row5_col2" class="data row5 col2">0</td>
+<td id="T_950ce_row5_col3" class="data row5 col3">99,551</td>
 </tr>
 <tr class="odd">
-<td id="T_580ca_row6_col0" class="data row6 col0">Total</td>
-<td id="T_580ca_row6_col1" class="data row6 col1">6,268,256</td>
-<td id="T_580ca_row6_col2" class="data row6 col2">752,911</td>
-<td id="T_580ca_row6_col3" class="data row6 col3">349,613</td>
+<td id="T_950ce_row6_col0" class="data row6 col0">Total</td>
+<td id="T_950ce_row6_col1" class="data row6 col1">6,268,256</td>
+<td id="T_950ce_row6_col2" class="data row6 col2">752,911</td>
+<td id="T_950ce_row6_col3" class="data row6 col3">349,613</td>
 </tr>
 </tbody>
 </table>
@@ -696,71 +700,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-hpms-summary-table" class="cell" data-execution_count="16">
 <div id="hpms-summary-table" class="cell-output cell-output-display" data-execution_count="16">
 <style type="text/css">
-#T_05929 th.col_heading.col1 {
+#T_04605 th.col_heading.col1 {
   text-align: right;
 }
-#T_05929 th.col_heading.col2 {
+#T_04605 th.col_heading.col2 {
   text-align: right;
 }
-#T_05929 th.col_heading.col3 {
+#T_04605 th.col_heading.col3 {
   text-align: right;
 }
-#T_05929_row0_col1, #T_05929_row0_col2, #T_05929_row0_col3, #T_05929_row1_col1, #T_05929_row1_col2, #T_05929_row1_col3, #T_05929_row2_col1, #T_05929_row2_col2, #T_05929_row2_col3, #T_05929_row3_col1, #T_05929_row3_col2, #T_05929_row3_col3, #T_05929_row4_col1, #T_05929_row4_col2, #T_05929_row4_col3, #T_05929_row5_col1, #T_05929_row5_col2, #T_05929_row5_col3, #T_05929_row6_col1, #T_05929_row6_col2, #T_05929_row6_col3 {
+#T_04605_row0_col1, #T_04605_row0_col2, #T_04605_row0_col3, #T_04605_row1_col1, #T_04605_row1_col2, #T_04605_row1_col3, #T_04605_row2_col1, #T_04605_row2_col2, #T_04605_row2_col3, #T_04605_row3_col1, #T_04605_row3_col2, #T_04605_row3_col3, #T_04605_row4_col1, #T_04605_row4_col2, #T_04605_row4_col3, #T_04605_row5_col1, #T_04605_row5_col2, #T_04605_row5_col3, #T_04605_row6_col1, #T_04605_row6_col2, #T_04605_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_05929" class="caption-top table table-sm table-striped small">
+<table id="T_04605" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_05929_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_05929_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Segments</th>
-<th id="T_05929_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Medium Truck %</th>
-<th id="T_05929_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Heavy Truck %</th>
+<th id="T_04605_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_04605_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Segments</th>
+<th id="T_04605_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Medium Truck %</th>
+<th id="T_04605_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Heavy Truck %</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_05929_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_05929_row0_col1" class="data row0 col1">170</td>
-<td id="T_05929_row0_col2" class="data row0 col2">8.9%</td>
-<td id="T_05929_row0_col3" class="data row0 col3">6.8%</td>
+<td id="T_04605_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_04605_row0_col1" class="data row0 col1">170</td>
+<td id="T_04605_row0_col2" class="data row0 col2">8.9%</td>
+<td id="T_04605_row0_col3" class="data row0 col3">6.8%</td>
 </tr>
 <tr class="even">
-<td id="T_05929_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_05929_row1_col1" class="data row1 col1">93</td>
-<td id="T_05929_row1_col2" class="data row1 col2">11.6%</td>
-<td id="T_05929_row1_col3" class="data row1 col3">7.8%</td>
+<td id="T_04605_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_04605_row1_col1" class="data row1 col1">93</td>
+<td id="T_04605_row1_col2" class="data row1 col2">11.6%</td>
+<td id="T_04605_row1_col3" class="data row1 col3">7.8%</td>
 </tr>
 <tr class="odd">
-<td id="T_05929_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_05929_row2_col1" class="data row2 col1">834</td>
-<td id="T_05929_row2_col2" class="data row2 col2">10.3%</td>
-<td id="T_05929_row2_col3" class="data row2 col3">4.3%</td>
+<td id="T_04605_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_04605_row2_col1" class="data row2 col1">834</td>
+<td id="T_04605_row2_col2" class="data row2 col2">10.3%</td>
+<td id="T_04605_row2_col3" class="data row2 col3">4.3%</td>
 </tr>
 <tr class="even">
-<td id="T_05929_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_05929_row3_col1" class="data row3 col1">1,092</td>
-<td id="T_05929_row3_col2" class="data row3 col2">3.6%</td>
-<td id="T_05929_row3_col3" class="data row3 col3">2.2%</td>
+<td id="T_04605_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_04605_row3_col1" class="data row3 col1">1,092</td>
+<td id="T_04605_row3_col2" class="data row3 col2">3.6%</td>
+<td id="T_04605_row3_col3" class="data row3 col3">2.2%</td>
 </tr>
 <tr class="odd">
-<td id="T_05929_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_05929_row4_col1" class="data row4 col1">1,681</td>
-<td id="T_05929_row4_col2" class="data row4 col2">0.3%</td>
-<td id="T_05929_row4_col3" class="data row4 col3">0.2%</td>
+<td id="T_04605_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_04605_row4_col1" class="data row4 col1">1,681</td>
+<td id="T_04605_row4_col2" class="data row4 col2">0.3%</td>
+<td id="T_04605_row4_col3" class="data row4 col3">0.2%</td>
 </tr>
 <tr class="even">
-<td id="T_05929_row5_col0" class="data row5 col0">Local</td>
-<td id="T_05929_row5_col1" class="data row5 col1">1</td>
-<td id="T_05929_row5_col2" class="data row5 col2">12.4%</td>
-<td id="T_05929_row5_col3" class="data row5 col3">4.2%</td>
+<td id="T_04605_row5_col0" class="data row5 col0">Local</td>
+<td id="T_04605_row5_col1" class="data row5 col1">1</td>
+<td id="T_04605_row5_col2" class="data row5 col2">12.4%</td>
+<td id="T_04605_row5_col3" class="data row5 col3">4.2%</td>
 </tr>
 <tr class="odd">
-<td id="T_05929_row6_col0" class="data row6 col0">All Roadways</td>
-<td id="T_05929_row6_col1" class="data row6 col1">3,871</td>
-<td id="T_05929_row6_col2" class="data row6 col2">7.7%</td>
-<td id="T_05929_row6_col3" class="data row6 col3">5.0%</td>
+<td id="T_04605_row6_col0" class="data row6 col0">All Roadways</td>
+<td id="T_04605_row6_col1" class="data row6 col1">3,871</td>
+<td id="T_04605_row6_col2" class="data row6 col2">7.7%</td>
+<td id="T_04605_row6_col3" class="data row6 col3">5.0%</td>
 </tr>
 </tbody>
 </table>
@@ -772,71 +776,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-model-summary-table" class="cell" data-execution_count="17">
 <div id="model-summary-table" class="cell-output cell-output-display" data-execution_count="17">
 <style type="text/css">
-#T_54d07 th.col_heading.col1 {
+#T_4adda th.col_heading.col1 {
   text-align: right;
 }
-#T_54d07 th.col_heading.col2 {
+#T_4adda th.col_heading.col2 {
   text-align: right;
 }
-#T_54d07 th.col_heading.col3 {
+#T_4adda th.col_heading.col3 {
   text-align: right;
 }
-#T_54d07_row0_col1, #T_54d07_row0_col2, #T_54d07_row0_col3, #T_54d07_row1_col1, #T_54d07_row1_col2, #T_54d07_row1_col3, #T_54d07_row2_col1, #T_54d07_row2_col2, #T_54d07_row2_col3, #T_54d07_row3_col1, #T_54d07_row3_col2, #T_54d07_row3_col3, #T_54d07_row4_col1, #T_54d07_row4_col2, #T_54d07_row4_col3, #T_54d07_row5_col1, #T_54d07_row5_col2, #T_54d07_row5_col3, #T_54d07_row6_col1, #T_54d07_row6_col2, #T_54d07_row6_col3 {
+#T_4adda_row0_col1, #T_4adda_row0_col2, #T_4adda_row0_col3, #T_4adda_row1_col1, #T_4adda_row1_col2, #T_4adda_row1_col3, #T_4adda_row2_col1, #T_4adda_row2_col2, #T_4adda_row2_col3, #T_4adda_row3_col1, #T_4adda_row3_col2, #T_4adda_row3_col3, #T_4adda_row4_col1, #T_4adda_row4_col2, #T_4adda_row4_col3, #T_4adda_row5_col1, #T_4adda_row5_col2, #T_4adda_row5_col3, #T_4adda_row6_col1, #T_4adda_row6_col2, #T_4adda_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_54d07" class="caption-top table table-sm table-striped small">
+<table id="T_4adda" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_54d07_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_54d07_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Segments</th>
-<th id="T_54d07_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Medium Truck %</th>
-<th id="T_54d07_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Heavy Truck %</th>
+<th id="T_4adda_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_4adda_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Segments</th>
+<th id="T_4adda_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Medium Truck %</th>
+<th id="T_4adda_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Heavy Truck %</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_54d07_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_54d07_row0_col1" class="data row0 col1">175</td>
-<td id="T_54d07_row0_col2" class="data row0 col2">8.8%</td>
-<td id="T_54d07_row0_col3" class="data row0 col3">8.4%</td>
+<td id="T_4adda_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_4adda_row0_col1" class="data row0 col1">175</td>
+<td id="T_4adda_row0_col2" class="data row0 col2">8.8%</td>
+<td id="T_4adda_row0_col3" class="data row0 col3">8.4%</td>
 </tr>
 <tr class="even">
-<td id="T_54d07_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_54d07_row1_col1" class="data row1 col1">98</td>
-<td id="T_54d07_row1_col2" class="data row1 col2">9.5%</td>
-<td id="T_54d07_row1_col3" class="data row1 col3">7.3%</td>
+<td id="T_4adda_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_4adda_row1_col1" class="data row1 col1">98</td>
+<td id="T_4adda_row1_col2" class="data row1 col2">9.5%</td>
+<td id="T_4adda_row1_col3" class="data row1 col3">7.3%</td>
 </tr>
 <tr class="odd">
-<td id="T_54d07_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_54d07_row2_col1" class="data row2 col1">845</td>
-<td id="T_54d07_row2_col2" class="data row2 col2">10.5%</td>
-<td id="T_54d07_row2_col3" class="data row2 col3">4.1%</td>
+<td id="T_4adda_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_4adda_row2_col1" class="data row2 col1">845</td>
+<td id="T_4adda_row2_col2" class="data row2 col2">10.5%</td>
+<td id="T_4adda_row2_col3" class="data row2 col3">4.1%</td>
 </tr>
 <tr class="even">
-<td id="T_54d07_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_54d07_row3_col1" class="data row3 col1">1,159</td>
-<td id="T_54d07_row3_col2" class="data row3 col2">10.2%</td>
-<td id="T_54d07_row3_col3" class="data row3 col3">3.4%</td>
+<td id="T_4adda_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_4adda_row3_col1" class="data row3 col1">1,159</td>
+<td id="T_4adda_row3_col2" class="data row3 col2">10.2%</td>
+<td id="T_4adda_row3_col3" class="data row3 col3">3.4%</td>
 </tr>
 <tr class="odd">
-<td id="T_54d07_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_54d07_row4_col1" class="data row4 col1">2,080</td>
-<td id="T_54d07_row4_col2" class="data row4 col2">10.0%</td>
-<td id="T_54d07_row4_col3" class="data row4 col3">3.1%</td>
+<td id="T_4adda_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_4adda_row4_col1" class="data row4 col1">2,080</td>
+<td id="T_4adda_row4_col2" class="data row4 col2">10.0%</td>
+<td id="T_4adda_row4_col3" class="data row4 col3">3.1%</td>
 </tr>
 <tr class="even">
-<td id="T_54d07_row5_col0" class="data row5 col0">Local</td>
-<td id="T_54d07_row5_col1" class="data row5 col1">22</td>
-<td id="T_54d07_row5_col2" class="data row5 col2">10.9%</td>
-<td id="T_54d07_row5_col3" class="data row5 col3">6.7%</td>
+<td id="T_4adda_row5_col0" class="data row5 col0">Local</td>
+<td id="T_4adda_row5_col1" class="data row5 col1">22</td>
+<td id="T_4adda_row5_col2" class="data row5 col2">10.9%</td>
+<td id="T_4adda_row5_col3" class="data row5 col3">6.7%</td>
 </tr>
 <tr class="odd">
-<td id="T_54d07_row6_col0" class="data row6 col0">All Roadways</td>
-<td id="T_54d07_row6_col1" class="data row6 col1">4,379</td>
-<td id="T_54d07_row6_col2" class="data row6 col2">9.5%</td>
-<td id="T_54d07_row6_col3" class="data row6 col3">6.2%</td>
+<td id="T_4adda_row6_col0" class="data row6 col0">All Roadways</td>
+<td id="T_4adda_row6_col1" class="data row6 col1">4,379</td>
+<td id="T_4adda_row6_col2" class="data row6 col2">9.5%</td>
+<td id="T_4adda_row6_col3" class="data row6 col3">6.2%</td>
 </tr>
 </tbody>
 </table>
@@ -851,82 +855,82 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-vm4-load" class="cell" data-execution_count="18">
 <div id="vm4-load" class="cell-output cell-output-display" data-execution_count="18">
 <style type="text/css">
-#T_164e8 th.col_heading.col1 {
+#T_f0638 th.col_heading.col1 {
   text-align: right;
 }
-#T_164e8 th.col_heading.col2 {
+#T_f0638 th.col_heading.col2 {
   text-align: right;
 }
-#T_164e8 th.col_heading.col3 {
+#T_f0638 th.col_heading.col3 {
   text-align: right;
 }
-#T_164e8 th.col_heading.col4 {
+#T_f0638 th.col_heading.col4 {
   text-align: right;
 }
-#T_164e8_row0_col0 {
+#T_f0638_row0_col0 {
   background-color: #fff3cd;
 }
-#T_164e8_row0_col1, #T_164e8_row0_col2, #T_164e8_row0_col3, #T_164e8_row0_col4 {
+#T_f0638_row0_col1, #T_f0638_row0_col2, #T_f0638_row0_col3, #T_f0638_row0_col4 {
   background-color: #fff3cd;
   text-align: right;
 }
-#T_164e8_row1_col1, #T_164e8_row1_col2, #T_164e8_row1_col3, #T_164e8_row1_col4, #T_164e8_row2_col1, #T_164e8_row2_col2, #T_164e8_row2_col3, #T_164e8_row2_col4, #T_164e8_row3_col1, #T_164e8_row3_col2, #T_164e8_row3_col3, #T_164e8_row3_col4, #T_164e8_row4_col1, #T_164e8_row4_col2, #T_164e8_row4_col3, #T_164e8_row4_col4, #T_164e8_row5_col1, #T_164e8_row5_col2, #T_164e8_row5_col3, #T_164e8_row5_col4 {
+#T_f0638_row1_col1, #T_f0638_row1_col2, #T_f0638_row1_col3, #T_f0638_row1_col4, #T_f0638_row2_col1, #T_f0638_row2_col2, #T_f0638_row2_col3, #T_f0638_row2_col4, #T_f0638_row3_col1, #T_f0638_row3_col2, #T_f0638_row3_col3, #T_f0638_row3_col4, #T_f0638_row4_col1, #T_f0638_row4_col2, #T_f0638_row4_col3, #T_f0638_row4_col4, #T_f0638_row5_col1, #T_f0638_row5_col2, #T_f0638_row5_col3, #T_f0638_row5_col4 {
   text-align: right;
 }
 </style>
 
-<table id="T_164e8" class="caption-top table table-sm table-striped small">
+<table id="T_f0638" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_164e8_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">State</th>
-<th id="T_164e8_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Interstate SU %</th>
-<th id="T_164e8_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Interstate Comb %</th>
-<th id="T_164e8_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Other Arterial SU %</th>
-<th id="T_164e8_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Other Arterial Comb %</th>
+<th id="T_f0638_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">State</th>
+<th id="T_f0638_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Interstate SU %</th>
+<th id="T_f0638_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Interstate Comb %</th>
+<th id="T_f0638_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Other Arterial SU %</th>
+<th id="T_f0638_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Other Arterial Comb %</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_164e8_row0_col0" class="data row0 col0">Utah</td>
-<td id="T_164e8_row0_col1" class="data row0 col1">9.2%</td>
-<td id="T_164e8_row0_col2" class="data row0 col2">8.3%</td>
-<td id="T_164e8_row0_col3" class="data row0 col3">11.2%</td>
-<td id="T_164e8_row0_col4" class="data row0 col4">5.1%</td>
+<td id="T_f0638_row0_col0" class="data row0 col0">Utah</td>
+<td id="T_f0638_row0_col1" class="data row0 col1">9.2%</td>
+<td id="T_f0638_row0_col2" class="data row0 col2">8.3%</td>
+<td id="T_f0638_row0_col3" class="data row0 col3">11.2%</td>
+<td id="T_f0638_row0_col4" class="data row0 col4">5.1%</td>
 </tr>
 <tr class="even">
-<td id="T_164e8_row1_col0" class="data row1 col0">Idaho</td>
-<td id="T_164e8_row1_col1" class="data row1 col1">3.5%</td>
-<td id="T_164e8_row1_col2" class="data row1 col2">9.4%</td>
-<td id="T_164e8_row1_col3" class="data row1 col3">2.4%</td>
-<td id="T_164e8_row1_col4" class="data row1 col4">1.5%</td>
+<td id="T_f0638_row1_col0" class="data row1 col0">Idaho</td>
+<td id="T_f0638_row1_col1" class="data row1 col1">3.5%</td>
+<td id="T_f0638_row1_col2" class="data row1 col2">9.4%</td>
+<td id="T_f0638_row1_col3" class="data row1 col3">2.4%</td>
+<td id="T_f0638_row1_col4" class="data row1 col4">1.5%</td>
 </tr>
 <tr class="odd">
-<td id="T_164e8_row2_col0" class="data row2 col0">Wyoming</td>
-<td id="T_164e8_row2_col1" class="data row2 col1">2.7%</td>
-<td id="T_164e8_row2_col2" class="data row2 col2">30.2%</td>
-<td id="T_164e8_row2_col3" class="data row2 col3">3.2%</td>
-<td id="T_164e8_row2_col4" class="data row2 col4">2.6%</td>
+<td id="T_f0638_row2_col0" class="data row2 col0">Wyoming</td>
+<td id="T_f0638_row2_col1" class="data row2 col1">2.7%</td>
+<td id="T_f0638_row2_col2" class="data row2 col2">30.2%</td>
+<td id="T_f0638_row2_col3" class="data row2 col3">3.2%</td>
+<td id="T_f0638_row2_col4" class="data row2 col4">2.6%</td>
 </tr>
 <tr class="even">
-<td id="T_164e8_row3_col0" class="data row3 col0">Colorado</td>
-<td id="T_164e8_row3_col1" class="data row3 col1">3.1%</td>
-<td id="T_164e8_row3_col2" class="data row3 col2">5.1%</td>
-<td id="T_164e8_row3_col3" class="data row3 col3">2.0%</td>
-<td id="T_164e8_row3_col4" class="data row3 col4">1.5%</td>
+<td id="T_f0638_row3_col0" class="data row3 col0">Colorado</td>
+<td id="T_f0638_row3_col1" class="data row3 col1">3.1%</td>
+<td id="T_f0638_row3_col2" class="data row3 col2">5.1%</td>
+<td id="T_f0638_row3_col3" class="data row3 col3">2.0%</td>
+<td id="T_f0638_row3_col4" class="data row3 col4">1.5%</td>
 </tr>
 <tr class="odd">
-<td id="T_164e8_row4_col0" class="data row4 col0">Arizona</td>
-<td id="T_164e8_row4_col1" class="data row4 col1">4.5%</td>
-<td id="T_164e8_row4_col2" class="data row4 col2">8.3%</td>
-<td id="T_164e8_row4_col3" class="data row4 col3">4.0%</td>
-<td id="T_164e8_row4_col4" class="data row4 col4">1.7%</td>
+<td id="T_f0638_row4_col0" class="data row4 col0">Arizona</td>
+<td id="T_f0638_row4_col1" class="data row4 col1">4.5%</td>
+<td id="T_f0638_row4_col2" class="data row4 col2">8.3%</td>
+<td id="T_f0638_row4_col3" class="data row4 col3">4.0%</td>
+<td id="T_f0638_row4_col4" class="data row4 col4">1.7%</td>
 </tr>
 <tr class="even">
-<td id="T_164e8_row5_col0" class="data row5 col0">Nevada</td>
-<td id="T_164e8_row5_col1" class="data row5 col1">6.7%</td>
-<td id="T_164e8_row5_col2" class="data row5 col2">16.6%</td>
-<td id="T_164e8_row5_col3" class="data row5 col3">1.6%</td>
-<td id="T_164e8_row5_col4" class="data row5 col4">2.2%</td>
+<td id="T_f0638_row5_col0" class="data row5 col0">Nevada</td>
+<td id="T_f0638_row5_col1" class="data row5 col1">6.7%</td>
+<td id="T_f0638_row5_col2" class="data row5 col2">16.6%</td>
+<td id="T_f0638_row5_col3" class="data row5 col3">1.6%</td>
+<td id="T_f0638_row5_col4" class="data row5 col4">2.2%</td>
 </tr>
 </tbody>
 </table>
@@ -942,71 +946,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-md-comparison" class="cell" data-execution_count="20">
 <div id="md-comparison" class="cell-output cell-output-display" data-execution_count="20">
 <style type="text/css">
-#T_8e509 th.col_heading.col1 {
+#T_4b05a th.col_heading.col1 {
   text-align: right;
 }
-#T_8e509 th.col_heading.col2 {
+#T_4b05a th.col_heading.col2 {
   text-align: right;
 }
-#T_8e509 th.col_heading.col3 {
+#T_4b05a th.col_heading.col3 {
   text-align: right;
 }
-#T_8e509_row0_col1, #T_8e509_row0_col2, #T_8e509_row0_col3, #T_8e509_row1_col1, #T_8e509_row1_col2, #T_8e509_row1_col3, #T_8e509_row2_col1, #T_8e509_row2_col2, #T_8e509_row2_col3, #T_8e509_row3_col1, #T_8e509_row3_col2, #T_8e509_row3_col3, #T_8e509_row4_col1, #T_8e509_row4_col2, #T_8e509_row4_col3, #T_8e509_row5_col1, #T_8e509_row5_col2, #T_8e509_row5_col3, #T_8e509_row6_col1, #T_8e509_row6_col2, #T_8e509_row6_col3 {
+#T_4b05a_row0_col1, #T_4b05a_row0_col2, #T_4b05a_row0_col3, #T_4b05a_row1_col1, #T_4b05a_row1_col2, #T_4b05a_row1_col3, #T_4b05a_row2_col1, #T_4b05a_row2_col2, #T_4b05a_row2_col3, #T_4b05a_row3_col1, #T_4b05a_row3_col2, #T_4b05a_row3_col3, #T_4b05a_row4_col1, #T_4b05a_row4_col2, #T_4b05a_row4_col3, #T_4b05a_row5_col1, #T_4b05a_row5_col2, #T_4b05a_row5_col3, #T_4b05a_row6_col1, #T_4b05a_row6_col2, #T_4b05a_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_8e509" class="caption-top table table-sm table-striped small">
+<table id="T_4b05a" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_8e509_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_8e509_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS</th>
-<th id="T_8e509_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS</th>
-<th id="T_8e509_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model</th>
+<th id="T_4b05a_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_4b05a_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS</th>
+<th id="T_4b05a_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS</th>
+<th id="T_4b05a_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_8e509_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_8e509_row0_col1" class="data row0 col1">12.4%</td>
-<td id="T_8e509_row0_col2" class="data row0 col2">8.9%</td>
-<td id="T_8e509_row0_col3" class="data row0 col3">8.8%</td>
+<td id="T_4b05a_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_4b05a_row0_col1" class="data row0 col1">12.4%</td>
+<td id="T_4b05a_row0_col2" class="data row0 col2">8.9%</td>
+<td id="T_4b05a_row0_col3" class="data row0 col3">8.8%</td>
 </tr>
 <tr class="even">
-<td id="T_8e509_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_8e509_row1_col1" class="data row1 col1">11.0%</td>
-<td id="T_8e509_row1_col2" class="data row1 col2">11.6%</td>
-<td id="T_8e509_row1_col3" class="data row1 col3">9.5%</td>
+<td id="T_4b05a_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_4b05a_row1_col1" class="data row1 col1">11.0%</td>
+<td id="T_4b05a_row1_col2" class="data row1 col2">11.6%</td>
+<td id="T_4b05a_row1_col3" class="data row1 col3">9.5%</td>
 </tr>
 <tr class="odd">
-<td id="T_8e509_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_8e509_row2_col1" class="data row2 col1">11.5%</td>
-<td id="T_8e509_row2_col2" class="data row2 col2">10.3%</td>
-<td id="T_8e509_row2_col3" class="data row2 col3">10.5%</td>
+<td id="T_4b05a_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_4b05a_row2_col1" class="data row2 col1">11.5%</td>
+<td id="T_4b05a_row2_col2" class="data row2 col2">10.3%</td>
+<td id="T_4b05a_row2_col3" class="data row2 col3">10.5%</td>
 </tr>
 <tr class="even">
-<td id="T_8e509_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_8e509_row3_col1" class="data row3 col1">10.2%</td>
-<td id="T_8e509_row3_col2" class="data row3 col2">3.6%</td>
-<td id="T_8e509_row3_col3" class="data row3 col3">10.2%</td>
+<td id="T_4b05a_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_4b05a_row3_col1" class="data row3 col1">10.2%</td>
+<td id="T_4b05a_row3_col2" class="data row3 col2">3.6%</td>
+<td id="T_4b05a_row3_col3" class="data row3 col3">10.2%</td>
 </tr>
 <tr class="odd">
-<td id="T_8e509_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_8e509_row4_col1" class="data row4 col1">9.5%</td>
-<td id="T_8e509_row4_col2" class="data row4 col2">0.3%</td>
-<td id="T_8e509_row4_col3" class="data row4 col3">10.0%</td>
+<td id="T_4b05a_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_4b05a_row4_col1" class="data row4 col1">9.5%</td>
+<td id="T_4b05a_row4_col2" class="data row4 col2">0.3%</td>
+<td id="T_4b05a_row4_col3" class="data row4 col3">10.0%</td>
 </tr>
 <tr class="even">
-<td id="T_8e509_row5_col0" class="data row5 col0">Local</td>
-<td id="T_8e509_row5_col1" class="data row5 col1">—</td>
-<td id="T_8e509_row5_col2" class="data row5 col2">12.4%</td>
-<td id="T_8e509_row5_col3" class="data row5 col3">10.9%</td>
+<td id="T_4b05a_row5_col0" class="data row5 col0">Local</td>
+<td id="T_4b05a_row5_col1" class="data row5 col1">—</td>
+<td id="T_4b05a_row5_col2" class="data row5 col2">12.4%</td>
+<td id="T_4b05a_row5_col3" class="data row5 col3">10.9%</td>
 </tr>
 <tr class="odd">
-<td id="T_8e509_row6_col0" class="data row6 col0">All Roadways</td>
-<td id="T_8e509_row6_col1" class="data row6 col1">12.1%</td>
-<td id="T_8e509_row6_col2" class="data row6 col2">7.7%</td>
-<td id="T_8e509_row6_col3" class="data row6 col3">9.5%</td>
+<td id="T_4b05a_row6_col0" class="data row6 col0">All Roadways</td>
+<td id="T_4b05a_row6_col1" class="data row6 col1">12.1%</td>
+<td id="T_4b05a_row6_col2" class="data row6 col2">7.7%</td>
+<td id="T_4b05a_row6_col3" class="data row6 col3">9.5%</td>
 </tr>
 </tbody>
 </table>
@@ -1018,71 +1022,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-hv-comparison" class="cell" data-execution_count="21">
 <div id="hv-comparison" class="cell-output cell-output-display" data-execution_count="21">
 <style type="text/css">
-#T_29700 th.col_heading.col1 {
+#T_e3e96 th.col_heading.col1 {
   text-align: right;
 }
-#T_29700 th.col_heading.col2 {
+#T_e3e96 th.col_heading.col2 {
   text-align: right;
 }
-#T_29700 th.col_heading.col3 {
+#T_e3e96 th.col_heading.col3 {
   text-align: right;
 }
-#T_29700_row0_col1, #T_29700_row0_col2, #T_29700_row0_col3, #T_29700_row1_col1, #T_29700_row1_col2, #T_29700_row1_col3, #T_29700_row2_col1, #T_29700_row2_col2, #T_29700_row2_col3, #T_29700_row3_col1, #T_29700_row3_col2, #T_29700_row3_col3, #T_29700_row4_col1, #T_29700_row4_col2, #T_29700_row4_col3, #T_29700_row5_col1, #T_29700_row5_col2, #T_29700_row5_col3, #T_29700_row6_col1, #T_29700_row6_col2, #T_29700_row6_col3 {
+#T_e3e96_row0_col1, #T_e3e96_row0_col2, #T_e3e96_row0_col3, #T_e3e96_row1_col1, #T_e3e96_row1_col2, #T_e3e96_row1_col3, #T_e3e96_row2_col1, #T_e3e96_row2_col2, #T_e3e96_row2_col3, #T_e3e96_row3_col1, #T_e3e96_row3_col2, #T_e3e96_row3_col3, #T_e3e96_row4_col1, #T_e3e96_row4_col2, #T_e3e96_row4_col3, #T_e3e96_row5_col1, #T_e3e96_row5_col2, #T_e3e96_row5_col3, #T_e3e96_row6_col1, #T_e3e96_row6_col2, #T_e3e96_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_29700" class="caption-top table table-sm table-striped small">
+<table id="T_e3e96" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_29700_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_29700_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS</th>
-<th id="T_29700_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS</th>
-<th id="T_29700_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model</th>
+<th id="T_e3e96_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_e3e96_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS</th>
+<th id="T_e3e96_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS</th>
+<th id="T_e3e96_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_29700_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_29700_row0_col1" class="data row0 col1">6.5%</td>
-<td id="T_29700_row0_col2" class="data row0 col2">6.8%</td>
-<td id="T_29700_row0_col3" class="data row0 col3">8.4%</td>
+<td id="T_e3e96_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_e3e96_row0_col1" class="data row0 col1">6.5%</td>
+<td id="T_e3e96_row0_col2" class="data row0 col2">6.8%</td>
+<td id="T_e3e96_row0_col3" class="data row0 col3">8.4%</td>
 </tr>
 <tr class="even">
-<td id="T_29700_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_29700_row1_col1" class="data row1 col1">2.7%</td>
-<td id="T_29700_row1_col2" class="data row1 col2">7.8%</td>
-<td id="T_29700_row1_col3" class="data row1 col3">7.3%</td>
+<td id="T_e3e96_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_e3e96_row1_col1" class="data row1 col1">2.7%</td>
+<td id="T_e3e96_row1_col2" class="data row1 col2">7.8%</td>
+<td id="T_e3e96_row1_col3" class="data row1 col3">7.3%</td>
 </tr>
 <tr class="odd">
-<td id="T_29700_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_29700_row2_col1" class="data row2 col1">2.0%</td>
-<td id="T_29700_row2_col2" class="data row2 col2">4.3%</td>
-<td id="T_29700_row2_col3" class="data row2 col3">4.1%</td>
+<td id="T_e3e96_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_e3e96_row2_col1" class="data row2 col1">2.0%</td>
+<td id="T_e3e96_row2_col2" class="data row2 col2">4.3%</td>
+<td id="T_e3e96_row2_col3" class="data row2 col3">4.1%</td>
 </tr>
 <tr class="even">
-<td id="T_29700_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_29700_row3_col1" class="data row3 col1">1.2%</td>
-<td id="T_29700_row3_col2" class="data row3 col2">2.2%</td>
-<td id="T_29700_row3_col3" class="data row3 col3">3.4%</td>
+<td id="T_e3e96_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_e3e96_row3_col1" class="data row3 col1">1.2%</td>
+<td id="T_e3e96_row3_col2" class="data row3 col2">2.2%</td>
+<td id="T_e3e96_row3_col3" class="data row3 col3">3.4%</td>
 </tr>
 <tr class="odd">
-<td id="T_29700_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_29700_row4_col1" class="data row4 col1">0.9%</td>
-<td id="T_29700_row4_col2" class="data row4 col2">0.2%</td>
-<td id="T_29700_row4_col3" class="data row4 col3">3.1%</td>
+<td id="T_e3e96_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_e3e96_row4_col1" class="data row4 col1">0.9%</td>
+<td id="T_e3e96_row4_col2" class="data row4 col2">0.2%</td>
+<td id="T_e3e96_row4_col3" class="data row4 col3">3.1%</td>
 </tr>
 <tr class="even">
-<td id="T_29700_row5_col0" class="data row5 col0">Local</td>
-<td id="T_29700_row5_col1" class="data row5 col1">—</td>
-<td id="T_29700_row5_col2" class="data row5 col2">4.2%</td>
-<td id="T_29700_row5_col3" class="data row5 col3">6.7%</td>
+<td id="T_e3e96_row5_col0" class="data row5 col0">Local</td>
+<td id="T_e3e96_row5_col1" class="data row5 col1">—</td>
+<td id="T_e3e96_row5_col2" class="data row5 col2">4.2%</td>
+<td id="T_e3e96_row5_col3" class="data row5 col3">6.7%</td>
 </tr>
 <tr class="odd">
-<td id="T_29700_row6_col0" class="data row6 col0">All Roadways</td>
-<td id="T_29700_row6_col1" class="data row6 col1">5.5%</td>
-<td id="T_29700_row6_col2" class="data row6 col2">5.0%</td>
-<td id="T_29700_row6_col3" class="data row6 col3">6.2%</td>
+<td id="T_e3e96_row6_col0" class="data row6 col0">All Roadways</td>
+<td id="T_e3e96_row6_col1" class="data row6 col1">5.5%</td>
+<td id="T_e3e96_row6_col2" class="data row6 col2">5.0%</td>
+<td id="T_e3e96_row6_col3" class="data row6 col3">6.2%</td>
 </tr>
 </tbody>
 </table>
@@ -1094,71 +1098,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-md-vmt-comparison" class="cell" data-execution_count="22">
 <div id="md-vmt-comparison" class="cell-output cell-output-display" data-execution_count="22">
 <style type="text/css">
-#T_e89da th.col_heading.col1 {
+#T_70098 th.col_heading.col1 {
   text-align: right;
 }
-#T_e89da th.col_heading.col2 {
+#T_70098 th.col_heading.col2 {
   text-align: right;
 }
-#T_e89da th.col_heading.col3 {
+#T_70098 th.col_heading.col3 {
   text-align: right;
 }
-#T_e89da_row0_col1, #T_e89da_row0_col2, #T_e89da_row0_col3, #T_e89da_row1_col1, #T_e89da_row1_col2, #T_e89da_row1_col3, #T_e89da_row2_col1, #T_e89da_row2_col2, #T_e89da_row2_col3, #T_e89da_row3_col1, #T_e89da_row3_col2, #T_e89da_row3_col3, #T_e89da_row4_col1, #T_e89da_row4_col2, #T_e89da_row4_col3, #T_e89da_row5_col1, #T_e89da_row5_col2, #T_e89da_row5_col3, #T_e89da_row6_col1, #T_e89da_row6_col2, #T_e89da_row6_col3 {
+#T_70098_row0_col1, #T_70098_row0_col2, #T_70098_row0_col3, #T_70098_row1_col1, #T_70098_row1_col2, #T_70098_row1_col3, #T_70098_row2_col1, #T_70098_row2_col2, #T_70098_row2_col3, #T_70098_row3_col1, #T_70098_row3_col2, #T_70098_row3_col3, #T_70098_row4_col1, #T_70098_row4_col2, #T_70098_row4_col3, #T_70098_row5_col1, #T_70098_row5_col2, #T_70098_row5_col3, #T_70098_row6_col1, #T_70098_row6_col2, #T_70098_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_e89da" class="caption-top table table-sm table-striped small">
+<table id="T_70098" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_e89da_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_e89da_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS Effective VMT</th>
-<th id="T_e89da_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS Effective VMT</th>
-<th id="T_e89da_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model VMT</th>
+<th id="T_70098_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_70098_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS Effective VMT</th>
+<th id="T_70098_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS Effective VMT</th>
+<th id="T_70098_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model VMT</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_e89da_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_e89da_row0_col1" class="data row0 col1">3,156,520</td>
-<td id="T_e89da_row0_col2" class="data row0 col2">2,278,717</td>
-<td id="T_e89da_row0_col3" class="data row0 col3">2,244,866</td>
+<td id="T_70098_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_70098_row0_col1" class="data row0 col1">3,156,520</td>
+<td id="T_70098_row0_col2" class="data row0 col2">2,278,717</td>
+<td id="T_70098_row0_col3" class="data row0 col3">2,244,866</td>
 </tr>
 <tr class="even">
-<td id="T_e89da_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_e89da_row1_col1" class="data row1 col1">450,174</td>
-<td id="T_e89da_row1_col2" class="data row1 col2">476,406</td>
-<td id="T_e89da_row1_col3" class="data row1 col3">388,359</td>
+<td id="T_70098_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_70098_row1_col1" class="data row1 col1">450,174</td>
+<td id="T_70098_row1_col2" class="data row1 col2">476,406</td>
+<td id="T_70098_row1_col3" class="data row1 col3">388,359</td>
 </tr>
 <tr class="odd">
-<td id="T_e89da_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_e89da_row2_col1" class="data row2 col1">1,297,188</td>
-<td id="T_e89da_row2_col2" class="data row2 col2">1,159,459</td>
-<td id="T_e89da_row2_col3" class="data row2 col3">1,188,568</td>
+<td id="T_70098_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_70098_row2_col1" class="data row2 col1">1,297,188</td>
+<td id="T_70098_row2_col2" class="data row2 col2">1,159,459</td>
+<td id="T_70098_row2_col3" class="data row2 col3">1,188,568</td>
 </tr>
 <tr class="even">
-<td id="T_e89da_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_e89da_row3_col1" class="data row3 col1">784,707</td>
-<td id="T_e89da_row3_col2" class="data row3 col2">278,587</td>
-<td id="T_e89da_row3_col3" class="data row3 col3">780,231</td>
+<td id="T_70098_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_70098_row3_col1" class="data row3 col1">784,707</td>
+<td id="T_70098_row3_col2" class="data row3 col2">278,587</td>
+<td id="T_70098_row3_col3" class="data row3 col3">780,231</td>
 </tr>
 <tr class="odd">
-<td id="T_e89da_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_e89da_row4_col1" class="data row4 col1">529,064</td>
-<td id="T_e89da_row4_col2" class="data row4 col2">17,295</td>
-<td id="T_e89da_row4_col3" class="data row4 col3">559,867</td>
+<td id="T_70098_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_70098_row4_col1" class="data row4 col1">529,064</td>
+<td id="T_70098_row4_col2" class="data row4 col2">17,295</td>
+<td id="T_70098_row4_col3" class="data row4 col3">559,867</td>
 </tr>
 <tr class="even">
-<td id="T_e89da_row5_col0" class="data row5 col0">Local</td>
-<td id="T_e89da_row5_col1" class="data row5 col1">—</td>
-<td id="T_e89da_row5_col2" class="data row5 col2">2,202</td>
-<td id="T_e89da_row5_col3" class="data row5 col3">1,937</td>
+<td id="T_70098_row5_col0" class="data row5 col0">Local</td>
+<td id="T_70098_row5_col1" class="data row5 col1">—</td>
+<td id="T_70098_row5_col2" class="data row5 col2">2,202</td>
+<td id="T_70098_row5_col3" class="data row5 col3">1,937</td>
 </tr>
 <tr class="odd">
-<td id="T_e89da_row6_col0" class="data row6 col0">All Roadways</td>
-<td id="T_e89da_row6_col1" class="data row6 col1">6,549,925</td>
-<td id="T_e89da_row6_col2" class="data row6 col2">4,184,175</td>
-<td id="T_e89da_row6_col3" class="data row6 col3">5,163,828</td>
+<td id="T_70098_row6_col0" class="data row6 col0">All Roadways</td>
+<td id="T_70098_row6_col1" class="data row6 col1">6,549,925</td>
+<td id="T_70098_row6_col2" class="data row6 col2">4,184,175</td>
+<td id="T_70098_row6_col3" class="data row6 col3">5,163,828</td>
 </tr>
 </tbody>
 </table>
@@ -1170,71 +1174,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-hv-vmt-comparison" class="cell" data-execution_count="23">
 <div id="hv-vmt-comparison" class="cell-output cell-output-display" data-execution_count="23">
 <style type="text/css">
-#T_0d6a5 th.col_heading.col1 {
+#T_05646 th.col_heading.col1 {
   text-align: right;
 }
-#T_0d6a5 th.col_heading.col2 {
+#T_05646 th.col_heading.col2 {
   text-align: right;
 }
-#T_0d6a5 th.col_heading.col3 {
+#T_05646 th.col_heading.col3 {
   text-align: right;
 }
-#T_0d6a5_row0_col1, #T_0d6a5_row0_col2, #T_0d6a5_row0_col3, #T_0d6a5_row1_col1, #T_0d6a5_row1_col2, #T_0d6a5_row1_col3, #T_0d6a5_row2_col1, #T_0d6a5_row2_col2, #T_0d6a5_row2_col3, #T_0d6a5_row3_col1, #T_0d6a5_row3_col2, #T_0d6a5_row3_col3, #T_0d6a5_row4_col1, #T_0d6a5_row4_col2, #T_0d6a5_row4_col3, #T_0d6a5_row5_col1, #T_0d6a5_row5_col2, #T_0d6a5_row5_col3, #T_0d6a5_row6_col1, #T_0d6a5_row6_col2, #T_0d6a5_row6_col3 {
+#T_05646_row0_col1, #T_05646_row0_col2, #T_05646_row0_col3, #T_05646_row1_col1, #T_05646_row1_col2, #T_05646_row1_col3, #T_05646_row2_col1, #T_05646_row2_col2, #T_05646_row2_col3, #T_05646_row3_col1, #T_05646_row3_col2, #T_05646_row3_col3, #T_05646_row4_col1, #T_05646_row4_col2, #T_05646_row4_col3, #T_05646_row5_col1, #T_05646_row5_col2, #T_05646_row5_col3, #T_05646_row6_col1, #T_05646_row6_col2, #T_05646_row6_col3 {
   text-align: right;
 }
 </style>
 
-<table id="T_0d6a5" class="caption-top table table-sm table-striped small">
+<table id="T_05646" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_0d6a5_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_0d6a5_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS Effective VMT</th>
-<th id="T_0d6a5_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS Effective VMT</th>
-<th id="T_0d6a5_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model VMT</th>
+<th id="T_05646_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_05646_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">CCS Effective VMT</th>
+<th id="T_05646_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS Effective VMT</th>
+<th id="T_05646_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model VMT</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_0d6a5_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_0d6a5_row0_col1" class="data row0 col1">1,661,334</td>
-<td id="T_0d6a5_row0_col2" class="data row0 col2">1,745,596</td>
-<td id="T_0d6a5_row0_col3" class="data row0 col3">2,136,560</td>
+<td id="T_05646_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_05646_row0_col1" class="data row0 col1">1,661,334</td>
+<td id="T_05646_row0_col2" class="data row0 col2">1,745,596</td>
+<td id="T_05646_row0_col3" class="data row0 col3">2,136,560</td>
 </tr>
 <tr class="even">
-<td id="T_0d6a5_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_0d6a5_row1_col1" class="data row1 col1">112,801</td>
-<td id="T_0d6a5_row1_col2" class="data row1 col2">318,935</td>
-<td id="T_0d6a5_row1_col3" class="data row1 col3">299,085</td>
+<td id="T_05646_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_05646_row1_col1" class="data row1 col1">112,801</td>
+<td id="T_05646_row1_col2" class="data row1 col2">318,935</td>
+<td id="T_05646_row1_col3" class="data row1 col3">299,085</td>
 </tr>
 <tr class="odd">
-<td id="T_0d6a5_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_0d6a5_row2_col1" class="data row2 col1">228,351</td>
-<td id="T_0d6a5_row2_col2" class="data row2 col2">481,440</td>
-<td id="T_0d6a5_row2_col3" class="data row2 col3">468,476</td>
+<td id="T_05646_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_05646_row2_col1" class="data row2 col1">228,351</td>
+<td id="T_05646_row2_col2" class="data row2 col2">481,440</td>
+<td id="T_05646_row2_col3" class="data row2 col3">468,476</td>
 </tr>
 <tr class="even">
-<td id="T_0d6a5_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_0d6a5_row3_col1" class="data row3 col1">92,971</td>
-<td id="T_0d6a5_row3_col2" class="data row3 col2">169,830</td>
-<td id="T_0d6a5_row3_col3" class="data row3 col3">261,107</td>
+<td id="T_05646_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_05646_row3_col1" class="data row3 col1">92,971</td>
+<td id="T_05646_row3_col2" class="data row3 col2">169,830</td>
+<td id="T_05646_row3_col3" class="data row3 col3">261,107</td>
 </tr>
 <tr class="odd">
-<td id="T_0d6a5_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_0d6a5_row4_col1" class="data row4 col1">49,734</td>
-<td id="T_0d6a5_row4_col2" class="data row4 col2">12,326</td>
-<td id="T_0d6a5_row4_col3" class="data row4 col3">172,339</td>
+<td id="T_05646_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_05646_row4_col1" class="data row4 col1">49,734</td>
+<td id="T_05646_row4_col2" class="data row4 col2">12,326</td>
+<td id="T_05646_row4_col3" class="data row4 col3">172,339</td>
 </tr>
 <tr class="even">
-<td id="T_0d6a5_row5_col0" class="data row5 col0">Local</td>
-<td id="T_0d6a5_row5_col1" class="data row5 col1">—</td>
-<td id="T_0d6a5_row5_col2" class="data row5 col2">745</td>
-<td id="T_0d6a5_row5_col3" class="data row5 col3">1,190</td>
+<td id="T_05646_row5_col0" class="data row5 col0">Local</td>
+<td id="T_05646_row5_col1" class="data row5 col1">—</td>
+<td id="T_05646_row5_col2" class="data row5 col2">745</td>
+<td id="T_05646_row5_col3" class="data row5 col3">1,190</td>
 </tr>
 <tr class="odd">
-<td id="T_0d6a5_row6_col0" class="data row6 col0">All Roadways</td>
-<td id="T_0d6a5_row6_col1" class="data row6 col1">2,983,365</td>
-<td id="T_0d6a5_row6_col2" class="data row6 col2">2,727,545</td>
-<td id="T_0d6a5_row6_col3" class="data row6 col3">3,338,758</td>
+<td id="T_05646_row6_col0" class="data row6 col0">All Roadways</td>
+<td id="T_05646_row6_col1" class="data row6 col1">2,983,365</td>
+<td id="T_05646_row6_col2" class="data row6 col2">2,727,545</td>
+<td id="T_05646_row6_col3" class="data row6 col3">3,338,758</td>
 </tr>
 </tbody>
 </table>
@@ -1251,155 +1255,155 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-proposed-splits" class="cell" data-execution_count="24">
 <div id="proposed-splits" class="cell-output cell-output-display" data-execution_count="24">
 <style type="text/css">
-#T_ed1f0 th.col_heading.col1 {
+#T_2a56c th.col_heading.col1 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col2 {
+#T_2a56c th.col_heading.col2 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col3 {
+#T_2a56c th.col_heading.col3 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col4 {
+#T_2a56c th.col_heading.col4 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col5 {
+#T_2a56c th.col_heading.col5 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col6 {
+#T_2a56c th.col_heading.col6 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col7 {
+#T_2a56c th.col_heading.col7 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col8 {
+#T_2a56c th.col_heading.col8 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col9 {
+#T_2a56c th.col_heading.col9 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col10 {
+#T_2a56c th.col_heading.col10 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col11 {
+#T_2a56c th.col_heading.col11 {
   text-align: right;
 }
-#T_ed1f0 th.col_heading.col12 {
+#T_2a56c th.col_heading.col12 {
   text-align: right;
 }
-#T_ed1f0_row0_col1, #T_ed1f0_row0_col2, #T_ed1f0_row0_col3, #T_ed1f0_row0_col4, #T_ed1f0_row0_col5, #T_ed1f0_row0_col6, #T_ed1f0_row0_col7, #T_ed1f0_row0_col8, #T_ed1f0_row0_col9, #T_ed1f0_row0_col10, #T_ed1f0_row0_col11, #T_ed1f0_row0_col12, #T_ed1f0_row1_col1, #T_ed1f0_row1_col2, #T_ed1f0_row1_col3, #T_ed1f0_row1_col4, #T_ed1f0_row1_col5, #T_ed1f0_row1_col6, #T_ed1f0_row1_col7, #T_ed1f0_row1_col8, #T_ed1f0_row1_col9, #T_ed1f0_row1_col10, #T_ed1f0_row1_col11, #T_ed1f0_row1_col12, #T_ed1f0_row2_col1, #T_ed1f0_row2_col2, #T_ed1f0_row2_col3, #T_ed1f0_row2_col4, #T_ed1f0_row2_col5, #T_ed1f0_row2_col6, #T_ed1f0_row2_col7, #T_ed1f0_row2_col8, #T_ed1f0_row2_col9, #T_ed1f0_row2_col10, #T_ed1f0_row2_col11, #T_ed1f0_row2_col12, #T_ed1f0_row3_col1, #T_ed1f0_row3_col2, #T_ed1f0_row3_col3, #T_ed1f0_row3_col4, #T_ed1f0_row3_col5, #T_ed1f0_row3_col6, #T_ed1f0_row3_col7, #T_ed1f0_row3_col8, #T_ed1f0_row3_col9, #T_ed1f0_row3_col10, #T_ed1f0_row3_col11, #T_ed1f0_row3_col12, #T_ed1f0_row4_col1, #T_ed1f0_row4_col2, #T_ed1f0_row4_col3, #T_ed1f0_row4_col4, #T_ed1f0_row4_col5, #T_ed1f0_row4_col6, #T_ed1f0_row4_col7, #T_ed1f0_row4_col8, #T_ed1f0_row4_col9, #T_ed1f0_row4_col10, #T_ed1f0_row4_col11, #T_ed1f0_row4_col12, #T_ed1f0_row5_col1, #T_ed1f0_row5_col2, #T_ed1f0_row5_col3, #T_ed1f0_row5_col4, #T_ed1f0_row5_col5, #T_ed1f0_row5_col6, #T_ed1f0_row5_col7, #T_ed1f0_row5_col8, #T_ed1f0_row5_col9, #T_ed1f0_row5_col10, #T_ed1f0_row5_col11, #T_ed1f0_row5_col12 {
+#T_2a56c_row0_col1, #T_2a56c_row0_col2, #T_2a56c_row0_col3, #T_2a56c_row0_col4, #T_2a56c_row0_col5, #T_2a56c_row0_col6, #T_2a56c_row0_col7, #T_2a56c_row0_col8, #T_2a56c_row0_col9, #T_2a56c_row0_col10, #T_2a56c_row0_col11, #T_2a56c_row0_col12, #T_2a56c_row1_col1, #T_2a56c_row1_col2, #T_2a56c_row1_col3, #T_2a56c_row1_col4, #T_2a56c_row1_col5, #T_2a56c_row1_col6, #T_2a56c_row1_col7, #T_2a56c_row1_col8, #T_2a56c_row1_col9, #T_2a56c_row1_col10, #T_2a56c_row1_col11, #T_2a56c_row1_col12, #T_2a56c_row2_col1, #T_2a56c_row2_col2, #T_2a56c_row2_col3, #T_2a56c_row2_col4, #T_2a56c_row2_col5, #T_2a56c_row2_col6, #T_2a56c_row2_col7, #T_2a56c_row2_col8, #T_2a56c_row2_col9, #T_2a56c_row2_col10, #T_2a56c_row2_col11, #T_2a56c_row2_col12, #T_2a56c_row3_col1, #T_2a56c_row3_col2, #T_2a56c_row3_col3, #T_2a56c_row3_col4, #T_2a56c_row3_col5, #T_2a56c_row3_col6, #T_2a56c_row3_col7, #T_2a56c_row3_col8, #T_2a56c_row3_col9, #T_2a56c_row3_col10, #T_2a56c_row3_col11, #T_2a56c_row3_col12, #T_2a56c_row4_col1, #T_2a56c_row4_col2, #T_2a56c_row4_col3, #T_2a56c_row4_col4, #T_2a56c_row4_col5, #T_2a56c_row4_col6, #T_2a56c_row4_col7, #T_2a56c_row4_col8, #T_2a56c_row4_col9, #T_2a56c_row4_col10, #T_2a56c_row4_col11, #T_2a56c_row4_col12, #T_2a56c_row5_col1, #T_2a56c_row5_col2, #T_2a56c_row5_col3, #T_2a56c_row5_col4, #T_2a56c_row5_col5, #T_2a56c_row5_col6, #T_2a56c_row5_col7, #T_2a56c_row5_col8, #T_2a56c_row5_col9, #T_2a56c_row5_col10, #T_2a56c_row5_col11, #T_2a56c_row5_col12 {
   text-align: right;
 }
 </style>
 
-<table id="T_ed1f0" class="caption-top table table-sm table-striped small">
+<table id="T_2a56c" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_ed1f0_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Length Bin</th>
-<th id="T_ed1f0_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Current LT</th>
-<th id="T_ed1f0_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">2003 LT</th>
-<th id="T_ed1f0_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">2024 LT</th>
-<th id="T_ed1f0_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">2025 LT</th>
-<th id="T_ed1f0_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">Current MD</th>
-<th id="T_ed1f0_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">2003 MD</th>
-<th id="T_ed1f0_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">2024 MD</th>
-<th id="T_ed1f0_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">2025 MD</th>
-<th id="T_ed1f0_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">Current HV</th>
-<th id="T_ed1f0_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">2003 HV</th>
-<th id="T_ed1f0_level0_col11" class="col_heading level0 col11" data-quarto-table-cell-role="th">2024 HV</th>
-<th id="T_ed1f0_level0_col12" class="col_heading level0 col12" data-quarto-table-cell-role="th">2025 HV</th>
+<th id="T_2a56c_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Length Bin</th>
+<th id="T_2a56c_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Current LT</th>
+<th id="T_2a56c_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">2003 LT</th>
+<th id="T_2a56c_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">2024 LT</th>
+<th id="T_2a56c_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">2025 LT</th>
+<th id="T_2a56c_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">Current MD</th>
+<th id="T_2a56c_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">2003 MD</th>
+<th id="T_2a56c_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">2024 MD</th>
+<th id="T_2a56c_level0_col8" class="col_heading level0 col8" data-quarto-table-cell-role="th">2025 MD</th>
+<th id="T_2a56c_level0_col9" class="col_heading level0 col9" data-quarto-table-cell-role="th">Current HV</th>
+<th id="T_2a56c_level0_col10" class="col_heading level0 col10" data-quarto-table-cell-role="th">2003 HV</th>
+<th id="T_2a56c_level0_col11" class="col_heading level0 col11" data-quarto-table-cell-role="th">2024 HV</th>
+<th id="T_2a56c_level0_col12" class="col_heading level0 col12" data-quarto-table-cell-role="th">2025 HV</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_ed1f0_row0_col0" class="data row0 col0">L0-8</td>
-<td id="T_ed1f0_row0_col1" class="data row0 col1">100%</td>
-<td id="T_ed1f0_row0_col2" class="data row0 col2">100%</td>
-<td id="T_ed1f0_row0_col3" class="data row0 col3">100%</td>
-<td id="T_ed1f0_row0_col4" class="data row0 col4">100%</td>
-<td id="T_ed1f0_row0_col5" class="data row0 col5">0%</td>
-<td id="T_ed1f0_row0_col6" class="data row0 col6">0%</td>
-<td id="T_ed1f0_row0_col7" class="data row0 col7">0%</td>
-<td id="T_ed1f0_row0_col8" class="data row0 col8">0%</td>
-<td id="T_ed1f0_row0_col9" class="data row0 col9">0%</td>
-<td id="T_ed1f0_row0_col10" class="data row0 col10">0%</td>
-<td id="T_ed1f0_row0_col11" class="data row0 col11">0%</td>
-<td id="T_ed1f0_row0_col12" class="data row0 col12">0%</td>
+<td id="T_2a56c_row0_col0" class="data row0 col0">L0-8</td>
+<td id="T_2a56c_row0_col1" class="data row0 col1">100%</td>
+<td id="T_2a56c_row0_col2" class="data row0 col2">100%</td>
+<td id="T_2a56c_row0_col3" class="data row0 col3">100%</td>
+<td id="T_2a56c_row0_col4" class="data row0 col4">100%</td>
+<td id="T_2a56c_row0_col5" class="data row0 col5">0%</td>
+<td id="T_2a56c_row0_col6" class="data row0 col6">0%</td>
+<td id="T_2a56c_row0_col7" class="data row0 col7">0%</td>
+<td id="T_2a56c_row0_col8" class="data row0 col8">0%</td>
+<td id="T_2a56c_row0_col9" class="data row0 col9">0%</td>
+<td id="T_2a56c_row0_col10" class="data row0 col10">0%</td>
+<td id="T_2a56c_row0_col11" class="data row0 col11">0%</td>
+<td id="T_2a56c_row0_col12" class="data row0 col12">0%</td>
 </tr>
 <tr class="even">
-<td id="T_ed1f0_row1_col0" class="data row1 col0">L8-20</td>
-<td id="T_ed1f0_row1_col1" class="data row1 col1">100%</td>
-<td id="T_ed1f0_row1_col2" class="data row1 col2">100%</td>
-<td id="T_ed1f0_row1_col3" class="data row1 col3">100%</td>
-<td id="T_ed1f0_row1_col4" class="data row1 col4">99%</td>
-<td id="T_ed1f0_row1_col5" class="data row1 col5">0%</td>
-<td id="T_ed1f0_row1_col6" class="data row1 col6">0%</td>
-<td id="T_ed1f0_row1_col7" class="data row1 col7">0%</td>
-<td id="T_ed1f0_row1_col8" class="data row1 col8">1%</td>
-<td id="T_ed1f0_row1_col9" class="data row1 col9">0%</td>
-<td id="T_ed1f0_row1_col10" class="data row1 col10">0%</td>
-<td id="T_ed1f0_row1_col11" class="data row1 col11">0%</td>
-<td id="T_ed1f0_row1_col12" class="data row1 col12">0%</td>
+<td id="T_2a56c_row1_col0" class="data row1 col0">L8-20</td>
+<td id="T_2a56c_row1_col1" class="data row1 col1">100%</td>
+<td id="T_2a56c_row1_col2" class="data row1 col2">100%</td>
+<td id="T_2a56c_row1_col3" class="data row1 col3">100%</td>
+<td id="T_2a56c_row1_col4" class="data row1 col4">99%</td>
+<td id="T_2a56c_row1_col5" class="data row1 col5">0%</td>
+<td id="T_2a56c_row1_col6" class="data row1 col6">0%</td>
+<td id="T_2a56c_row1_col7" class="data row1 col7">0%</td>
+<td id="T_2a56c_row1_col8" class="data row1 col8">1%</td>
+<td id="T_2a56c_row1_col9" class="data row1 col9">0%</td>
+<td id="T_2a56c_row1_col10" class="data row1 col10">0%</td>
+<td id="T_2a56c_row1_col11" class="data row1 col11">0%</td>
+<td id="T_2a56c_row1_col12" class="data row1 col12">0%</td>
 </tr>
 <tr class="odd">
-<td id="T_ed1f0_row2_col0" class="data row2 col0">L20-30</td>
-<td id="T_ed1f0_row2_col1" class="data row2 col1">50%</td>
-<td id="T_ed1f0_row2_col2" class="data row2 col2">52%</td>
-<td id="T_ed1f0_row2_col3" class="data row2 col3">94%</td>
-<td id="T_ed1f0_row2_col4" class="data row2 col4">79%</td>
-<td id="T_ed1f0_row2_col5" class="data row2 col5">50%</td>
-<td id="T_ed1f0_row2_col6" class="data row2 col6">45%</td>
-<td id="T_ed1f0_row2_col7" class="data row2 col7">6%</td>
-<td id="T_ed1f0_row2_col8" class="data row2 col8">21%</td>
-<td id="T_ed1f0_row2_col9" class="data row2 col9">0%</td>
-<td id="T_ed1f0_row2_col10" class="data row2 col10">3%</td>
-<td id="T_ed1f0_row2_col11" class="data row2 col11">0%</td>
-<td id="T_ed1f0_row2_col12" class="data row2 col12">0%</td>
+<td id="T_2a56c_row2_col0" class="data row2 col0">L20-30</td>
+<td id="T_2a56c_row2_col1" class="data row2 col1">50%</td>
+<td id="T_2a56c_row2_col2" class="data row2 col2">52%</td>
+<td id="T_2a56c_row2_col3" class="data row2 col3">94%</td>
+<td id="T_2a56c_row2_col4" class="data row2 col4">79%</td>
+<td id="T_2a56c_row2_col5" class="data row2 col5">50%</td>
+<td id="T_2a56c_row2_col6" class="data row2 col6">45%</td>
+<td id="T_2a56c_row2_col7" class="data row2 col7">6%</td>
+<td id="T_2a56c_row2_col8" class="data row2 col8">21%</td>
+<td id="T_2a56c_row2_col9" class="data row2 col9">0%</td>
+<td id="T_2a56c_row2_col10" class="data row2 col10">3%</td>
+<td id="T_2a56c_row2_col11" class="data row2 col11">0%</td>
+<td id="T_2a56c_row2_col12" class="data row2 col12">0%</td>
 </tr>
 <tr class="even">
-<td id="T_ed1f0_row3_col0" class="data row3 col0">L30-50</td>
-<td id="T_ed1f0_row3_col1" class="data row3 col1">30%</td>
-<td id="T_ed1f0_row3_col2" class="data row3 col2">67%</td>
-<td id="T_ed1f0_row3_col3" class="data row3 col3">78%</td>
-<td id="T_ed1f0_row3_col4" class="data row3 col4">67%</td>
-<td id="T_ed1f0_row3_col5" class="data row3 col5">50%</td>
-<td id="T_ed1f0_row3_col6" class="data row3 col6">17%</td>
-<td id="T_ed1f0_row3_col7" class="data row3 col7">19%</td>
-<td id="T_ed1f0_row3_col8" class="data row3 col8">25%</td>
-<td id="T_ed1f0_row3_col9" class="data row3 col9">20%</td>
-<td id="T_ed1f0_row3_col10" class="data row3 col10">16%</td>
-<td id="T_ed1f0_row3_col11" class="data row3 col11">3%</td>
-<td id="T_ed1f0_row3_col12" class="data row3 col12">8%</td>
+<td id="T_2a56c_row3_col0" class="data row3 col0">L30-50</td>
+<td id="T_2a56c_row3_col1" class="data row3 col1">30%</td>
+<td id="T_2a56c_row3_col2" class="data row3 col2">67%</td>
+<td id="T_2a56c_row3_col3" class="data row3 col3">78%</td>
+<td id="T_2a56c_row3_col4" class="data row3 col4">67%</td>
+<td id="T_2a56c_row3_col5" class="data row3 col5">50%</td>
+<td id="T_2a56c_row3_col6" class="data row3 col6">17%</td>
+<td id="T_2a56c_row3_col7" class="data row3 col7">19%</td>
+<td id="T_2a56c_row3_col8" class="data row3 col8">25%</td>
+<td id="T_2a56c_row3_col9" class="data row3 col9">20%</td>
+<td id="T_2a56c_row3_col10" class="data row3 col10">16%</td>
+<td id="T_2a56c_row3_col11" class="data row3 col11">3%</td>
+<td id="T_2a56c_row3_col12" class="data row3 col12">8%</td>
 </tr>
 <tr class="odd">
-<td id="T_ed1f0_row4_col0" class="data row4 col0">L50-79</td>
-<td id="T_ed1f0_row4_col1" class="data row4 col1">0%</td>
-<td id="T_ed1f0_row4_col2" class="data row4 col2">0%</td>
-<td id="T_ed1f0_row4_col3" class="data row4 col3">0%</td>
-<td id="T_ed1f0_row4_col4" class="data row4 col4">2%</td>
-<td id="T_ed1f0_row4_col5" class="data row4 col5">10%</td>
-<td id="T_ed1f0_row4_col6" class="data row4 col6">0%</td>
-<td id="T_ed1f0_row4_col7" class="data row4 col7">0%</td>
-<td id="T_ed1f0_row4_col8" class="data row4 col8">2%</td>
-<td id="T_ed1f0_row4_col9" class="data row4 col9">90%</td>
-<td id="T_ed1f0_row4_col10" class="data row4 col10">100%</td>
-<td id="T_ed1f0_row4_col11" class="data row4 col11">100%</td>
-<td id="T_ed1f0_row4_col12" class="data row4 col12">96%</td>
+<td id="T_2a56c_row4_col0" class="data row4 col0">L50-79</td>
+<td id="T_2a56c_row4_col1" class="data row4 col1">0%</td>
+<td id="T_2a56c_row4_col2" class="data row4 col2">0%</td>
+<td id="T_2a56c_row4_col3" class="data row4 col3">0%</td>
+<td id="T_2a56c_row4_col4" class="data row4 col4">2%</td>
+<td id="T_2a56c_row4_col5" class="data row4 col5">10%</td>
+<td id="T_2a56c_row4_col6" class="data row4 col6">0%</td>
+<td id="T_2a56c_row4_col7" class="data row4 col7">0%</td>
+<td id="T_2a56c_row4_col8" class="data row4 col8">2%</td>
+<td id="T_2a56c_row4_col9" class="data row4 col9">90%</td>
+<td id="T_2a56c_row4_col10" class="data row4 col10">100%</td>
+<td id="T_2a56c_row4_col11" class="data row4 col11">100%</td>
+<td id="T_2a56c_row4_col12" class="data row4 col12">96%</td>
 </tr>
 <tr class="even">
-<td id="T_ed1f0_row5_col0" class="data row5 col0">L79-120</td>
-<td id="T_ed1f0_row5_col1" class="data row5 col1">0%</td>
-<td id="T_ed1f0_row5_col2" class="data row5 col2">0%</td>
-<td id="T_ed1f0_row5_col3" class="data row5 col3">0%</td>
-<td id="T_ed1f0_row5_col4" class="data row5 col4">1%</td>
-<td id="T_ed1f0_row5_col5" class="data row5 col5">0%</td>
-<td id="T_ed1f0_row5_col6" class="data row5 col6">0%</td>
-<td id="T_ed1f0_row5_col7" class="data row5 col7">0%</td>
-<td id="T_ed1f0_row5_col8" class="data row5 col8">0%</td>
-<td id="T_ed1f0_row5_col9" class="data row5 col9">100%</td>
-<td id="T_ed1f0_row5_col10" class="data row5 col10">100%</td>
-<td id="T_ed1f0_row5_col11" class="data row5 col11">100%</td>
-<td id="T_ed1f0_row5_col12" class="data row5 col12">99%</td>
+<td id="T_2a56c_row5_col0" class="data row5 col0">L79-120</td>
+<td id="T_2a56c_row5_col1" class="data row5 col1">0%</td>
+<td id="T_2a56c_row5_col2" class="data row5 col2">0%</td>
+<td id="T_2a56c_row5_col3" class="data row5 col3">0%</td>
+<td id="T_2a56c_row5_col4" class="data row5 col4">1%</td>
+<td id="T_2a56c_row5_col5" class="data row5 col5">0%</td>
+<td id="T_2a56c_row5_col6" class="data row5 col6">0%</td>
+<td id="T_2a56c_row5_col7" class="data row5 col7">0%</td>
+<td id="T_2a56c_row5_col8" class="data row5 col8">0%</td>
+<td id="T_2a56c_row5_col9" class="data row5 col9">100%</td>
+<td id="T_2a56c_row5_col10" class="data row5 col10">100%</td>
+<td id="T_2a56c_row5_col11" class="data row5 col11">100%</td>
+<td id="T_2a56c_row5_col12" class="data row5 col12">99%</td>
 </tr>
 </tbody>
 </table>
@@ -1431,75 +1435,75 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-md-impact" class="cell" data-execution_count="29">
 <div id="md-impact" class="cell-output cell-output-display" data-execution_count="29">
 <style type="text/css">
-#T_97b97 th.col_heading.col1 {
+#T_4f96f th.col_heading.col1 {
   text-align: right;
 }
-#T_97b97 th.col_heading.col2 {
+#T_4f96f th.col_heading.col2 {
   text-align: right;
 }
-#T_97b97 th.col_heading.col3 {
+#T_4f96f th.col_heading.col3 {
   text-align: right;
 }
-#T_97b97 th.col_heading.col4 {
+#T_4f96f th.col_heading.col4 {
   text-align: right;
 }
-#T_97b97_row0_col1, #T_97b97_row0_col2, #T_97b97_row0_col3, #T_97b97_row0_col4, #T_97b97_row1_col1, #T_97b97_row1_col2, #T_97b97_row1_col3, #T_97b97_row1_col4, #T_97b97_row2_col1, #T_97b97_row2_col2, #T_97b97_row2_col3, #T_97b97_row2_col4, #T_97b97_row3_col1, #T_97b97_row3_col2, #T_97b97_row3_col3, #T_97b97_row3_col4, #T_97b97_row4_col1, #T_97b97_row4_col2, #T_97b97_row4_col3, #T_97b97_row4_col4, #T_97b97_row5_col1, #T_97b97_row5_col2, #T_97b97_row5_col3, #T_97b97_row5_col4 {
+#T_4f96f_row0_col1, #T_4f96f_row0_col2, #T_4f96f_row0_col3, #T_4f96f_row0_col4, #T_4f96f_row1_col1, #T_4f96f_row1_col2, #T_4f96f_row1_col3, #T_4f96f_row1_col4, #T_4f96f_row2_col1, #T_4f96f_row2_col2, #T_4f96f_row2_col3, #T_4f96f_row2_col4, #T_4f96f_row3_col1, #T_4f96f_row3_col2, #T_4f96f_row3_col3, #T_4f96f_row3_col4, #T_4f96f_row4_col1, #T_4f96f_row4_col2, #T_4f96f_row4_col3, #T_4f96f_row4_col4, #T_4f96f_row5_col1, #T_4f96f_row5_col2, #T_4f96f_row5_col3, #T_4f96f_row5_col4 {
   text-align: right;
 }
 </style>
 
-<table id="T_97b97" class="caption-top table table-sm table-striped small">
+<table id="T_4f96f" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_97b97_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_97b97_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Current</th>
-<th id="T_97b97_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">2003 Data</th>
-<th id="T_97b97_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">2024 Data</th>
-<th id="T_97b97_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">2025 Data</th>
+<th id="T_4f96f_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_4f96f_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Current</th>
+<th id="T_4f96f_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">2003 Data</th>
+<th id="T_4f96f_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">2024 Data</th>
+<th id="T_4f96f_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">2025 Data</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_97b97_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_97b97_row0_col1" class="data row0 col1">12.4%</td>
-<td id="T_97b97_row0_col2" class="data row0 col2">9.5%</td>
-<td id="T_97b97_row0_col3" class="data row0 col3">2.1%</td>
-<td id="T_97b97_row0_col4" class="data row0 col4">6.1%</td>
+<td id="T_4f96f_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_4f96f_row0_col1" class="data row0 col1">12.4%</td>
+<td id="T_4f96f_row0_col2" class="data row0 col2">9.5%</td>
+<td id="T_4f96f_row0_col3" class="data row0 col3">2.1%</td>
+<td id="T_4f96f_row0_col4" class="data row0 col4">6.1%</td>
 </tr>
 <tr class="even">
-<td id="T_97b97_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_97b97_row1_col1" class="data row1 col1">11.0%</td>
-<td id="T_97b97_row1_col2" class="data row1 col2">8.6%</td>
-<td id="T_97b97_row1_col3" class="data row1 col3">1.9%</td>
-<td id="T_97b97_row1_col4" class="data row1 col4">5.6%</td>
+<td id="T_4f96f_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_4f96f_row1_col1" class="data row1 col1">11.0%</td>
+<td id="T_4f96f_row1_col2" class="data row1 col2">8.6%</td>
+<td id="T_4f96f_row1_col3" class="data row1 col3">1.9%</td>
+<td id="T_4f96f_row1_col4" class="data row1 col4">5.6%</td>
 </tr>
 <tr class="odd">
-<td id="T_97b97_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_97b97_row2_col1" class="data row2 col1">11.5%</td>
-<td id="T_97b97_row2_col2" class="data row2 col2">9.2%</td>
-<td id="T_97b97_row2_col3" class="data row2 col3">1.9%</td>
-<td id="T_97b97_row2_col4" class="data row2 col4">5.8%</td>
+<td id="T_4f96f_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_4f96f_row2_col1" class="data row2 col1">11.5%</td>
+<td id="T_4f96f_row2_col2" class="data row2 col2">9.2%</td>
+<td id="T_4f96f_row2_col3" class="data row2 col3">1.9%</td>
+<td id="T_4f96f_row2_col4" class="data row2 col4">5.8%</td>
 </tr>
 <tr class="even">
-<td id="T_97b97_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_97b97_row3_col1" class="data row3 col1">10.2%</td>
-<td id="T_97b97_row3_col2" class="data row3 col2">8.3%</td>
-<td id="T_97b97_row3_col3" class="data row3 col3">1.7%</td>
-<td id="T_97b97_row3_col4" class="data row3 col4">5.3%</td>
+<td id="T_4f96f_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_4f96f_row3_col1" class="data row3 col1">10.2%</td>
+<td id="T_4f96f_row3_col2" class="data row3 col2">8.3%</td>
+<td id="T_4f96f_row3_col3" class="data row3 col3">1.7%</td>
+<td id="T_4f96f_row3_col4" class="data row3 col4">5.3%</td>
 </tr>
 <tr class="odd">
-<td id="T_97b97_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_97b97_row4_col1" class="data row4 col1">9.5%</td>
-<td id="T_97b97_row4_col2" class="data row4 col2">7.9%</td>
-<td id="T_97b97_row4_col3" class="data row4 col3">1.4%</td>
-<td id="T_97b97_row4_col4" class="data row4 col4">5.0%</td>
+<td id="T_4f96f_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_4f96f_row4_col1" class="data row4 col1">9.5%</td>
+<td id="T_4f96f_row4_col2" class="data row4 col2">7.9%</td>
+<td id="T_4f96f_row4_col3" class="data row4 col3">1.4%</td>
+<td id="T_4f96f_row4_col4" class="data row4 col4">5.0%</td>
 </tr>
 <tr class="even">
-<td id="T_97b97_row5_col0" class="data row5 col0">All Stations</td>
-<td id="T_97b97_row5_col1" class="data row5 col1">12.1%</td>
-<td id="T_97b97_row5_col2" class="data row5 col2">9.3%</td>
-<td id="T_97b97_row5_col3" class="data row5 col3">2.0%</td>
-<td id="T_97b97_row5_col4" class="data row5 col4">6.0%</td>
+<td id="T_4f96f_row5_col0" class="data row5 col0">All Stations</td>
+<td id="T_4f96f_row5_col1" class="data row5 col1">12.1%</td>
+<td id="T_4f96f_row5_col2" class="data row5 col2">9.3%</td>
+<td id="T_4f96f_row5_col3" class="data row5 col3">2.0%</td>
+<td id="T_4f96f_row5_col4" class="data row5 col4">6.0%</td>
 </tr>
 </tbody>
 </table>
@@ -1521,75 +1525,75 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-hv-impact" class="cell" data-execution_count="31">
 <div id="hv-impact" class="cell-output cell-output-display" data-execution_count="31">
 <style type="text/css">
-#T_59475 th.col_heading.col1 {
+#T_47879 th.col_heading.col1 {
   text-align: right;
 }
-#T_59475 th.col_heading.col2 {
+#T_47879 th.col_heading.col2 {
   text-align: right;
 }
-#T_59475 th.col_heading.col3 {
+#T_47879 th.col_heading.col3 {
   text-align: right;
 }
-#T_59475 th.col_heading.col4 {
+#T_47879 th.col_heading.col4 {
   text-align: right;
 }
-#T_59475_row0_col1, #T_59475_row0_col2, #T_59475_row0_col3, #T_59475_row0_col4, #T_59475_row1_col1, #T_59475_row1_col2, #T_59475_row1_col3, #T_59475_row1_col4, #T_59475_row2_col1, #T_59475_row2_col2, #T_59475_row2_col3, #T_59475_row2_col4, #T_59475_row3_col1, #T_59475_row3_col2, #T_59475_row3_col3, #T_59475_row3_col4, #T_59475_row4_col1, #T_59475_row4_col2, #T_59475_row4_col3, #T_59475_row4_col4, #T_59475_row5_col1, #T_59475_row5_col2, #T_59475_row5_col3, #T_59475_row5_col4 {
+#T_47879_row0_col1, #T_47879_row0_col2, #T_47879_row0_col3, #T_47879_row0_col4, #T_47879_row1_col1, #T_47879_row1_col2, #T_47879_row1_col3, #T_47879_row1_col4, #T_47879_row2_col1, #T_47879_row2_col2, #T_47879_row2_col3, #T_47879_row2_col4, #T_47879_row3_col1, #T_47879_row3_col2, #T_47879_row3_col3, #T_47879_row3_col4, #T_47879_row4_col1, #T_47879_row4_col2, #T_47879_row4_col3, #T_47879_row4_col4, #T_47879_row5_col1, #T_47879_row5_col2, #T_47879_row5_col3, #T_47879_row5_col4 {
   text-align: right;
 }
 </style>
 
-<table id="T_59475" class="caption-top table table-sm table-striped small">
+<table id="T_47879" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_59475_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_59475_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Current</th>
-<th id="T_59475_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">2003 Data</th>
-<th id="T_59475_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">2024 Data</th>
-<th id="T_59475_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">2025 Data</th>
+<th id="T_47879_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_47879_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Current</th>
+<th id="T_47879_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">2003 Data</th>
+<th id="T_47879_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">2024 Data</th>
+<th id="T_47879_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">2025 Data</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_59475_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_59475_row0_col1" class="data row0 col1">6.5%</td>
-<td id="T_59475_row0_col2" class="data row0 col2">7.4%</td>
-<td id="T_59475_row0_col3" class="data row0 col3">6.2%</td>
-<td id="T_59475_row0_col4" class="data row0 col4">6.2%</td>
+<td id="T_47879_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_47879_row0_col1" class="data row0 col1">6.5%</td>
+<td id="T_47879_row0_col2" class="data row0 col2">7.4%</td>
+<td id="T_47879_row0_col3" class="data row0 col3">6.2%</td>
+<td id="T_47879_row0_col4" class="data row0 col4">6.2%</td>
 </tr>
 <tr class="even">
-<td id="T_59475_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_59475_row1_col1" class="data row1 col1">2.7%</td>
-<td id="T_59475_row1_col2" class="data row1 col2">3.4%</td>
-<td id="T_59475_row1_col3" class="data row1 col3">2.3%</td>
-<td id="T_59475_row1_col4" class="data row1 col4">2.4%</td>
+<td id="T_47879_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_47879_row1_col1" class="data row1 col1">2.7%</td>
+<td id="T_47879_row1_col2" class="data row1 col2">3.4%</td>
+<td id="T_47879_row1_col3" class="data row1 col3">2.3%</td>
+<td id="T_47879_row1_col4" class="data row1 col4">2.4%</td>
 </tr>
 <tr class="odd">
-<td id="T_59475_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_59475_row2_col1" class="data row2 col1">2.0%</td>
-<td id="T_59475_row2_col2" class="data row2 col2">2.6%</td>
-<td id="T_59475_row2_col3" class="data row2 col3">1.6%</td>
-<td id="T_59475_row2_col4" class="data row2 col4">1.7%</td>
+<td id="T_47879_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_47879_row2_col1" class="data row2 col1">2.0%</td>
+<td id="T_47879_row2_col2" class="data row2 col2">2.6%</td>
+<td id="T_47879_row2_col3" class="data row2 col3">1.6%</td>
+<td id="T_47879_row2_col4" class="data row2 col4">1.7%</td>
 </tr>
 <tr class="even">
-<td id="T_59475_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_59475_row3_col1" class="data row3 col1">1.2%</td>
-<td id="T_59475_row3_col2" class="data row3 col2">1.7%</td>
-<td id="T_59475_row3_col3" class="data row3 col3">0.8%</td>
-<td id="T_59475_row3_col4" class="data row3 col4">0.9%</td>
+<td id="T_47879_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_47879_row3_col1" class="data row3 col1">1.2%</td>
+<td id="T_47879_row3_col2" class="data row3 col2">1.7%</td>
+<td id="T_47879_row3_col3" class="data row3 col3">0.8%</td>
+<td id="T_47879_row3_col4" class="data row3 col4">0.9%</td>
 </tr>
 <tr class="odd">
-<td id="T_59475_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_59475_row4_col1" class="data row4 col1">0.9%</td>
-<td id="T_59475_row4_col2" class="data row4 col2">1.4%</td>
-<td id="T_59475_row4_col3" class="data row4 col3">0.6%</td>
-<td id="T_59475_row4_col4" class="data row4 col4">0.7%</td>
+<td id="T_47879_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_47879_row4_col1" class="data row4 col1">0.9%</td>
+<td id="T_47879_row4_col2" class="data row4 col2">1.4%</td>
+<td id="T_47879_row4_col3" class="data row4 col3">0.6%</td>
+<td id="T_47879_row4_col4" class="data row4 col4">0.7%</td>
 </tr>
 <tr class="even">
-<td id="T_59475_row5_col0" class="data row5 col0">All Stations</td>
-<td id="T_59475_row5_col1" class="data row5 col1">5.5%</td>
-<td id="T_59475_row5_col2" class="data row5 col2">6.3%</td>
-<td id="T_59475_row5_col3" class="data row5 col3">5.1%</td>
-<td id="T_59475_row5_col4" class="data row5 col4">5.2%</td>
+<td id="T_47879_row5_col0" class="data row5 col0">All Stations</td>
+<td id="T_47879_row5_col1" class="data row5 col1">5.5%</td>
+<td id="T_47879_row5_col2" class="data row5 col2">6.3%</td>
+<td id="T_47879_row5_col3" class="data row5 col3">5.1%</td>
+<td id="T_47879_row5_col4" class="data row5 col4">5.2%</td>
 </tr>
 </tbody>
 </table>
@@ -1614,60 +1618,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-reclass-ratio" class="cell" data-execution_count="33">
 <div id="reclass-ratio" class="cell-output cell-output-display" data-execution_count="33">
 <style type="text/css">
-#T_e68ae th.col_heading.col1 {
+#T_78d98 th.col_heading.col1 {
   text-align: right;
 }
-#T_e68ae th.col_heading.col2 {
+#T_78d98 th.col_heading.col2 {
   text-align: right;
 }
-#T_e68ae_row0_col1, #T_e68ae_row0_col2, #T_e68ae_row1_col1, #T_e68ae_row1_col2, #T_e68ae_row2_col1, #T_e68ae_row2_col2, #T_e68ae_row3_col1, #T_e68ae_row3_col2, #T_e68ae_row4_col1, #T_e68ae_row4_col2, #T_e68ae_row5_col1, #T_e68ae_row5_col2, #T_e68ae_row6_col1, #T_e68ae_row6_col2 {
+#T_78d98_row0_col1, #T_78d98_row0_col2, #T_78d98_row1_col1, #T_78d98_row1_col2, #T_78d98_row2_col1, #T_78d98_row2_col2, #T_78d98_row3_col1, #T_78d98_row3_col2, #T_78d98_row4_col1, #T_78d98_row4_col2, #T_78d98_row5_col1, #T_78d98_row5_col2, #T_78d98_row6_col1, #T_78d98_row6_col2 {
   text-align: right;
 }
 </style>
 
-<table id="T_e68ae" class="caption-top table table-sm table-striped small">
+<table id="T_78d98" class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th id="T_e68ae_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
-<th id="T_e68ae_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">MD Ratio (2025/2003)</th>
-<th id="T_e68ae_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HV Ratio (2025/2003)</th>
+<th id="T_78d98_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Functional Class</th>
+<th id="T_78d98_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">MD Ratio (2025/2003)</th>
+<th id="T_78d98_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HV Ratio (2025/2003)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td id="T_e68ae_row0_col0" class="data row0 col0">Freeway</td>
-<td id="T_e68ae_row0_col1" class="data row0 col1">0.64x</td>
-<td id="T_e68ae_row0_col2" class="data row0 col2">0.84x</td>
+<td id="T_78d98_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_78d98_row0_col1" class="data row0 col1">0.64x</td>
+<td id="T_78d98_row0_col2" class="data row0 col2">0.84x</td>
 </tr>
 <tr class="even">
-<td id="T_e68ae_row1_col0" class="data row1 col0">Expressway</td>
-<td id="T_e68ae_row1_col1" class="data row1 col1">0.65x</td>
-<td id="T_e68ae_row1_col2" class="data row1 col2">0.71x</td>
+<td id="T_78d98_row1_col0" class="data row1 col0">Expressway</td>
+<td id="T_78d98_row1_col1" class="data row1 col1">0.65x</td>
+<td id="T_78d98_row1_col2" class="data row1 col2">0.71x</td>
 </tr>
 <tr class="odd">
-<td id="T_e68ae_row2_col0" class="data row2 col0">Principal Arterial</td>
-<td id="T_e68ae_row2_col1" class="data row2 col1">0.63x</td>
-<td id="T_e68ae_row2_col2" class="data row2 col2">0.63x</td>
+<td id="T_78d98_row2_col0" class="data row2 col0">Principal Arterial</td>
+<td id="T_78d98_row2_col1" class="data row2 col1">0.63x</td>
+<td id="T_78d98_row2_col2" class="data row2 col2">0.63x</td>
 </tr>
 <tr class="even">
-<td id="T_e68ae_row3_col0" class="data row3 col0">Minor Arterial</td>
-<td id="T_e68ae_row3_col1" class="data row3 col1">0.64x</td>
-<td id="T_e68ae_row3_col2" class="data row3 col2">0.51x</td>
+<td id="T_78d98_row3_col0" class="data row3 col0">Minor Arterial</td>
+<td id="T_78d98_row3_col1" class="data row3 col1">0.64x</td>
+<td id="T_78d98_row3_col2" class="data row3 col2">0.51x</td>
 </tr>
 <tr class="odd">
-<td id="T_e68ae_row4_col0" class="data row4 col0">Collector</td>
-<td id="T_e68ae_row4_col1" class="data row4 col1">0.62x</td>
-<td id="T_e68ae_row4_col2" class="data row4 col2">0.49x</td>
+<td id="T_78d98_row4_col0" class="data row4 col0">Collector</td>
+<td id="T_78d98_row4_col1" class="data row4 col1">0.62x</td>
+<td id="T_78d98_row4_col2" class="data row4 col2">0.49x</td>
 </tr>
 <tr class="even">
-<td id="T_e68ae_row5_col0" class="data row5 col0">Local</td>
-<td id="T_e68ae_row5_col1" class="data row5 col1">—</td>
-<td id="T_e68ae_row5_col2" class="data row5 col2">—</td>
+<td id="T_78d98_row5_col0" class="data row5 col0">Local</td>
+<td id="T_78d98_row5_col1" class="data row5 col1">—</td>
+<td id="T_78d98_row5_col2" class="data row5 col2">—</td>
 </tr>
 <tr class="odd">
-<td id="T_e68ae_row6_col0" class="data row6 col0">All Stations</td>
-<td id="T_e68ae_row6_col1" class="data row6 col1">0.64x</td>
-<td id="T_e68ae_row6_col2" class="data row6 col2">0.82x</td>
+<td id="T_78d98_row6_col0" class="data row6 col0">All Stations</td>
+<td id="T_78d98_row6_col1" class="data row6 col1">0.64x</td>
+<td id="T_78d98_row6_col2" class="data row6 col2">0.82x</td>
 </tr>
 </tbody>
 </table>
@@ -1693,22 +1697,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>MD VMT</strong> = <code>aadt_single_unit</code> × segment length</li>
 <li><strong>HV VMT</strong> = <code>aadt_combination</code> × segment length (a missing truck AADT counts as 0)</li>
 </ul>
-<p>Segments are assigned to a super district by their centroid, and to a facility type by rolling HPMS <code>f_system</code> into the six classes used on this page (Collector combines <code>f_system</code> 5 and 6). Unlike the adjusted tables below, <strong>Local</strong> is included here, and the <strong>All Classes</strong> row is each super district’s sum across every facility type. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.</p>
+<p>Segments are assigned to a super district by their centroid, and to a facility type by rolling HPMS <code>f_system</code> into the six classes used on this page (Collector combines <code>f_system</code> 5 and 6). <strong>Freeway</strong> is the Interstates (<code>f_system</code> 1) plus the state’s other limited-access highways, which the TDM also codes as freeways: SR-201 west of I-15 (MP 8.70–16.76), Legacy Parkway (all of it), and US-89 north of Legacy (MP 395.50–406.61, Farmington to I-84). HPMS classes these as Other Freeway &amp; Expressway (SR-201, Legacy) or Other Principal Arterial (US-89), but they have full access control (<code>access_control</code> = 1) over those mileposts. Their ramps go with them by exit number, and so do I-15’s connector ramps to Legacy and US-89 in Farmington (exits 324–325), which HPMS codes with those roads rather than with I-15. They take the Freeway ratio in the adjusted tables below, which is consistent with how the ratio is derived: CCS stations are grouped by the model’s class, and the model codes these roads as freeways (<code>LIMITED_ACCESS</code> in the script). Unlike the adjusted tables below, <strong>Local</strong> is included here, and the <strong>All Classes</strong> row is each super district’s sum across every facility type. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.</p>
 <div id="cell-hpms-source-vmt" class="cell" data-execution_count="36">
 <div id="hpms-source-vmt" class="cell-output cell-output-display" data-execution_count="36">
 <style type="text/css">
 </style>
 
-<table id="T_49fb1" class="table table-sm table-striped small caption-top">
+<table id="T_e267b" class="table table-sm table-striped small caption-top">
 <thead>
 <tr class="header">
 <th class="blank" data-quarto-table-cell-role="th">&nbsp;</th>
 <th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
-<th id="T_49fb1_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Total VMT</th>
-<th id="T_49fb1_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">MD VMT</th>
-<th id="T_49fb1_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HV VMT</th>
-<th id="T_49fb1_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">MD % of Total</th>
-<th id="T_49fb1_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">HV % of Total</th>
+<th id="T_e267b_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Total VMT</th>
+<th id="T_e267b_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">MD VMT</th>
+<th id="T_e267b_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HV VMT</th>
+<th id="T_e267b_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">MD % of Total</th>
+<th id="T_e267b_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">HV % of Total</th>
 </tr>
 <tr class="even">
 <th class="index_name level0" data-quarto-table-cell-role="th">Super District</th>
@@ -1722,277 +1726,343 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th rowspan="6" id="T_49fb1_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Box Elder</th>
-<th id="T_49fb1_level1_row0" class="row_heading level1 row0" data-quarto-table-cell-role="th">Freeway</th>
-<td id="T_49fb1_row0_col0" class="data row0 col0">951,412</td>
-<td id="T_49fb1_row0_col1" class="data row0 col1">116,520</td>
-<td id="T_49fb1_row0_col2" class="data row0 col2">136,651</td>
-<td id="T_49fb1_row0_col3" class="data row0 col3">12.2%</td>
-<td id="T_49fb1_row0_col4" class="data row0 col4">14.4%</td>
+<th rowspan="6" id="T_e267b_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Box Elder</th>
+<th id="T_e267b_level1_row0" class="row_heading level1 row0" data-quarto-table-cell-role="th">Freeway</th>
+<td id="T_e267b_row0_col0" class="data row0 col0">951,412</td>
+<td id="T_e267b_row0_col1" class="data row0 col1">116,520</td>
+<td id="T_e267b_row0_col2" class="data row0 col2">136,651</td>
+<td id="T_e267b_row0_col3" class="data row0 col3">12.2%</td>
+<td id="T_e267b_row0_col4" class="data row0 col4">14.4%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row1" class="row_heading level1 row1" data-quarto-table-cell-role="th">Principal Arterial</th>
-<td id="T_49fb1_row1_col0" class="data row1 col0">468,572</td>
-<td id="T_49fb1_row1_col1" class="data row1 col1">43,339</td>
-<td id="T_49fb1_row1_col2" class="data row1 col2">44,009</td>
-<td id="T_49fb1_row1_col3" class="data row1 col3">9.2%</td>
-<td id="T_49fb1_row1_col4" class="data row1 col4">9.4%</td>
+<th id="T_e267b_level1_row1" class="row_heading level1 row1" data-quarto-table-cell-role="th">Principal Arterial</th>
+<td id="T_e267b_row1_col0" class="data row1 col0">468,572</td>
+<td id="T_e267b_row1_col1" class="data row1 col1">43,339</td>
+<td id="T_e267b_row1_col2" class="data row1 col2">44,009</td>
+<td id="T_e267b_row1_col3" class="data row1 col3">9.2%</td>
+<td id="T_e267b_row1_col4" class="data row1 col4">9.4%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row2" class="row_heading level1 row2" data-quarto-table-cell-role="th">Minor Arterial</th>
-<td id="T_49fb1_row2_col0" class="data row2 col0">81,105</td>
-<td id="T_49fb1_row2_col1" class="data row2 col1">5,436</td>
-<td id="T_49fb1_row2_col2" class="data row2 col2">5,374</td>
-<td id="T_49fb1_row2_col3" class="data row2 col3">6.7%</td>
-<td id="T_49fb1_row2_col4" class="data row2 col4">6.6%</td>
+<th id="T_e267b_level1_row2" class="row_heading level1 row2" data-quarto-table-cell-role="th">Minor Arterial</th>
+<td id="T_e267b_row2_col0" class="data row2 col0">81,105</td>
+<td id="T_e267b_row2_col1" class="data row2 col1">5,436</td>
+<td id="T_e267b_row2_col2" class="data row2 col2">5,374</td>
+<td id="T_e267b_row2_col3" class="data row2 col3">6.7%</td>
+<td id="T_e267b_row2_col4" class="data row2 col4">6.6%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row3" class="row_heading level1 row3" data-quarto-table-cell-role="th">Collector</th>
-<td id="T_49fb1_row3_col0" class="data row3 col0">35,569</td>
-<td id="T_49fb1_row3_col1" class="data row3 col1">210</td>
-<td id="T_49fb1_row3_col2" class="data row3 col2">968</td>
-<td id="T_49fb1_row3_col3" class="data row3 col3">0.6%</td>
-<td id="T_49fb1_row3_col4" class="data row3 col4">2.7%</td>
+<th id="T_e267b_level1_row3" class="row_heading level1 row3" data-quarto-table-cell-role="th">Collector</th>
+<td id="T_e267b_row3_col0" class="data row3 col0">35,569</td>
+<td id="T_e267b_row3_col1" class="data row3 col1">210</td>
+<td id="T_e267b_row3_col2" class="data row3 col2">968</td>
+<td id="T_e267b_row3_col3" class="data row3 col3">0.6%</td>
+<td id="T_e267b_row3_col4" class="data row3 col4">2.7%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row4" class="row_heading level1 row4" data-quarto-table-cell-role="th">Local</th>
-<td id="T_49fb1_row4_col0" class="data row4 col0">5,263</td>
-<td id="T_49fb1_row4_col1" class="data row4 col1">0</td>
-<td id="T_49fb1_row4_col2" class="data row4 col2">0</td>
-<td id="T_49fb1_row4_col3" class="data row4 col3">0.0%</td>
-<td id="T_49fb1_row4_col4" class="data row4 col4">0.0%</td>
+<th id="T_e267b_level1_row4" class="row_heading level1 row4" data-quarto-table-cell-role="th">Local</th>
+<td id="T_e267b_row4_col0" class="data row4 col0">5,263</td>
+<td id="T_e267b_row4_col1" class="data row4 col1">0</td>
+<td id="T_e267b_row4_col2" class="data row4 col2">0</td>
+<td id="T_e267b_row4_col3" class="data row4 col3">0.0%</td>
+<td id="T_e267b_row4_col4" class="data row4 col4">0.0%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row5" class="row_heading level1 row5" data-quarto-table-cell-role="th">All Classes</th>
-<td id="T_49fb1_row5_col0" class="data row5 col0">1,541,921</td>
-<td id="T_49fb1_row5_col1" class="data row5 col1">165,506</td>
-<td id="T_49fb1_row5_col2" class="data row5 col2">187,002</td>
-<td id="T_49fb1_row5_col3" class="data row5 col3">10.7%</td>
-<td id="T_49fb1_row5_col4" class="data row5 col4">12.1%</td>
+<th id="T_e267b_level1_row5" class="row_heading level1 row5" data-quarto-table-cell-role="th">All Classes</th>
+<td id="T_e267b_row5_col0" class="data row5 col0">1,541,921</td>
+<td id="T_e267b_row5_col1" class="data row5 col1">165,506</td>
+<td id="T_e267b_row5_col2" class="data row5 col2">187,002</td>
+<td id="T_e267b_row5_col3" class="data row5 col3">10.7%</td>
+<td id="T_e267b_row5_col4" class="data row5 col4">12.1%</td>
 </tr>
 <tr class="odd">
-<th rowspan="7" id="T_49fb1_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">Davis</th>
-<th id="T_49fb1_level1_row6" class="row_heading level1 row6" data-quarto-table-cell-role="th">Freeway</th>
-<td id="T_49fb1_row6_col0" class="data row6 col0">4,182,251</td>
-<td id="T_49fb1_row6_col1" class="data row6 col1">302,491</td>
-<td id="T_49fb1_row6_col2" class="data row6 col2">283,873</td>
-<td id="T_49fb1_row6_col3" class="data row6 col3">7.2%</td>
-<td id="T_49fb1_row6_col4" class="data row6 col4">6.8%</td>
+<th rowspan="6" id="T_e267b_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">Davis</th>
+<th id="T_e267b_level1_row6" class="row_heading level1 row6" data-quarto-table-cell-role="th">Freeway</th>
+<td id="T_e267b_row6_col0" class="data row6 col0">5,163,157</td>
+<td id="T_e267b_row6_col1" class="data row6 col1">382,598</td>
+<td id="T_e267b_row6_col2" class="data row6 col2">342,360</td>
+<td id="T_e267b_row6_col3" class="data row6 col3">7.4%</td>
+<td id="T_e267b_row6_col4" class="data row6 col4">6.6%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row7" class="row_heading level1 row7" data-quarto-table-cell-role="th">Expressway</th>
-<td id="T_49fb1_row7_col0" class="data row7 col0">486,815</td>
-<td id="T_49fb1_row7_col1" class="data row7 col1">44,739</td>
-<td id="T_49fb1_row7_col2" class="data row7 col2">43,932</td>
-<td id="T_49fb1_row7_col3" class="data row7 col3">9.2%</td>
-<td id="T_49fb1_row7_col4" class="data row7 col4">9.0%</td>
+<th id="T_e267b_level1_row7" class="row_heading level1 row7" data-quarto-table-cell-role="th">Principal Arterial</th>
+<td id="T_e267b_row7_col0" class="data row7 col0">865,608</td>
+<td id="T_e267b_row7_col1" class="data row7 col1">75,904</td>
+<td id="T_e267b_row7_col2" class="data row7 col2">38,428</td>
+<td id="T_e267b_row7_col3" class="data row7 col3">8.8%</td>
+<td id="T_e267b_row7_col4" class="data row7 col4">4.4%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row8" class="row_heading level1 row8" data-quarto-table-cell-role="th">Principal Arterial</th>
-<td id="T_49fb1_row8_col0" class="data row8 col0">1,359,699</td>
-<td id="T_49fb1_row8_col1" class="data row8 col1">111,271</td>
-<td id="T_49fb1_row8_col2" class="data row8 col2">52,983</td>
-<td id="T_49fb1_row8_col3" class="data row8 col3">8.2%</td>
-<td id="T_49fb1_row8_col4" class="data row8 col4">3.9%</td>
+<th id="T_e267b_level1_row8" class="row_heading level1 row8" data-quarto-table-cell-role="th">Minor Arterial</th>
+<td id="T_e267b_row8_col0" class="data row8 col0">827,753</td>
+<td id="T_e267b_row8_col1" class="data row8 col1">33,549</td>
+<td id="T_e267b_row8_col2" class="data row8 col2">24,306</td>
+<td id="T_e267b_row8_col3" class="data row8 col3">4.1%</td>
+<td id="T_e267b_row8_col4" class="data row8 col4">2.9%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row9" class="row_heading level1 row9" data-quarto-table-cell-role="th">Minor Arterial</th>
-<td id="T_49fb1_row9_col0" class="data row9 col0">827,753</td>
-<td id="T_49fb1_row9_col1" class="data row9 col1">33,549</td>
-<td id="T_49fb1_row9_col2" class="data row9 col2">24,306</td>
-<td id="T_49fb1_row9_col3" class="data row9 col3">4.1%</td>
-<td id="T_49fb1_row9_col4" class="data row9 col4">2.9%</td>
+<th id="T_e267b_level1_row9" class="row_heading level1 row9" data-quarto-table-cell-role="th">Collector</th>
+<td id="T_e267b_row9_col0" class="data row9 col0">762,161</td>
+<td id="T_e267b_row9_col1" class="data row9 col1">3,235</td>
+<td id="T_e267b_row9_col2" class="data row9 col2">2,591</td>
+<td id="T_e267b_row9_col3" class="data row9 col3">0.4%</td>
+<td id="T_e267b_row9_col4" class="data row9 col4">0.3%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row10" class="row_heading level1 row10" data-quarto-table-cell-role="th">Collector</th>
-<td id="T_49fb1_row10_col0" class="data row10 col0">762,161</td>
-<td id="T_49fb1_row10_col1" class="data row10 col1">3,235</td>
-<td id="T_49fb1_row10_col2" class="data row10 col2">2,591</td>
-<td id="T_49fb1_row10_col3" class="data row10 col3">0.4%</td>
-<td id="T_49fb1_row10_col4" class="data row10 col4">0.3%</td>
+<th id="T_e267b_level1_row10" class="row_heading level1 row10" data-quarto-table-cell-role="th">Local</th>
+<td id="T_e267b_row10_col0" class="data row10 col0">29,561</td>
+<td id="T_e267b_row10_col1" class="data row10 col1">84</td>
+<td id="T_e267b_row10_col2" class="data row10 col2">44</td>
+<td id="T_e267b_row10_col3" class="data row10 col3">0.3%</td>
+<td id="T_e267b_row10_col4" class="data row10 col4">0.2%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row11" class="row_heading level1 row11" data-quarto-table-cell-role="th">Local</th>
-<td id="T_49fb1_row11_col0" class="data row11 col0">29,561</td>
-<td id="T_49fb1_row11_col1" class="data row11 col1">84</td>
-<td id="T_49fb1_row11_col2" class="data row11 col2">44</td>
-<td id="T_49fb1_row11_col3" class="data row11 col3">0.3%</td>
-<td id="T_49fb1_row11_col4" class="data row11 col4">0.2%</td>
+<th id="T_e267b_level1_row11" class="row_heading level1 row11" data-quarto-table-cell-role="th">All Classes</th>
+<td id="T_e267b_row11_col0" class="data row11 col0">7,648,241</td>
+<td id="T_e267b_row11_col1" class="data row11 col1">495,369</td>
+<td id="T_e267b_row11_col2" class="data row11 col2">407,729</td>
+<td id="T_e267b_row11_col3" class="data row11 col3">6.5%</td>
+<td id="T_e267b_row11_col4" class="data row11 col4">5.3%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row12" class="row_heading level1 row12" data-quarto-table-cell-role="th">All Classes</th>
-<td id="T_49fb1_row12_col0" class="data row12 col0">7,648,241</td>
-<td id="T_49fb1_row12_col1" class="data row12 col1">495,369</td>
-<td id="T_49fb1_row12_col2" class="data row12 col2">407,729</td>
-<td id="T_49fb1_row12_col3" class="data row12 col3">6.5%</td>
-<td id="T_49fb1_row12_col4" class="data row12 col4">5.3%</td>
+<th rowspan="6" id="T_e267b_level0_row12" class="row_heading level0 row12" data-quarto-table-cell-role="th">Salt Lake</th>
+<th id="T_e267b_level1_row12" class="row_heading level1 row12" data-quarto-table-cell-role="th">Freeway</th>
+<td id="T_e267b_row12_col0" class="data row12 col0">12,149,845</td>
+<td id="T_e267b_row12_col1" class="data row12 col1">933,459</td>
+<td id="T_e267b_row12_col2" class="data row12 col2">558,316</td>
+<td id="T_e267b_row12_col3" class="data row12 col3">7.7%</td>
+<td id="T_e267b_row12_col4" class="data row12 col4">4.6%</td>
 </tr>
 <tr class="even">
-<th rowspan="7" id="T_49fb1_level0_row13" class="row_heading level0 row13" data-quarto-table-cell-role="th">Salt Lake</th>
-<th id="T_49fb1_level1_row13" class="row_heading level1 row13" data-quarto-table-cell-role="th">Freeway</th>
-<td id="T_49fb1_row13_col0" class="data row13 col0">11,342,593</td>
-<td id="T_49fb1_row13_col1" class="data row13 col1">842,482</td>
-<td id="T_49fb1_row13_col2" class="data row13 col2">520,266</td>
-<td id="T_49fb1_row13_col3" class="data row13 col3">7.4%</td>
-<td id="T_49fb1_row13_col4" class="data row13 col4">4.6%</td>
+<th id="T_e267b_level1_row13" class="row_heading level1 row13" data-quarto-table-cell-role="th">Principal Arterial</th>
+<td id="T_e267b_row13_col0" class="data row13 col0">7,458,183</td>
+<td id="T_e267b_row13_col1" class="data row13 col1">804,494</td>
+<td id="T_e267b_row13_col2" class="data row13 col2">307,539</td>
+<td id="T_e267b_row13_col3" class="data row13 col3">10.8%</td>
+<td id="T_e267b_row13_col4" class="data row13 col4">4.1%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row14" class="row_heading level1 row14" data-quarto-table-cell-role="th">Expressway</th>
-<td id="T_49fb1_row14_col0" class="data row14 col0">806,891</td>
-<td id="T_49fb1_row14_col1" class="data row14 col1">90,924</td>
-<td id="T_49fb1_row14_col2" class="data row14 col2">38,024</td>
-<td id="T_49fb1_row14_col3" class="data row14 col3">11.3%</td>
-<td id="T_49fb1_row14_col4" class="data row14 col4">4.7%</td>
+<th id="T_e267b_level1_row14" class="row_heading level1 row14" data-quarto-table-cell-role="th">Minor Arterial</th>
+<td id="T_e267b_row14_col0" class="data row14 col0">3,374,729</td>
+<td id="T_e267b_row14_col1" class="data row14 col1">30,268</td>
+<td id="T_e267b_row14_col2" class="data row14 col2">6,587</td>
+<td id="T_e267b_row14_col3" class="data row14 col3">0.9%</td>
+<td id="T_e267b_row14_col4" class="data row14 col4">0.2%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row15" class="row_heading level1 row15" data-quarto-table-cell-role="th">Principal Arterial</th>
-<td id="T_49fb1_row15_col0" class="data row15 col0">7,458,544</td>
-<td id="T_49fb1_row15_col1" class="data row15 col1">804,547</td>
-<td id="T_49fb1_row15_col2" class="data row15 col2">307,564</td>
-<td id="T_49fb1_row15_col3" class="data row15 col3">10.8%</td>
-<td id="T_49fb1_row15_col4" class="data row15 col4">4.1%</td>
+<th id="T_e267b_level1_row15" class="row_heading level1 row15" data-quarto-table-cell-role="th">Collector</th>
+<td id="T_e267b_row15_col0" class="data row15 col0">2,657,434</td>
+<td id="T_e267b_row15_col1" class="data row15 col1">3,564</td>
+<td id="T_e267b_row15_col2" class="data row15 col2">2,578</td>
+<td id="T_e267b_row15_col3" class="data row15 col3">0.1%</td>
+<td id="T_e267b_row15_col4" class="data row15 col4">0.1%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row16" class="row_heading level1 row16" data-quarto-table-cell-role="th">Minor Arterial</th>
-<td id="T_49fb1_row16_col0" class="data row16 col0">3,374,729</td>
-<td id="T_49fb1_row16_col1" class="data row16 col1">30,268</td>
-<td id="T_49fb1_row16_col2" class="data row16 col2">6,587</td>
-<td id="T_49fb1_row16_col3" class="data row16 col3">0.9%</td>
-<td id="T_49fb1_row16_col4" class="data row16 col4">0.2%</td>
+<th id="T_e267b_level1_row16" class="row_heading level1 row16" data-quarto-table-cell-role="th">Local</th>
+<td id="T_e267b_row16_col0" class="data row16 col0">36,389</td>
+<td id="T_e267b_row16_col1" class="data row16 col1">375</td>
+<td id="T_e267b_row16_col2" class="data row16 col2">99</td>
+<td id="T_e267b_row16_col3" class="data row16 col3">1.0%</td>
+<td id="T_e267b_row16_col4" class="data row16 col4">0.3%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row17" class="row_heading level1 row17" data-quarto-table-cell-role="th">Collector</th>
-<td id="T_49fb1_row17_col0" class="data row17 col0">2,657,434</td>
-<td id="T_49fb1_row17_col1" class="data row17 col1">3,564</td>
-<td id="T_49fb1_row17_col2" class="data row17 col2">2,578</td>
-<td id="T_49fb1_row17_col3" class="data row17 col3">0.1%</td>
-<td id="T_49fb1_row17_col4" class="data row17 col4">0.1%</td>
+<th id="T_e267b_level1_row17" class="row_heading level1 row17" data-quarto-table-cell-role="th">All Classes</th>
+<td id="T_e267b_row17_col0" class="data row17 col0">25,676,579</td>
+<td id="T_e267b_row17_col1" class="data row17 col1">1,772,161</td>
+<td id="T_e267b_row17_col2" class="data row17 col2">875,119</td>
+<td id="T_e267b_row17_col3" class="data row17 col3">6.9%</td>
+<td id="T_e267b_row17_col4" class="data row17 col4">3.4%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row18" class="row_heading level1 row18" data-quarto-table-cell-role="th">Local</th>
-<td id="T_49fb1_row18_col0" class="data row18 col0">36,389</td>
-<td id="T_49fb1_row18_col1" class="data row18 col1">375</td>
-<td id="T_49fb1_row18_col2" class="data row18 col2">99</td>
-<td id="T_49fb1_row18_col3" class="data row18 col3">1.0%</td>
-<td id="T_49fb1_row18_col4" class="data row18 col4">0.3%</td>
+<th rowspan="6" id="T_e267b_level0_row18" class="row_heading level0 row18" data-quarto-table-cell-role="th">Utah</th>
+<th id="T_e267b_level1_row18" class="row_heading level1 row18" data-quarto-table-cell-role="th">Freeway</th>
+<td id="T_e267b_row18_col0" class="data row18 col0">6,002,607</td>
+<td id="T_e267b_row18_col1" class="data row18 col1">518,571</td>
+<td id="T_e267b_row18_col2" class="data row18 col2">435,113</td>
+<td id="T_e267b_row18_col3" class="data row18 col3">8.6%</td>
+<td id="T_e267b_row18_col4" class="data row18 col4">7.2%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row19" class="row_heading level1 row19" data-quarto-table-cell-role="th">All Classes</th>
-<td id="T_49fb1_row19_col0" class="data row19 col0">25,676,579</td>
-<td id="T_49fb1_row19_col1" class="data row19 col1">1,772,161</td>
-<td id="T_49fb1_row19_col2" class="data row19 col2">875,119</td>
-<td id="T_49fb1_row19_col3" class="data row19 col3">6.9%</td>
-<td id="T_49fb1_row19_col4" class="data row19 col4">3.4%</td>
+<th id="T_e267b_level1_row19" class="row_heading level1 row19" data-quarto-table-cell-role="th">Principal Arterial</th>
+<td id="T_e267b_row19_col0" class="data row19 col0">3,608,079</td>
+<td id="T_e267b_row19_col1" class="data row19 col1">375,022</td>
+<td id="T_e267b_row19_col2" class="data row19 col2">214,136</td>
+<td id="T_e267b_row19_col3" class="data row19 col3">10.4%</td>
+<td id="T_e267b_row19_col4" class="data row19 col4">5.9%</td>
 </tr>
 <tr class="odd">
-<th rowspan="6" id="T_49fb1_level0_row20" class="row_heading level0 row20" data-quarto-table-cell-role="th">Utah</th>
-<th id="T_49fb1_level1_row20" class="row_heading level1 row20" data-quarto-table-cell-role="th">Freeway</th>
-<td id="T_49fb1_row20_col0" class="data row20 col0">6,002,607</td>
-<td id="T_49fb1_row20_col1" class="data row20 col1">518,571</td>
-<td id="T_49fb1_row20_col2" class="data row20 col2">435,113</td>
-<td id="T_49fb1_row20_col3" class="data row20 col3">8.6%</td>
-<td id="T_49fb1_row20_col4" class="data row20 col4">7.2%</td>
+<th id="T_e267b_level1_row20" class="row_heading level1 row20" data-quarto-table-cell-role="th">Minor Arterial</th>
+<td id="T_e267b_row20_col0" class="data row20 col0">1,363,857</td>
+<td id="T_e267b_row20_col1" class="data row20 col1">64,923</td>
+<td id="T_e267b_row20_col2" class="data row20 col2">41,739</td>
+<td id="T_e267b_row20_col3" class="data row20 col3">4.8%</td>
+<td id="T_e267b_row20_col4" class="data row20 col4">3.1%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row21" class="row_heading level1 row21" data-quarto-table-cell-role="th">Principal Arterial</th>
-<td id="T_49fb1_row21_col0" class="data row21 col0">3,608,079</td>
-<td id="T_49fb1_row21_col1" class="data row21 col1">375,022</td>
-<td id="T_49fb1_row21_col2" class="data row21 col2">214,136</td>
-<td id="T_49fb1_row21_col3" class="data row21 col3">10.4%</td>
-<td id="T_49fb1_row21_col4" class="data row21 col4">5.9%</td>
+<th id="T_e267b_level1_row21" class="row_heading level1 row21" data-quarto-table-cell-role="th">Collector</th>
+<td id="T_e267b_row21_col0" class="data row21 col0">1,120,322</td>
+<td id="T_e267b_row21_col1" class="data row21 col1">15,642</td>
+<td id="T_e267b_row21_col2" class="data row21 col2">10,508</td>
+<td id="T_e267b_row21_col3" class="data row21 col3">1.4%</td>
+<td id="T_e267b_row21_col4" class="data row21 col4">0.9%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row22" class="row_heading level1 row22" data-quarto-table-cell-role="th">Minor Arterial</th>
-<td id="T_49fb1_row22_col0" class="data row22 col0">1,363,857</td>
-<td id="T_49fb1_row22_col1" class="data row22 col1">64,923</td>
-<td id="T_49fb1_row22_col2" class="data row22 col2">41,739</td>
-<td id="T_49fb1_row22_col3" class="data row22 col3">4.8%</td>
-<td id="T_49fb1_row22_col4" class="data row22 col4">3.1%</td>
+<th id="T_e267b_level1_row22" class="row_heading level1 row22" data-quarto-table-cell-role="th">Local</th>
+<td id="T_e267b_row22_col0" class="data row22 col0">38,984</td>
+<td id="T_e267b_row22_col1" class="data row22 col1">201</td>
+<td id="T_e267b_row22_col2" class="data row22 col2">129</td>
+<td id="T_e267b_row22_col3" class="data row22 col3">0.5%</td>
+<td id="T_e267b_row22_col4" class="data row22 col4">0.3%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row23" class="row_heading level1 row23" data-quarto-table-cell-role="th">Collector</th>
-<td id="T_49fb1_row23_col0" class="data row23 col0">1,120,322</td>
-<td id="T_49fb1_row23_col1" class="data row23 col1">15,642</td>
-<td id="T_49fb1_row23_col2" class="data row23 col2">10,508</td>
-<td id="T_49fb1_row23_col3" class="data row23 col3">1.4%</td>
-<td id="T_49fb1_row23_col4" class="data row23 col4">0.9%</td>
+<th id="T_e267b_level1_row23" class="row_heading level1 row23" data-quarto-table-cell-role="th">All Classes</th>
+<td id="T_e267b_row23_col0" class="data row23 col0">12,133,849</td>
+<td id="T_e267b_row23_col1" class="data row23 col1">974,359</td>
+<td id="T_e267b_row23_col2" class="data row23 col2">701,625</td>
+<td id="T_e267b_row23_col3" class="data row23 col3">8.0%</td>
+<td id="T_e267b_row23_col4" class="data row23 col4">5.8%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row24" class="row_heading level1 row24" data-quarto-table-cell-role="th">Local</th>
-<td id="T_49fb1_row24_col0" class="data row24 col0">38,984</td>
-<td id="T_49fb1_row24_col1" class="data row24 col1">201</td>
-<td id="T_49fb1_row24_col2" class="data row24 col2">129</td>
-<td id="T_49fb1_row24_col3" class="data row24 col3">0.5%</td>
-<td id="T_49fb1_row24_col4" class="data row24 col4">0.3%</td>
+<th rowspan="6" id="T_e267b_level0_row24" class="row_heading level0 row24" data-quarto-table-cell-role="th">Weber</th>
+<th id="T_e267b_level1_row24" class="row_heading level1 row24" data-quarto-table-cell-role="th">Freeway</th>
+<td id="T_e267b_row24_col0" class="data row24 col0">1,518,864</td>
+<td id="T_e267b_row24_col1" class="data row24 col1">144,192</td>
+<td id="T_e267b_row24_col2" class="data row24 col2">171,359</td>
+<td id="T_e267b_row24_col3" class="data row24 col3">9.5%</td>
+<td id="T_e267b_row24_col4" class="data row24 col4">11.3%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row25" class="row_heading level1 row25" data-quarto-table-cell-role="th">All Classes</th>
-<td id="T_49fb1_row25_col0" class="data row25 col0">12,133,849</td>
-<td id="T_49fb1_row25_col1" class="data row25 col1">974,359</td>
-<td id="T_49fb1_row25_col2" class="data row25 col2">701,625</td>
-<td id="T_49fb1_row25_col3" class="data row25 col3">8.0%</td>
-<td id="T_49fb1_row25_col4" class="data row25 col4">5.8%</td>
+<th id="T_e267b_level1_row25" class="row_heading level1 row25" data-quarto-table-cell-role="th">Principal Arterial</th>
+<td id="T_e267b_row25_col0" class="data row25 col0">1,421,583</td>
+<td id="T_e267b_row25_col1" class="data row25 col1">147,022</td>
+<td id="T_e267b_row25_col2" class="data row25 col2">76,211</td>
+<td id="T_e267b_row25_col3" class="data row25 col3">10.3%</td>
+<td id="T_e267b_row25_col4" class="data row25 col4">5.4%</td>
 </tr>
 <tr class="odd">
-<th rowspan="6" id="T_49fb1_level0_row26" class="row_heading level0 row26" data-quarto-table-cell-role="th">Weber</th>
-<th id="T_49fb1_level1_row26" class="row_heading level1 row26" data-quarto-table-cell-role="th">Freeway</th>
-<td id="T_49fb1_row26_col0" class="data row26 col0">1,497,565</td>
-<td id="T_49fb1_row26_col1" class="data row26 col1">142,455</td>
-<td id="T_49fb1_row26_col2" class="data row26 col2">170,847</td>
-<td id="T_49fb1_row26_col3" class="data row26 col3">9.5%</td>
-<td id="T_49fb1_row26_col4" class="data row26 col4">11.4%</td>
+<th id="T_e267b_level1_row26" class="row_heading level1 row26" data-quarto-table-cell-role="th">Minor Arterial</th>
+<td id="T_e267b_row26_col0" class="data row26 col0">618,181</td>
+<td id="T_e267b_row26_col1" class="data row26 col1">48,093</td>
+<td id="T_e267b_row26_col2" class="data row26 col2">48,192</td>
+<td id="T_e267b_row26_col3" class="data row26 col3">7.8%</td>
+<td id="T_e267b_row26_col4" class="data row26 col4">7.8%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row27" class="row_heading level1 row27" data-quarto-table-cell-role="th">Principal Arterial</th>
-<td id="T_49fb1_row27_col0" class="data row27 col0">1,442,881</td>
-<td id="T_49fb1_row27_col1" class="data row27 col1">148,759</td>
-<td id="T_49fb1_row27_col2" class="data row27 col2">76,724</td>
-<td id="T_49fb1_row27_col3" class="data row27 col3">10.3%</td>
-<td id="T_49fb1_row27_col4" class="data row27 col4">5.3%</td>
+<th id="T_e267b_level1_row27" class="row_heading level1 row27" data-quarto-table-cell-role="th">Collector</th>
+<td id="T_e267b_row27_col0" class="data row27 col0">608,746</td>
+<td id="T_e267b_row27_col1" class="data row27 col1">1,479</td>
+<td id="T_e267b_row27_col2" class="data row27 col2">534</td>
+<td id="T_e267b_row27_col3" class="data row27 col3">0.2%</td>
+<td id="T_e267b_row27_col4" class="data row27 col4">0.1%</td>
 </tr>
 <tr class="odd">
-<th id="T_49fb1_level1_row28" class="row_heading level1 row28" data-quarto-table-cell-role="th">Minor Arterial</th>
-<td id="T_49fb1_row28_col0" class="data row28 col0">618,181</td>
-<td id="T_49fb1_row28_col1" class="data row28 col1">48,093</td>
-<td id="T_49fb1_row28_col2" class="data row28 col2">48,192</td>
-<td id="T_49fb1_row28_col3" class="data row28 col3">7.8%</td>
-<td id="T_49fb1_row28_col4" class="data row28 col4">7.8%</td>
+<th id="T_e267b_level1_row28" class="row_heading level1 row28" data-quarto-table-cell-role="th">Local</th>
+<td id="T_e267b_row28_col0" class="data row28 col0">11,734</td>
+<td id="T_e267b_row28_col1" class="data row28 col1">721</td>
+<td id="T_e267b_row28_col2" class="data row28 col2">557</td>
+<td id="T_e267b_row28_col3" class="data row28 col3">6.1%</td>
+<td id="T_e267b_row28_col4" class="data row28 col4">4.7%</td>
 </tr>
 <tr class="even">
-<th id="T_49fb1_level1_row29" class="row_heading level1 row29" data-quarto-table-cell-role="th">Collector</th>
-<td id="T_49fb1_row29_col0" class="data row29 col0">608,746</td>
-<td id="T_49fb1_row29_col1" class="data row29 col1">1,479</td>
-<td id="T_49fb1_row29_col2" class="data row29 col2">534</td>
-<td id="T_49fb1_row29_col3" class="data row29 col3">0.2%</td>
-<td id="T_49fb1_row29_col4" class="data row29 col4">0.1%</td>
-</tr>
-<tr class="odd">
-<th id="T_49fb1_level1_row30" class="row_heading level1 row30" data-quarto-table-cell-role="th">Local</th>
-<td id="T_49fb1_row30_col0" class="data row30 col0">11,734</td>
-<td id="T_49fb1_row30_col1" class="data row30 col1">721</td>
-<td id="T_49fb1_row30_col2" class="data row30 col2">557</td>
-<td id="T_49fb1_row30_col3" class="data row30 col3">6.1%</td>
-<td id="T_49fb1_row30_col4" class="data row30 col4">4.7%</td>
-</tr>
-<tr class="even">
-<th id="T_49fb1_level1_row31" class="row_heading level1 row31" data-quarto-table-cell-role="th">All Classes</th>
-<td id="T_49fb1_row31_col0" class="data row31 col0">4,179,107</td>
-<td id="T_49fb1_row31_col1" class="data row31 col1">341,507</td>
-<td id="T_49fb1_row31_col2" class="data row31 col2">296,854</td>
-<td id="T_49fb1_row31_col3" class="data row31 col3">8.2%</td>
-<td id="T_49fb1_row31_col4" class="data row31 col4">7.1%</td>
+<th id="T_e267b_level1_row29" class="row_heading level1 row29" data-quarto-table-cell-role="th">All Classes</th>
+<td id="T_e267b_row29_col0" class="data row29 col0">4,179,107</td>
+<td id="T_e267b_row29_col1" class="data row29 col1">341,507</td>
+<td id="T_e267b_row29_col2" class="data row29 col2">296,854</td>
+<td id="T_e267b_row29_col3" class="data row29 col3">8.2%</td>
+<td id="T_e267b_row29_col4" class="data row29 col4">7.1%</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+<section id="freeway-miles-check" class="level4">
+<h4 class="anchored" data-anchor-id="freeway-miles-check">Freeway Miles Check</h4>
+<p>A second check on the Freeway class: centerline miles of HPMS freeway mainline (positive-direction mainline only, so ramps and the second direction of divided highways aren’t counted; written by the same script) against the model’s segments coded Freeway, by super district.</p>
+<div id="cell-freeway-miles-check" class="cell" data-execution_count="37">
+<div id="freeway-miles-check" class="cell-output cell-output-display" data-execution_count="37">
+<style type="text/css">
+</style>
+
+<table id="T_728ac" class="table table-sm table-striped small caption-top">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_728ac_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Interstate Miles</th>
+<th id="T_728ac_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Limited Access Miles</th>
+<th id="T_728ac_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">HPMS Freeway Miles</th>
+<th id="T_728ac_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Model Freeway Miles</th>
+<th id="T_728ac_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Model − HPMS</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">Super District</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col1" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col2" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col3" data-quarto-table-cell-role="th">&nbsp;</th>
+<th class="blank col4" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_728ac_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Box Elder</th>
+<td id="T_728ac_row0_col0" class="data row0 col0">18.3</td>
+<td id="T_728ac_row0_col1" class="data row0 col1">0.0</td>
+<td id="T_728ac_row0_col2" class="data row0 col2">18.3</td>
+<td id="T_728ac_row0_col3" class="data row0 col3">16.3</td>
+<td id="T_728ac_row0_col4" class="data row0 col4">-2.0</td>
+</tr>
+<tr class="even">
+<th id="T_728ac_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Davis</th>
+<td id="T_728ac_row1_col0" class="data row1 col0">32.5</td>
+<td id="T_728ac_row1_col1" class="data row1 col1">21.9</td>
+<td id="T_728ac_row1_col2" class="data row1 col2">54.4</td>
+<td id="T_728ac_row1_col3" class="data row1 col3">54.4</td>
+<td id="T_728ac_row1_col4" class="data row1 col4">-0.1</td>
+</tr>
+<tr class="odd">
+<th id="T_728ac_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Salt Lake</th>
+<td id="T_728ac_row2_col0" class="data row2 col0">88.4</td>
+<td id="T_728ac_row2_col1" class="data row2 col1">8.4</td>
+<td id="T_728ac_row2_col2" class="data row2 col2">96.8</td>
+<td id="T_728ac_row2_col3" class="data row2 col3">102.1</td>
+<td id="T_728ac_row2_col4" class="data row2 col4">5.3</td>
+</tr>
+<tr class="even">
+<th id="T_728ac_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Utah</th>
+<td id="T_728ac_row3_col0" class="data row3 col0">44.3</td>
+<td id="T_728ac_row3_col1" class="data row3 col1">0.0</td>
+<td id="T_728ac_row3_col2" class="data row3 col2">44.3</td>
+<td id="T_728ac_row3_col3" class="data row3 col3">47.0</td>
+<td id="T_728ac_row3_col4" class="data row3 col4">2.7</td>
+</tr>
+<tr class="odd">
+<th id="T_728ac_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Weber</th>
+<td id="T_728ac_row4_col0" class="data row4 col0">18.5</td>
+<td id="T_728ac_row4_col1" class="data row4 col1">0.4</td>
+<td id="T_728ac_row4_col2" class="data row4 col2">18.9</td>
+<td id="T_728ac_row4_col3" class="data row4 col3">20.1</td>
+<td id="T_728ac_row4_col4" class="data row4 col4">1.2</td>
+</tr>
+<tr class="even">
+<th id="T_728ac_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">Total</th>
+<td id="T_728ac_row5_col0" class="data row5 col0">202.1</td>
+<td id="T_728ac_row5_col1" class="data row5 col1">30.7</td>
+<td id="T_728ac_row5_col2" class="data row5 col2">232.8</td>
+<td id="T_728ac_row5_col3" class="data row5 col3">239.9</td>
+<td id="T_728ac_row5_col4" class="data row5 col4">7.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The remaining differences are small and mostly not about class. The model also codes as freeway about 8 miles HPMS doesn’t count as limited access: SR-201 west of MP 8.7 (partial access control), Bangerter Highway’s interchange section in Salt Lake, and SR-92’s collector lanes in Utah County. I-84’s total length agrees, but the two sides split it differently at the Davis/Weber line (HPMS sections go to the super district holding their centroid, model segments by their own county), and I-15’s north end in Box Elder is clipped differently at the model-area edge.</p>
+</section>
 </section>
 <section id="county-level-hpms-vmt-with-proposed-adjustment" class="level3">
 <h3 class="anchored" data-anchor-id="county-level-hpms-vmt-with-proposed-adjustment">County-Level HPMS VMT with Proposed Adjustment</h3>
 <p>As a further cross-check, the same 2025/2003 ratio can be applied to actual 2023 HPMS VMT, broken out by county and facility type rather than region-wide. This uses a different, statewide HPMS source than the rest of this page: FHWA’s full HPMS extract for Utah (<code>data/HPMS_FULL_UT_2023.gpkg</code>, fetched by <code>scripts/fetch_hpms_full_ut_2023.py</code>), spatially joined to the model’s super-districts (<code>data/WFv1000_TAZ__DSUP.geojson</code> – whole counties for Davis/Salt Lake/Utah, the model-area slice of the county for Box Elder/Weber) by <code>scripts/build_hpms_vmt_by_county_facility.py</code>. Those two scripts are run manually (not on every <code>quarto render</code>, since the fetch hits an external API); the cell below just reads their cached output and applies the ratio already computed above.</p>
 <p>The map below shows exactly which areas each county’s VMT figures cover – note Box Elder and Weber are only their model-area slice, not the full county (see the note above).</p>
-<div id="cell-dsup-map" class="cell" data-execution_count="37">
-<div class="cell-output cell-output-display" data-execution_count="37">
+<div id="cell-dsup-map" class="cell" data-execution_count="38">
+<div class="cell-output cell-output-display" data-execution_count="38">
 <div id="dsup-map" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="index_files/figure-html/dsup-map-output-1.png" width="474" height="710" class="figure-img"></p>
@@ -2001,42 +2071,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="cell-county-hpms-adjustment" class="cell" data-execution_count="38">
+<div id="cell-county-hpms-adjustment" class="cell" data-execution_count="39">
 <div id="county-hpms-adjustment" class="cell-output cell-output-display">
-<script type="ojs-define">{"contents": [{"name": "county_adj_ojs", "value": {"County": ["Box Elder Super District", "Box Elder Super District", "Box Elder Super District", "Box Elder Super District", "Box Elder Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Utah Super District", "Utah Super District", "Utah Super District", "Utah Super District", "Utah Super District", "Weber Super District", "Weber Super District", "Weber Super District", "Weber Super District", "Weber Super District"], "Functional Class": ["Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Expressway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Expressway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local"], "Total": [951412.111299998, 468572.2795000002, 81104.8449, 35568.7833, 5263.178, 4182251.0092000095, 486815.2455, 1359698.916699995, 827752.9022, 762161.4688, 29561.067, 11342593.074899994, 806890.9235999996, 7458543.574399997, 3374728.6139, 2657433.6133, 36389.4447, 6002607.20080001, 3608078.9900000026, 1363857.4069, 1120321.6058, 38983.5485, 1497565.2355999982, 1442881.0182000017, 618181.0357, 608745.8674, 11733.6741], "HPMS MD VMT": [116520.3487999998, 43339.4846, 5436.471, 210.123, 0.0, 302491.3659000008, 44738.9946, 111271.4201999996, 33548.6133, 3234.8201, 83.9886, 842482.3086999994, 90924.221, 804546.7248, 30268.4866, 3564.2127, 375.4363, 518571.0172000006, 375021.9031000004, 64923.1776, 15641.9409, 200.637, 142454.9748999998, 148759.2266000001, 48092.7465, 1479.2154, 720.7721], "MD Ratio (2025/2003)": [0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6477725663, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6477725663, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null], "Adjusted MD VMT": [74698.4260830761, 27140.7922351824, 3473.7136419803, 131.1312319368, null, 193920.0248639315, 28980.6933460409, 69682.2891466011, 21436.3832143557, 2018.7506594083, null, 540095.383431656, 58898.2159766427, 503836.9907447694, 19340.4976913365, 2224.314340818, null, 332443.5533885039, 234852.6211056931, 41483.625629536, 9761.6490346096, null, 91324.4984444649, 93158.5435193898, 30729.5724740093, 923.1323448735, null], "HPMS HV VMT": [136651.0873999997, 44009.1292, 5373.779, 968.2695, 0.0, 283872.9850000008, 43932.1404, 52982.9381999999, 24305.9703, 2590.7493, 44.3888, 520266.2634999997, 38024.0795, 307564.2404, 6587.4051, 2578.0256, 99.1515, 435113.0999000006, 214136.0089000002, 41738.6857, 10508.114, 128.804, 170847.0541999997, 76723.7592, 48191.8045, 534.4146, 556.7926], "HV Ratio (2025/2003)": [0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.7100503847, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.7100503847, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null], "Adjusted HV VMT": [114450.5820677933, 27850.762521723, 2755.045315851, 472.4338245146, null, 237754.6273852199, 31194.0331908627, 33529.7529475163, 12461.2585709664, 1264.0670806604, null, 435743.1603417376, 26999.0122761012, 194639.1300002029, 3377.2508256049, 1257.8589885404, null, 364424.0854308566, 135513.9544825048, 21398.7159739103, 5127.0730777489, null, 143091.0296419481, 48553.9077027014, 24707.1204919543, 260.7492370197, null]}}]}</script>
+<script type="ojs-define">{"contents": [{"name": "county_adj_ojs", "value": {"County": ["Box Elder Super District", "Box Elder Super District", "Box Elder Super District", "Box Elder Super District", "Box Elder Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Davis Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Salt Lake Super District", "Utah Super District", "Utah Super District", "Utah Super District", "Utah Super District", "Utah Super District", "Weber Super District", "Weber Super District", "Weber Super District", "Weber Super District", "Weber Super District"], "Functional Class": ["Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local", "Freeway", "Principal Arterial", "Minor Arterial", "Collector", "Local"], "Total": [951412.111299998, 468572.2795000002, 81104.8449, 35568.7833, 5263.178, 5163157.440400004, 865607.7309999997, 827752.9022, 762161.4688, 29561.067, 12149844.948499994, 7458182.624399997, 3374728.6139, 2657433.6133, 36389.4447, 6002607.20080001, 3608078.9900000026, 1363857.4069, 1120321.6058, 38983.5485, 1518863.5073999993, 1421582.7464000008, 618181.0357, 608745.8674, 11733.6741], "HPMS MD VMT": [116520.3487999998, 43339.4846, 5436.471, 210.123, 0.0, 382597.5555000004, 75904.2251999999, 33548.6133, 3234.8201, 83.9886, 933458.8171999994, 804494.4373, 30268.4866, 3564.2127, 375.4363, 518571.0172000006, 375021.9031000004, 64923.1776, 15641.9409, 200.637, 144192.2061999999, 147021.9953000001, 48092.7465, 1479.2154, 720.7721], "MD Ratio (2025/2003)": [0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null, 0.6410762313, 0.6262370789, 0.6389648068, 0.6240689117, null], "Adjusted MD VMT": [74698.4260830761, 27140.7922351824, 3473.7136419803, 131.1312319368, null, 245274.1989996723, 47534.0402623453, 21436.3832143557, 2018.7506594083, null, 598418.2606412685, 503804.2463735085, 19340.4976913365, 2224.314340818, null, 332443.5533885039, 234852.6211056931, 41483.625629536, 9761.6490346096, null, 92438.1961392341, 92070.6248647744, 30729.5724740093, 923.1323448735, null], "HPMS HV VMT": [136651.0873999997, 44009.1292, 5373.779, 968.2695, 0.0, 342359.7273000007, 38428.3363, 24305.9703, 2590.7493, 44.3888, 558316.0429999997, 307538.5403999999, 6587.4051, 2578.0256, 99.1515, 435113.0999000006, 214136.0089000002, 41738.6857, 10508.114, 128.804, 171359.4477999997, 76211.3656, 48191.8045, 534.4146, 556.7926], "HV Ratio (2025/2003)": [0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null, 0.8375387583, 0.6328405726, 0.5126830329, 0.4879156315, null], "Adjusted HV VMT": [114450.5820677933, 27850.762521723, 2755.045315851, 472.4338245146, null, 286739.5409109356, 24319.0103474306, 12461.2585709664, 1264.0670806604, null, 467611.3254195531, 194622.8659974876, 3377.2508256049, 1257.8589885404, null, 364424.0854308566, 135513.9544825048, 21398.7159739103, 5127.0730777489, null, 143520.1791414771, 48229.6442434905, 24707.1204919543, 260.7492370197, null]}}]}</script>
 </div>
 </div>
 <p>Toggle super districts on/off below; the table sums whichever ones are checked by facility type, with a Total row across all facility types. All are checked by default, giving the region-wide sum.</p>
 <div id="county-toggle-data" class="cell hidden">
-<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="1034" data-source-offset="-1"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1033;"><span id="cb1-1034"><a href="#cb1-1034" aria-hidden="true" tabindex="-1"></a>counties <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(<span class="fu">transpose</span>(county_adj_ojs)<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">County</span>))]</span>
-<span id="cb1-1035"><a href="#cb1-1035" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1036"><a href="#cb1-1036" aria-hidden="true" tabindex="-1"></a>classOrder <span class="op">=</span> [<span class="st">"Freeway"</span><span class="op">,</span> <span class="st">"Expressway"</span><span class="op">,</span> <span class="st">"Principal Arterial"</span><span class="op">,</span> <span class="st">"Minor Arterial"</span><span class="op">,</span> <span class="st">"Collector"</span>]</span>
-<span id="cb1-1037"><a href="#cb1-1037" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1038"><a href="#cb1-1038" aria-hidden="true" tabindex="-1"></a>filtered <span class="op">=</span> <span class="fu">transpose</span>(county_adj_ojs)<span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> selectedCounties<span class="op">.</span><span class="fu">includes</span>(d<span class="op">.</span><span class="at">County</span>))</span>
-<span id="cb1-1039"><a href="#cb1-1039" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1040"><a href="#cb1-1040" aria-hidden="true" tabindex="-1"></a>byClass <span class="op">=</span> classOrder<span class="op">.</span><span class="fu">map</span>((cls) <span class="kw">=&gt;</span> {</span>
-<span id="cb1-1041"><a href="#cb1-1041" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> filtered<span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> d[<span class="st">"Functional Class"</span>] <span class="op">===</span> cls)<span class="op">;</span></span>
-<span id="cb1-1042"><a href="#cb1-1042" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {</span>
-<span id="cb1-1043"><a href="#cb1-1043" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Functional Class"</span><span class="op">:</span> cls<span class="op">,</span></span>
-<span id="cb1-1044"><a href="#cb1-1044" aria-hidden="true" tabindex="-1"></a>    <span class="dt">total</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"Total"</span>])<span class="op">,</span></span>
-<span id="cb1-1045"><a href="#cb1-1045" aria-hidden="true" tabindex="-1"></a>    <span class="dt">hpmsMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"HPMS MD VMT"</span>])<span class="op">,</span></span>
-<span id="cb1-1046"><a href="#cb1-1046" aria-hidden="true" tabindex="-1"></a>    <span class="dt">adjMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"Adjusted MD VMT"</span>])<span class="op">,</span></span>
-<span id="cb1-1047"><a href="#cb1-1047" aria-hidden="true" tabindex="-1"></a>    <span class="dt">hpmsHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"HPMS HV VMT"</span>])<span class="op">,</span></span>
-<span id="cb1-1048"><a href="#cb1-1048" aria-hidden="true" tabindex="-1"></a>    <span class="dt">adjHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"Adjusted HV VMT"</span>])<span class="op">,</span></span>
-<span id="cb1-1049"><a href="#cb1-1049" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
-<span id="cb1-1050"><a href="#cb1-1050" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-1051"><a href="#cb1-1051" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1052"><a href="#cb1-1052" aria-hidden="true" tabindex="-1"></a>totalRow <span class="op">=</span> ({</span>
-<span id="cb1-1053"><a href="#cb1-1053" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Functional Class"</span><span class="op">:</span> <span class="st">"Total"</span><span class="op">,</span></span>
-<span id="cb1-1054"><a href="#cb1-1054" aria-hidden="true" tabindex="-1"></a>  <span class="dt">total</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">total</span>)<span class="op">,</span></span>
-<span id="cb1-1055"><a href="#cb1-1055" aria-hidden="true" tabindex="-1"></a>  <span class="dt">hpmsMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hpmsMD</span>)<span class="op">,</span></span>
-<span id="cb1-1056"><a href="#cb1-1056" aria-hidden="true" tabindex="-1"></a>  <span class="dt">adjMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">adjMD</span>)<span class="op">,</span></span>
-<span id="cb1-1057"><a href="#cb1-1057" aria-hidden="true" tabindex="-1"></a>  <span class="dt">hpmsHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hpmsHV</span>)<span class="op">,</span></span>
-<span id="cb1-1058"><a href="#cb1-1058" aria-hidden="true" tabindex="-1"></a>  <span class="dt">adjHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">adjHV</span>)<span class="op">,</span></span>
-<span id="cb1-1059"><a href="#cb1-1059" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb1-1060"><a href="#cb1-1060" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-1061"><a href="#cb1-1061" aria-hidden="true" tabindex="-1"></a>fmt <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">",.0f"</span>)</span>
-<span id="cb1-1062"><a href="#cb1-1062" aria-hidden="true" tabindex="-1"></a>ratioFmt <span class="op">=</span> (num<span class="op">,</span> den) <span class="kw">=&gt;</span> (den <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>(num <span class="op">/</span> den)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">x`</span> <span class="op">:</span> <span class="st">"—"</span>)</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb1" data-startfrom="1065" data-source-offset="-1"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1064;"><span id="cb1-1065"><a href="#cb1-1065" aria-hidden="true" tabindex="-1"></a>counties <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(<span class="fu">transpose</span>(county_adj_ojs)<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">County</span>))]</span>
+<span id="cb1-1066"><a href="#cb1-1066" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1067"><a href="#cb1-1067" aria-hidden="true" tabindex="-1"></a>classOrder <span class="op">=</span> [<span class="st">"Freeway"</span><span class="op">,</span> <span class="st">"Expressway"</span><span class="op">,</span> <span class="st">"Principal Arterial"</span><span class="op">,</span> <span class="st">"Minor Arterial"</span><span class="op">,</span> <span class="st">"Collector"</span>]</span>
+<span id="cb1-1068"><a href="#cb1-1068" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1069"><a href="#cb1-1069" aria-hidden="true" tabindex="-1"></a>filtered <span class="op">=</span> <span class="fu">transpose</span>(county_adj_ojs)<span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> selectedCounties<span class="op">.</span><span class="fu">includes</span>(d<span class="op">.</span><span class="at">County</span>))</span>
+<span id="cb1-1070"><a href="#cb1-1070" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1071"><a href="#cb1-1071" aria-hidden="true" tabindex="-1"></a>byClass <span class="op">=</span> classOrder<span class="op">.</span><span class="fu">map</span>((cls) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-1072"><a href="#cb1-1072" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> filtered<span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> d[<span class="st">"Functional Class"</span>] <span class="op">===</span> cls)<span class="op">;</span></span>
+<span id="cb1-1073"><a href="#cb1-1073" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {</span>
+<span id="cb1-1074"><a href="#cb1-1074" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Functional Class"</span><span class="op">:</span> cls<span class="op">,</span></span>
+<span id="cb1-1075"><a href="#cb1-1075" aria-hidden="true" tabindex="-1"></a>    <span class="dt">total</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"Total"</span>])<span class="op">,</span></span>
+<span id="cb1-1076"><a href="#cb1-1076" aria-hidden="true" tabindex="-1"></a>    <span class="dt">hpmsMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"HPMS MD VMT"</span>])<span class="op">,</span></span>
+<span id="cb1-1077"><a href="#cb1-1077" aria-hidden="true" tabindex="-1"></a>    <span class="dt">adjMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"Adjusted MD VMT"</span>])<span class="op">,</span></span>
+<span id="cb1-1078"><a href="#cb1-1078" aria-hidden="true" tabindex="-1"></a>    <span class="dt">hpmsHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"HPMS HV VMT"</span>])<span class="op">,</span></span>
+<span id="cb1-1079"><a href="#cb1-1079" aria-hidden="true" tabindex="-1"></a>    <span class="dt">adjHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(rows<span class="op">,</span> (d) <span class="kw">=&gt;</span> d[<span class="st">"Adjusted HV VMT"</span>])<span class="op">,</span></span>
+<span id="cb1-1080"><a href="#cb1-1080" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb1-1081"><a href="#cb1-1081" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-1082"><a href="#cb1-1082" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1083"><a href="#cb1-1083" aria-hidden="true" tabindex="-1"></a>totalRow <span class="op">=</span> ({</span>
+<span id="cb1-1084"><a href="#cb1-1084" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Functional Class"</span><span class="op">:</span> <span class="st">"Total"</span><span class="op">,</span></span>
+<span id="cb1-1085"><a href="#cb1-1085" aria-hidden="true" tabindex="-1"></a>  <span class="dt">total</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">total</span>)<span class="op">,</span></span>
+<span id="cb1-1086"><a href="#cb1-1086" aria-hidden="true" tabindex="-1"></a>  <span class="dt">hpmsMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hpmsMD</span>)<span class="op">,</span></span>
+<span id="cb1-1087"><a href="#cb1-1087" aria-hidden="true" tabindex="-1"></a>  <span class="dt">adjMD</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">adjMD</span>)<span class="op">,</span></span>
+<span id="cb1-1088"><a href="#cb1-1088" aria-hidden="true" tabindex="-1"></a>  <span class="dt">hpmsHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">hpmsHV</span>)<span class="op">,</span></span>
+<span id="cb1-1089"><a href="#cb1-1089" aria-hidden="true" tabindex="-1"></a>  <span class="dt">adjHV</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">sum</span>(byClass<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">adjHV</span>)<span class="op">,</span></span>
+<span id="cb1-1090"><a href="#cb1-1090" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-1091"><a href="#cb1-1091" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-1092"><a href="#cb1-1092" aria-hidden="true" tabindex="-1"></a>fmt <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">",.0f"</span>)</span>
+<span id="cb1-1093"><a href="#cb1-1093" aria-hidden="true" tabindex="-1"></a>ratioFmt <span class="op">=</span> (num<span class="op">,</span> den) <span class="kw">=&gt;</span> (den <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>(num <span class="op">/</span> den)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">x`</span> <span class="op">:</span> <span class="st">"—"</span>)</span></code></pre></div>
 <div class="cell-output cell-output-display hidden">
 <div id="county-toggle-data-1">
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -2088,7 +2158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="1066" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1065;"><span id="cb2-1066"><a href="#cb2-1066" aria-hidden="true" tabindex="-1"></a>viewof selectedCounties <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>(counties<span class="op">,</span> { <span class="dt">value</span><span class="op">:</span> counties<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Super District:"</span> })</span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb2" data-startfrom="1097" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1096;"><span id="cb2-1097"><a href="#cb2-1097" aria-hidden="true" tabindex="-1"></a>viewof selectedCounties <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>(counties<span class="op">,</span> { <span class="dt">value</span><span class="op">:</span> counties<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Super District:"</span> })</span></code></pre></div>
 <div id="county-toggle-input" class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="declaration">
 
@@ -2096,30 +2166,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="1071" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1070;"><span id="cb3-1071"><a href="#cb3-1071" aria-hidden="true" tabindex="-1"></a>htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;table class="table table-sm table-striped small caption-top"&gt;</span></span>
-<span id="cb3-1072"><a href="#cb3-1072" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;thead&gt;&lt;tr&gt;</span></span>
-<span id="cb3-1073"><a href="#cb3-1073" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th&gt;Facility Type&lt;/th&gt;</span></span>
-<span id="cb3-1074"><a href="#cb3-1074" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HPMS MD VMT&lt;/th&gt;</span></span>
-<span id="cb3-1075"><a href="#cb3-1075" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;MD Ratio (2025/2003)&lt;/th&gt;</span></span>
-<span id="cb3-1076"><a href="#cb3-1076" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;Adjusted MD VMT&lt;/th&gt;</span></span>
-<span id="cb3-1077"><a href="#cb3-1077" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HPMS HV VMT&lt;/th&gt;</span></span>
-<span id="cb3-1078"><a href="#cb3-1078" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HV Ratio (2025/2003)&lt;/th&gt;</span></span>
-<span id="cb3-1079"><a href="#cb3-1079" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;Adjusted HV VMT&lt;/th&gt;</span></span>
-<span id="cb3-1080"><a href="#cb3-1080" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tr&gt;&lt;/thead&gt;</span></span>
-<span id="cb3-1081"><a href="#cb3-1081" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span></span>
-<span id="cb3-1082"><a href="#cb3-1082" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>[<span class="op">...</span>byClass<span class="op">,</span> totalRow]<span class="op">.</span><span class="fu">map</span>(</span>
-<span id="cb3-1083"><a href="#cb3-1083" aria-hidden="true" tabindex="-1"></a>      (d) <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;tr style=</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>] <span class="op">===</span> <span class="st">"Total"</span> <span class="op">?</span> <span class="st">"font-weight:bold;border-top:2px solid #52514e;"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&gt;</span></span>
-<span id="cb3-1084"><a href="#cb3-1084" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td&gt;</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1085"><a href="#cb3-1085" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">hpmsMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1086"><a href="#cb3-1086" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">ratioFmt</span>(d<span class="op">.</span><span class="at">adjMD</span><span class="op">,</span> d<span class="op">.</span><span class="at">hpmsMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1087"><a href="#cb3-1087" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1088"><a href="#cb3-1088" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">hpmsHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1089"><a href="#cb3-1089" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">ratioFmt</span>(d<span class="op">.</span><span class="at">adjHV</span><span class="op">,</span> d<span class="op">.</span><span class="at">hpmsHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1090"><a href="#cb3-1090" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb3-1091"><a href="#cb3-1091" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/tr&gt;`</span></span>
-<span id="cb3-1092"><a href="#cb3-1092" aria-hidden="true" tabindex="-1"></a>    )<span class="sc">}</span></span>
-<span id="cb3-1093"><a href="#cb3-1093" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tbody&gt;</span></span>
-<span id="cb3-1094"><a href="#cb3-1094" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/table&gt;`</span></span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb3" data-startfrom="1102" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1101;"><span id="cb3-1102"><a href="#cb3-1102" aria-hidden="true" tabindex="-1"></a>htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;table class="table table-sm table-striped small caption-top"&gt;</span></span>
+<span id="cb3-1103"><a href="#cb3-1103" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;thead&gt;&lt;tr&gt;</span></span>
+<span id="cb3-1104"><a href="#cb3-1104" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th&gt;Facility Type&lt;/th&gt;</span></span>
+<span id="cb3-1105"><a href="#cb3-1105" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HPMS MD VMT&lt;/th&gt;</span></span>
+<span id="cb3-1106"><a href="#cb3-1106" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;MD Ratio (2025/2003)&lt;/th&gt;</span></span>
+<span id="cb3-1107"><a href="#cb3-1107" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;Adjusted MD VMT&lt;/th&gt;</span></span>
+<span id="cb3-1108"><a href="#cb3-1108" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HPMS HV VMT&lt;/th&gt;</span></span>
+<span id="cb3-1109"><a href="#cb3-1109" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HV Ratio (2025/2003)&lt;/th&gt;</span></span>
+<span id="cb3-1110"><a href="#cb3-1110" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;Adjusted HV VMT&lt;/th&gt;</span></span>
+<span id="cb3-1111"><a href="#cb3-1111" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tr&gt;&lt;/thead&gt;</span></span>
+<span id="cb3-1112"><a href="#cb3-1112" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span></span>
+<span id="cb3-1113"><a href="#cb3-1113" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>[<span class="op">...</span>byClass<span class="op">,</span> totalRow]<span class="op">.</span><span class="fu">map</span>(</span>
+<span id="cb3-1114"><a href="#cb3-1114" aria-hidden="true" tabindex="-1"></a>      (d) <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;tr style=</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>] <span class="op">===</span> <span class="st">"Total"</span> <span class="op">?</span> <span class="st">"font-weight:bold;border-top:2px solid #52514e;"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&gt;</span></span>
+<span id="cb3-1115"><a href="#cb3-1115" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td&gt;</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1116"><a href="#cb3-1116" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">hpmsMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1117"><a href="#cb3-1117" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">ratioFmt</span>(d<span class="op">.</span><span class="at">adjMD</span><span class="op">,</span> d<span class="op">.</span><span class="at">hpmsMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1118"><a href="#cb3-1118" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1119"><a href="#cb3-1119" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">hpmsHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1120"><a href="#cb3-1120" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">ratioFmt</span>(d<span class="op">.</span><span class="at">adjHV</span><span class="op">,</span> d<span class="op">.</span><span class="at">hpmsHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1121"><a href="#cb3-1121" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb3-1122"><a href="#cb3-1122" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/tr&gt;`</span></span>
+<span id="cb3-1123"><a href="#cb3-1123" aria-hidden="true" tabindex="-1"></a>    )<span class="sc">}</span></span>
+<span id="cb3-1124"><a href="#cb3-1124" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tbody&gt;</span></span>
+<span id="cb3-1125"><a href="#cb3-1125" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/table&gt;`</span></span></code></pre></div>
 <div id="county-toggle-table" class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -2131,26 +2201,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="vmt-targets-adjusted">VMT Targets (Adjusted)</h3>
 <p>Combines the above into a single set of VMT targets by facility type – Total VMT, PC/LT VMT (the non-truck remainder, <code>Total − Adjusted MD − Adjusted HV</code>), and the two adjusted truck VMTs – for whichever counties are toggled above.</p>
 <div class="cell">
-<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="1103" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1102;"><span id="cb4-1103"><a href="#cb4-1103" aria-hidden="true" tabindex="-1"></a>htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;table class="table table-sm table-striped small caption-top"&gt;</span></span>
-<span id="cb4-1104"><a href="#cb4-1104" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;thead&gt;&lt;tr&gt;</span></span>
-<span id="cb4-1105"><a href="#cb4-1105" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th&gt;Facility Type&lt;/th&gt;</span></span>
-<span id="cb4-1106"><a href="#cb4-1106" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;Total VMT&lt;/th&gt;</span></span>
-<span id="cb4-1107"><a href="#cb4-1107" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;PC/LT VMT&lt;/th&gt;</span></span>
-<span id="cb4-1108"><a href="#cb4-1108" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;MD VMT (Adjusted)&lt;/th&gt;</span></span>
-<span id="cb4-1109"><a href="#cb4-1109" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HV VMT (Adjusted)&lt;/th&gt;</span></span>
-<span id="cb4-1110"><a href="#cb4-1110" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tr&gt;&lt;/thead&gt;</span></span>
-<span id="cb4-1111"><a href="#cb4-1111" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span></span>
-<span id="cb4-1112"><a href="#cb4-1112" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>[<span class="op">...</span>byClass<span class="op">,</span> totalRow]<span class="op">.</span><span class="fu">map</span>(</span>
-<span id="cb4-1113"><a href="#cb4-1113" aria-hidden="true" tabindex="-1"></a>      (d) <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;tr style=</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>] <span class="op">===</span> <span class="st">"Total"</span> <span class="op">?</span> <span class="st">"font-weight:bold;border-top:2px solid #52514e;"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&gt;</span></span>
-<span id="cb4-1114"><a href="#cb4-1114" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td&gt;</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-1115"><a href="#cb4-1115" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">total</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-1116"><a href="#cb4-1116" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">total</span> <span class="op">-</span> d<span class="op">.</span><span class="at">adjMD</span> <span class="op">-</span> d<span class="op">.</span><span class="at">adjHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-1117"><a href="#cb4-1117" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-1118"><a href="#cb4-1118" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-1119"><a href="#cb4-1119" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/tr&gt;`</span></span>
-<span id="cb4-1120"><a href="#cb4-1120" aria-hidden="true" tabindex="-1"></a>    )<span class="sc">}</span></span>
-<span id="cb4-1121"><a href="#cb4-1121" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tbody&gt;</span></span>
-<span id="cb4-1122"><a href="#cb4-1122" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/table&gt;`</span></span></code></pre></div>
+<div class="sourceCode cell-code hidden" id="cb4" data-startfrom="1134" data-source-offset="0"><pre class="sourceCode js"><code class="sourceCode javascript" style="counter-reset: source-line 1133;"><span id="cb4-1134"><a href="#cb4-1134" aria-hidden="true" tabindex="-1"></a>htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;table class="table table-sm table-striped small caption-top"&gt;</span></span>
+<span id="cb4-1135"><a href="#cb4-1135" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;thead&gt;&lt;tr&gt;</span></span>
+<span id="cb4-1136"><a href="#cb4-1136" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th&gt;Facility Type&lt;/th&gt;</span></span>
+<span id="cb4-1137"><a href="#cb4-1137" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;Total VMT&lt;/th&gt;</span></span>
+<span id="cb4-1138"><a href="#cb4-1138" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;PC/LT VMT&lt;/th&gt;</span></span>
+<span id="cb4-1139"><a href="#cb4-1139" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;MD VMT (Adjusted)&lt;/th&gt;</span></span>
+<span id="cb4-1140"><a href="#cb4-1140" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;th style="text-align:right"&gt;HV VMT (Adjusted)&lt;/th&gt;</span></span>
+<span id="cb4-1141"><a href="#cb4-1141" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tr&gt;&lt;/thead&gt;</span></span>
+<span id="cb4-1142"><a href="#cb4-1142" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;tbody&gt;</span></span>
+<span id="cb4-1143"><a href="#cb4-1143" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>[<span class="op">...</span>byClass<span class="op">,</span> totalRow]<span class="op">.</span><span class="fu">map</span>(</span>
+<span id="cb4-1144"><a href="#cb4-1144" aria-hidden="true" tabindex="-1"></a>      (d) <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;tr style=</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>] <span class="op">===</span> <span class="st">"Total"</span> <span class="op">?</span> <span class="st">"font-weight:bold;border-top:2px solid #52514e;"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&gt;</span></span>
+<span id="cb4-1145"><a href="#cb4-1145" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td&gt;</span><span class="sc">${</span>d[<span class="st">"Functional Class"</span>]<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb4-1146"><a href="#cb4-1146" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">total</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb4-1147"><a href="#cb4-1147" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">total</span> <span class="op">-</span> d<span class="op">.</span><span class="at">adjMD</span> <span class="op">-</span> d<span class="op">.</span><span class="at">adjHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb4-1148"><a href="#cb4-1148" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjMD</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb4-1149"><a href="#cb4-1149" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(d<span class="op">.</span><span class="at">adjHV</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb4-1150"><a href="#cb4-1150" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/tr&gt;`</span></span>
+<span id="cb4-1151"><a href="#cb4-1151" aria-hidden="true" tabindex="-1"></a>    )<span class="sc">}</span></span>
+<span id="cb4-1152"><a href="#cb4-1152" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/tbody&gt;</span></span>
+<span id="cb4-1153"><a href="#cb4-1153" aria-hidden="true" tabindex="-1"></a><span class="vs">&lt;/table&gt;`</span></span></code></pre></div>
 <div id="vmt-targets-table" class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="expression">
 
@@ -2302,7 +2372,7 @@ window._ojs.runtime.interpretFromScriptTags();
     anchorJS.add('.anchored');
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/wfrcanalytics\.github\.io\/DATA-Commercial-Vehicle-Observed-for-TDM");
+        var filterRegex = new RegExp("https:\/\/wfrcanalytics\.github\.io\/DATA-Observed-VMT-by-Vehicle-Type-for-TDM");
       const newWindowLabel = "(opens in a new tab)";
       const newWindowNoteId = "quarto-ext-newwindow-label";
       // Links reference one hidden label through aria-describedby, so the
