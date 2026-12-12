@@ -187,10 +187,16 @@ def write_map(g, year):
 
 
 def write_tdm(dsup):
-    """TDM segments (one line per road, same route/milepost ids as HPMS) in the same road groups."""
+    """TDM segments (one line per road, same route/milepost ids as HPMS) in the same road groups.
+
+    Model volumes are average weekday. HPMS is annual average, so each segment is divided by its
+    weekday factor. Segment volumes include the ramps beside the road.
+    """
     s = pd.read_csv(TDM_SUMMARY, usecols=["SEGID", "FTCLASS", "DISTANCE", "DY_Vol", "DY_VMT"], dtype={"SEGID": str})
-    shp = gpd.read_file(TDM_SHAPES)[["SEGID", "FULLNAME", "geometry"]].to_crs(CRS_UTM)
+    shp = gpd.read_file(TDM_SHAPES)[["SEGID", "FULLNAME", "FAC_WDAVG", "geometry"]].to_crs(CRS_UTM)
     t = shp.merge(s, on="SEGID")
+    assert t["FAC_WDAVG"].between(0.5, 1.5).all(), "bad or missing weekday factors"
+    t[["DY_Vol", "DY_VMT"]] = t[["DY_Vol", "DY_VMT"]].div(t["FAC_WDAVG"], axis=0)
     t["Road Group"] = t["FTCLASS"].map(TDM_GROUPS)
     # representative point on the line; nearest district, since a few segments end just outside the area
     pts = t[["SEGID", "geometry"]].set_geometry(t.geometry.centroid)

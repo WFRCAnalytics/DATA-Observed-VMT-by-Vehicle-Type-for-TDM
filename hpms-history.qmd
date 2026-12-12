@@ -363,7 +363,7 @@ histMap = {
     const c = tdmClasses[d.c];
     const weight = d.g === histGroups[0] ? 4 : d.g === "Local" ? 1.5 : c.weight;
     L.polyline(d.l.map(histDecode), { color: byGroup ? histGroupColor[d.g] : c.color, base: weight, weight: weight * view.scale(), opacity: 0.95 })
-      .bindTooltip(`<b>Segment ${d.s}</b>${d.n ? ` ${d.n}` : ""}<br>TDM class: ${d.c}<br>Road group: ${d.g}<br>${d.mi.toFixed(1)} mi · daily volume ${histInt(d.v)}`, { sticky: true })
+      .bindTooltip(`<b>Segment ${d.s}</b>${d.n ? ` ${d.n}` : ""}<br>TDM class: ${d.c}<br>Road group: ${d.g}<br>${d.mi.toFixed(1)} mi · annual average daily volume ${histInt(d.v)}`, { sticky: true })
       .addTo(view.roads);
   }
   view.box.replaceChildren(...histLegend(byGroup
@@ -375,7 +375,7 @@ histMap = {
 
 ### HPMS Compared with the TDM
 
-The TDM map uses the model's segment map. Segments have no ramps, so this table leaves ramps out of HPMS too. Both sides are 2023, the model run's base year.
+The TDM map uses the model's segment map. Both sides are 2023, the model run's base year, and both are annual average daily VMT. The model produces average weekday volumes, so each segment is divided by its weekday factor. Ramp VMT is included on both sides, because the model adds ramp volumes to the segment beside them. Miles leave ramps out.
 
 ```{ojs}
 //| label: hist-tdm-table
@@ -385,22 +385,26 @@ The TDM map uses the model's segment map. Segments have no ramps, so this table 
   const rows = histGroups.map((g) => {
     const h = histSum(2023, g, histArea);
     const t = tdmRows.filter((d) => d["Road Group"] === g && inArea(d));
-    return { g, hm: h["Centerline Miles"], hv: h["Total VMT"] - h["Ramp VMT"], tm: d3.sum(t, (d) => d["Centerline Miles"]), tv: d3.sum(t, (d) => d["Total VMT"]) };
+    return { g, hm: h["Centerline Miles"], hv: h["Total VMT"], tm: d3.sum(t, (d) => d["Centerline Miles"]), tv: d3.sum(t, (d) => d["Total VMT"]) };
   });
   const td = (v) => html`<td style="text-align:right">${v}</td>`;
-  const diff = (a, b) => (b ? `${a >= b ? "+" : "−"}${Math.abs((a / b - 1) * 100).toFixed(0)}%` : "—");
+  const diff = (a, b) => {
+    if (!b) return "—";
+    const p = ((a / b - 1) * 100).toFixed(1);
+    return +p === 0 ? "0.0%" : `${+p > 0 ? "+" : "−"}${Math.abs(p).toFixed(1)}%`;
+  };
   return html`<div class="table-responsive"><table class="table table-sm table-striped small caption-top">
-    <caption>${histArea}: HPMS 2023 without ramps, and TDM run C99</caption>
+    <caption>${histArea}: HPMS 2023 and TDM run C99, annual average day</caption>
     <thead><tr><th>Road group</th>${["HPMS miles", "TDM miles", "Miles difference", "HPMS VMT", "TDM VMT", "VMT difference"].map((h) => html`<th style="text-align:right">${h}</th>`)}</tr></thead>
     <tbody>${rows.map((r) => html`<tr><td>${r.g}</td>${td(histInt(r.hm))}${td(histInt(r.tm))}${td(r.g === "Local" ? "—" : diff(r.tm, r.hm))}${td(histInt(r.hv))}${td(histInt(r.tv))}${td(r.g === "Local" ? "—" : diff(r.tv, r.hv))}</tr>`)}</tbody></table></div>`;
 }
 ```
 
-HPMS VMT is an annual average day and the model's is its daily total, so a few percent of difference is expected. Local roads can't be compared: the model has few of them, and HPMS has almost no local volumes.
+For all counties together, the model is within about 1% of HPMS in both groups. Single counties differ more, especially on arterials and collectors: the model is about 15% above HPMS in Utah County and 14% below in Davis County. Local roads can't be compared: the model has few of them, and HPMS has almost no local volumes.
 
 **Where the two maps still differ**
 
-- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** About 20 miles: SR-96 (9 miles), US-89 on Beck Street and just past I-84 (2 miles each), SR-92 (2 miles), and a few short pieces. They explain only about a tenth of the 2023 Freeway/Expressway VMT gap. The rest is higher TDM volumes on roads both sources put in the group, with I-15 alone nearly half.
+- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** About 20 miles: SR-96 (9 miles), US-89 on Beck Street and just past I-84 (2 miles each), SR-92 (2 miles), and a few short pieces. Together they carry about 0.3 million of the TDM's 29.1 million Freeway/Expressway VMT.
 - **In HPMS, not in the TDM.** West Davis Corridor isn't in this model network, and some newer parts of Mountain View Corridor may not be either.
 
 ### Manual Adjustments and Class Quirks
