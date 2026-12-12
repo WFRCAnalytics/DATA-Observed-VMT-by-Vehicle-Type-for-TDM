@@ -1,4 +1,4 @@
-# DATA-Commercial-Vehicle-Observed-for-TDM
+# DATA-Observed-VMT-by-Vehicle-Type-for-TDM
 
 Standalone copy of the WFRC/MAG travel model's truck validation page (originally
 `v10x/v1000/validation/qmd-C48/4t-truckvalidation.qmd` in the WF-TDM-Documentation repo),
@@ -110,7 +110,7 @@ one-time repo settings, both under **Settings**:
 - **Pages → Build and deployment → Source**: "Deploy from a branch", branch `gh-pages`,
   folder `/ (root)`.
 
-The live site is at https://WFRCAnalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM/.
+The live site is at https://WFRCAnalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM/.
 The `gh-pages` branch is deploy output only -- don't edit it directly, it's overwritten
 on every publish.
 

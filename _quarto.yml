@@ -25,7 +25,7 @@ metadata-files:
 website:
   title: "Commercial Vehicles Observed for TDM"
   description: "Observed truck and vehicle-class data (UDOT CCS, HPMS) compared with the WFRC/MAG travel demand model."
-  site-url: "https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM"
+  site-url: "https://wfrcanalytics.github.io/DATA-Observed-VMT-by-Vehicle-Type-for-TDM"
   navbar:
     left:
       - href: index.qmd
