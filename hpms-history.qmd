@@ -26,7 +26,7 @@ FE, AC = "Freeway/Expressway", "Arterial/Collector"
 # Freeway/Expressway without ramps, which several years leave out
 fe_main = (hist[hist["Road Group"] == FE].groupby("Year")[["Total VMT", "Ramp VMT"]].sum()).eval("`Total VMT` - `Ramp VMT`")
 fe_change = (fe_main[2025] / fe_main[2011] - 1) * 100
-tdm = pd.read_csv("data_processed/TDM_C48_by_SuperDistrict_RoadGroup.csv")
+tdm = pd.read_csv("data_processed/TDM_C99_by_SuperDistrict_RoadGroup.csv")
 
 # Area extents for the map: super-districts, and all of them together
 dsup = gpd.read_file("data/WFv1000_TAZ__DSUP.geojson").to_crs(4326)
@@ -237,7 +237,7 @@ histMap = {
     <div style="font-weight:600;font-size:14px;margin:2px 0 4px;">${title}</div>
     <div style="border:1px solid var(--wfrc-card-line, #d9e0e5);border-radius:10px;overflow:hidden;">${p}</div></div>`;
   const panes = [pane(), pane()];
-  const titles = [html`<span>HPMS</span>`, html`<span>TDM segments (run C48)</span>`];
+  const titles = [html`<span>HPMS</span>`, html`<span>TDM segments (run C99, 2023)</span>`];
   const frames = panes.map((p, i) => frame(titles[i], p));
   const container = html`<div style="display:flex;flex-wrap:wrap;gap:10px;">${frames}</div>`;
   yield container;
@@ -385,7 +385,7 @@ Use the **segment** map, not the link map. It is the one shown here.
 | **Local streets** | Only a few | Stood in for by centroid connectors, which aren't real roads |
 | **Best for** | Comparing classes, miles and VMT | Checking ramps or a single direction |
 
-Because segments have no ramps, compare them with HPMS without ramps, as this table does. It uses 2023 HPMS, the same year the main report compares with this model run.
+Because segments have no ramps, compare them with HPMS without ramps, as this table does. It uses 2023 HPMS, because 2023 is the model run's base year.
 
 ```{ojs}
 //| label: hist-tdm-table
@@ -400,7 +400,7 @@ Because segments have no ramps, compare them with HPMS without ramps, as this ta
   const td = (v) => html`<td style="text-align:right">${v}</td>`;
   const diff = (a, b) => (b ? `${a >= b ? "+" : "−"}${Math.abs((a / b - 1) * 100).toFixed(0)}%` : "—");
   return html`<div class="table-responsive"><table class="table table-sm table-striped small caption-top">
-    <caption>${histArea}: HPMS 2023 without ramps, and TDM run C48</caption>
+    <caption>${histArea}: HPMS 2023 without ramps, and TDM run C99</caption>
     <thead><tr><th>Road group</th>${["HPMS miles", "TDM miles", "Miles difference", "HPMS VMT", "TDM VMT", "VMT difference"].map((h) => html`<th style="text-align:right">${h}</th>`)}</tr></thead>
     <tbody>${rows.map((r) => html`<tr><td>${r.g}</td>${td(histInt(r.hm))}${td(histInt(r.tm))}${td(r.g === "Local" ? "—" : diff(r.tm, r.hm))}${td(histInt(r.hv))}${td(histInt(r.tv))}${td(r.g === "Local" ? "—" : diff(r.tv, r.hv))}</tr>`)}</tbody></table></div>`;
 }
@@ -410,7 +410,7 @@ HPMS VMT is an annual average day and the model's is its daily total, so a few p
 
 **Where the two maps still differ**
 
-- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** These are mostly rural or canyon roads the model calls Expressway: US-6 through Spanish Fork Canyon (48 miles), US-89 in southern Utah County and SR-96 (29 miles together), and Provo Canyon (US-189, 10 miles). In the urban area they are Pioneer Crossing (SR-145, 7 miles) and SR-92 (3 miles).
+- **Freeway/Expressway in the TDM, Arterial/Collector in HPMS.** These are mostly rural or canyon roads the model calls Expressway: US-6 through Spanish Fork Canyon (48 miles), US-89 in southern Utah County and SR-96 (29 miles together), and Provo Canyon (US-189, 10 miles). In the urban area they are Pioneer Crossing (SR-145, 7 miles) and SR-92 (2 miles).
 - **In HPMS, not in the TDM.** West Davis Corridor isn't in this model network, and some newer parts of Mountain View Corridor may not be either.
 - **In both as Freeway/Expressway.** The Interstates, Legacy, SR-201 west of I-15, US-89 from Farmington to I-84, Bangerter, Mountain View Corridor and 2100 North, apart from short end pieces.
 
@@ -427,7 +427,7 @@ HPMS VMT is an annual average day and the model's is its daily total, so a few p
 - **Legacy Parkway** is held in Freeway/Expressway in every year. HPMS coded it Principal Arterial in 2012 and 2013, and partly in 2011.
 - **Functional class** colors still show HPMS's published codes, so most of these miles appear as Principal Arterial in that view.
 
-The main [Truck Validation report](index.qmd) uses a shorter list of freeways. It doesn't include Mountain View Corridor, 2100 North, Bangerter or SR-201 west of milepost 8.7, and it counts only freeway ramps as Freeway, so its 2023 totals differ from this page.
+The main [Truck Validation report](index.qmd) uses a shorter list of freeways. It doesn't include Mountain View Corridor, 2100 North, Bangerter or SR-201 west of milepost 8.7, and it counts only freeway ramps as Freeway, so its 2023 totals differ from this page. It also uses an earlier model run, C48.
 
 ## Summary for the Selected Year
 
@@ -701,4 +701,4 @@ Inputs.table(
 ## Downloads
 
 - [HPMS VMT and centerline miles by year, super district and functional class (CSV)](data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv)
-- [TDM run C48 miles and VMT by super district and road group (CSV)](data_processed/TDM_C48_by_SuperDistrict_RoadGroup.csv)
+- [TDM run C99 miles and VMT by super district and road group (CSV)](data_processed/TDM_C99_by_SuperDistrict_RoadGroup.csv)

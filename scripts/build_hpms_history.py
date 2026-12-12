@@ -1,5 +1,5 @@
 """Summarize every usable FHWA HPMS year (2011-2025) by road group, and write map layers.
-Also writes the TDM segments (run C48) in the same road groups, for the side-by-side map.
+Also writes the TDM segments (run C99) in the same road groups, for the side-by-side map.
 
 Reads data/hpms_history/HPMS_UT_<year>.gpkg (scripts/fetch_hpms_history.py) and the model
 super-districts, which define the region. Roads are grouped by HPMS's f_system code, then
@@ -28,7 +28,7 @@ Run manually:
 
 Writes
   data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv
-  data_processed/TDM_C48_by_SuperDistrict_RoadGroup.csv
+  data_processed/TDM_C99_by_SuperDistrict_RoadGroup.csv
   data_processed/hpms_map/roads_<year>.json   f_system 1-6 and ramps, one entry per route, class and group
   data_processed/hpms_map/tdm_segments.json   TDM segments
   data_processed/hpms_map/local_<year>.json   f_system 7
@@ -51,9 +51,9 @@ YEARS = [2011, 2012, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024,
 DSUP_GEOJSON = "data/WFv1000_TAZ__DSUP.geojson"
 OUT_CSV = "data_processed/HPMS_History_by_SuperDistrict_FunctionalClass.csv"
 OUT_MAP = Path("data_processed/hpms_map")
-TDM_SUMMARY = "data/Summary_SEGID.csv"
+TDM_SUMMARY = "data/Summary_SEGID_C99.csv"  # base year 2023; the main report uses its own run (C48)
 TDM_SHAPES = "data/seg_shp/WFv1000_Segments.shp"
-OUT_TDM_CSV = "data_processed/TDM_C48_by_SuperDistrict_RoadGroup.csv"
+OUT_TDM_CSV = "data_processed/TDM_C99_by_SuperDistrict_RoadGroup.csv"
 TDM_GROUPS = {"Freeway": "Freeway/Expressway", "Expressway": "Freeway/Expressway", "Principal Arterial": "Arterial/Collector",
               "Minor Arterial": "Arterial/Collector", "Collector": "Arterial/Collector", "Local": "Local"}
 GROUPS = {1: "Freeway/Expressway", 2: "Freeway/Expressway", 3: "Arterial/Collector", 4: "Arterial/Collector",

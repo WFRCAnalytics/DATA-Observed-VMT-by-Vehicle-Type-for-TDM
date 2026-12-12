@@ -33,6 +33,8 @@ hpms-history.qmd            # separate page: HPMS VMT by vehicle type and center
                             # 2011-2025, with a year-by-year map
 data/
   Summary_SEGID.csv                          # model segment volumes (run C48)
+  Summary_SEGID_C99.csv                      # model segment volumes (run C99, base year 2023; five columns only) --
+                                              # used only by scripts/build_hpms_history.py for hpms-history.qmd
   seg_shp/WFv1000_Segments.*                 # model network shapefile (HPMS fields, route/milepost)
   RegionalBoundary.gpkg                      # WFRC/MAG regional boundary (for clipping CCS stations)
   UDOT_VehicleClassificationCounts/
@@ -55,7 +57,7 @@ data_processed/
   HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv     # written by scripts/build_hpms_vmt_by_county_facility.py
   HPMS_2023_VMT_by_County_FacilityType.png               # written by scripts/plot_hpms_vmt_by_county_facility.py
   HPMS_History_by_SuperDistrict_FunctionalClass.csv      # written by scripts/build_hpms_history.py
-  TDM_C48_by_SuperDistrict_RoadGroup.csv                 # written by scripts/build_hpms_history.py
+  TDM_C99_by_SuperDistrict_RoadGroup.csv                 # written by scripts/build_hpms_history.py
   hpms_map/roads_<year>.json, local_<year>.json,         # map layers, written by scripts/build_hpms_history.py
     tdm_segments.json
 scripts/
