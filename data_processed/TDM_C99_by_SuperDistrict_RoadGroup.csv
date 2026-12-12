@@ -1,26 +1,26 @@
-DSUP_NAME,Road Group,TDM Class,Centerline Miles,Total VMT
-Box Elder County,Arterial/Collector,Collector,38.46,40750.77
-Box Elder County,Arterial/Collector,Minor Arterial,16.42,106722.54
-Box Elder County,Arterial/Collector,Principal Arterial,27.4,459523.88
-Box Elder County,Freeway/Expressway,Freeway,16.28,968275.97
-Davis County,Arterial/Collector,Collector,189.13,600503.67
-Davis County,Arterial/Collector,Minor Arterial,79.51,822710.48
-Davis County,Arterial/Collector,Principal Arterial,35.43,681714.22
-Davis County,Freeway/Expressway,Freeway,51.14,5352684.89
-Salt Lake County,Arterial/Collector,Collector,484.46,2241723.18
-Salt Lake County,Arterial/Collector,Minor Arterial,286.03,3794211.52
-Salt Lake County,Arterial/Collector,Principal Arterial,176.96,4807480.89
-Salt Lake County,Freeway/Expressway,Expressway,52.46,2324265.87
-Salt Lake County,Freeway/Expressway,Freeway,102.12,11491645.13
-Salt Lake County,Local,Local,5.99,3255.59
-Utah County,Arterial/Collector,Collector,567.2,1334161.5
-Utah County,Arterial/Collector,Minor Arterial,166.26,1371171.06
-Utah County,Arterial/Collector,Principal Arterial,173.2,2762585.45
-Utah County,Freeway/Expressway,Expressway,93.35,1346790.34
-Utah County,Freeway/Expressway,Freeway,46.36,6042970.81
-Utah County,Local,Local,63.13,16508.7
-Weber County,Arterial/Collector,Collector,166.53,571134.96
-Weber County,Arterial/Collector,Minor Arterial,64.99,654231.9
-Weber County,Arterial/Collector,Principal Arterial,58.81,1414776.23
-Weber County,Freeway/Expressway,Expressway,1.97,80319.26
-Weber County,Freeway/Expressway,Freeway,23.36,1497524.07
+DSUP_NAME,Road Group,TDM Class,Centerline Miles,Total VMT,PC/LT VMT,MD VMT,HV VMT
+Box Elder County,Arterial/Collector,Collector,38.46,40750.77,38239.66,1582.78,930.44
+Box Elder County,Arterial/Collector,Minor Arterial,16.42,106722.54,94828.16,6838.96,5056.85
+Box Elder County,Arterial/Collector,Principal Arterial,27.4,459523.88,417806.48,22804.06,18913.99
+Box Elder County,Freeway/Expressway,Freeway,16.28,968275.97,777062.51,73946.4,117266.24
+Davis County,Arterial/Collector,Collector,189.13,600503.67,595682.43,3869.08,950.73
+Davis County,Arterial/Collector,Minor Arterial,79.51,822710.48,815217.87,5917.38,1578.25
+Davis County,Arterial/Collector,Principal Arterial,35.43,681714.22,671181.76,7483.99,3047.38
+Davis County,Freeway/Expressway,Freeway,51.14,5352684.89,4765521.41,261245.02,325919.87
+Salt Lake County,Arterial/Collector,Collector,484.46,2241723.18,2164291.64,69290.01,8141.63
+Salt Lake County,Arterial/Collector,Minor Arterial,286.03,3794211.52,3657405.01,122984.17,13823.5
+Salt Lake County,Arterial/Collector,Principal Arterial,176.96,4807480.89,4632129.12,158962.3,16387.36
+Salt Lake County,Freeway/Expressway,Expressway,52.46,2324265.87,2204766.71,90265.79,29231.19
+Salt Lake County,Freeway/Expressway,Freeway,102.12,11491645.13,10331895.29,607161.21,552588.47
+Salt Lake County,Local,Local,5.99,3255.59,2999.59,157.19,99.37
+Utah County,Arterial/Collector,Collector,567.2,1334161.5,1294426.79,37057.17,2682.88
+Utah County,Arterial/Collector,Minor Arterial,166.26,1371171.06,1324942.55,43946.9,2279.89
+Utah County,Arterial/Collector,Principal Arterial,173.2,2762585.45,2628282.72,118078.29,16219.73
+Utah County,Freeway/Expressway,Expressway,93.35,1346790.34,1130254.7,92614.94,123920.61
+Utah County,Freeway/Expressway,Freeway,46.36,6042970.81,5276053.99,356856.15,410058.84
+Utah County,Local,Local,63.13,16508.7,14400.82,1148.62,959.15
+Weber County,Arterial/Collector,Collector,166.53,571134.96,542988.37,18737.17,9406.57
+Weber County,Arterial/Collector,Minor Arterial,64.99,654231.9,616367.87,25104.82,12760.67
+Weber County,Arterial/Collector,Principal Arterial,58.81,1414776.23,1313720.28,64045.23,37009.59
+Weber County,Freeway/Expressway,Expressway,1.97,80319.26,74885.98,3917.81,1515.92
+Weber County,Freeway/Expressway,Freeway,23.36,1497524.07,1233261.02,101364.69,162898.75
