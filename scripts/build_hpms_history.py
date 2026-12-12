@@ -70,6 +70,9 @@ GROUP_OVERRIDES = [
     ("0194", 0.00, 99.00, "Freeway/Expressway"),     # 2100 North, Lehi: its own route from 2018, part of 0085 (MP 0-2.98) before that; HPMS f_system 3
     ("0154", 0.00, 99.00, "Freeway/Expressway"),     # Bangerter Highway, all of it; HPMS f_system 3 (4 or 5 south of MP 0.45 in some years)
     ("0201", 0.00, 16.76, "Freeway/Expressway"),     # SR-201 from I-80 to I-15, without the last 1.5 mi (2100 South, a street); f_system 3 west of about MP 8.7
+    ("0006", 173.40, 299.00, "Freeway/Expressway"),  # US-6, I-15 in Spanish Fork east through the canyon; HPMS f_system 3
+    ("0145", 0.00, 99.00, "Freeway/Expressway"),     # Pioneer Crossing, SR-73 to I-15; HPMS f_system 3 (4 in 2011)
+    ("0189", 3.96, 99.00, "Freeway/Expressway"),     # US-189, north Provo (where the TDM's Expressway starts) up Provo Canyon; HPMS f_system 3
     ("0067", 0.00, 99.00, "Freeway/Expressway"),     # Legacy Parkway: already f_system 2 except in 2011 (part), 2012 and 2013, when HPMS had it as 3
 ]
 
